@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 // Use environment-based base URL so we don't hard-code a domain.
 // Set NEXT_PUBLIC_SITE_URL in your env (e.g. https://yourdomain.com) before deploying.
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://example.com';
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

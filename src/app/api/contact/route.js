@@ -102,7 +102,7 @@ async function sendEmailNotification(contact) {
 
         const mailOptions = {
             from: process.env.EMAIL_FROM || '"UFDev Agency" <contact@ufdev.com>',
-            to: process.env.EMAIL_TO || 'admin@ufdev.com',
+            to: process.env.EMAIL_TO || 'ufdevsllc@gmail.com',
             subject: `New Contact Form Submission: ${contact.subject}`,
             html: `
         <h1>New Contact Form Submission</h1>

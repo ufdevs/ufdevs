@@ -28,7 +28,7 @@ export default function ContactPage() {
                                     <FiPhone className="text-blue-600 mt-1 mr-4 text-xl" />
                                     <div>
                                         <h3 className="font-medium">Phone</h3>
-                                        <p className="text-gray-600">+1 (234) 567-890</p>
+                                        <p className="text-gray-600">+91 7510060787</p>
                                     </div>
                                 </div>
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
                                     <FiMail className="text-blue-600 mt-1 mr-4 text-xl" />
                                     <div>
                                         <h3 className="font-medium">Email</h3>
-                                        <p className="text-gray-600">info@ufdev.com</p>
+                                        <p className="text-gray-600">ufdevsllc@gmail.com</p>
                                     </div>
                                 </div>
 

@@ -11,7 +11,7 @@ export default function RameshVishwakarmaPage() {
     const baseUrl =
         typeof window !== 'undefined'
             ? window.location.origin
-            : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://example.com';
+            : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
     useEffect(() => {
         // Scroll to top on page load
         window.scrollTo(0, 0);
@@ -19,100 +19,147 @@ export default function RameshVishwakarmaPage() {
 
     const skills = [
         { name: 'Languages', items: ['Python', 'JavaScript', 'Dart', 'Java', 'XML'] },
-        { name: 'Frameworks', items: ['Next.js', 'Tailwind CSS', 'React.js', 'Flutter (MVVM)', 'Node.js (MVC)'] },
-        { name: 'Cloud & Database', items: ['MongoDB', 'Firebase', 'AWS', 'Docker'] },
-        { name: 'Platforms', items: ['VS Code', 'Android Studio', 'IntelliJ IDEA', 'Cursor AI'] },
-        { name: 'DevOps & Tools', items: ['GitHub', 'Prompt Engineering', 'Project Management', 'Coordination'] },
-        { name: 'AI & Advanced', items: ['GenAI Integration', 'LLM APIs', 'AWS MediaConvert', 'Video Processing'] }
+        { name: 'Frameworks', items: ['Next JS', 'Tailwind CSS', 'React JS', 'Flutter (MVVM)', 'Node JS (MVC)', 'AI/ML (MCP)'] },
+        { name: 'Cloud & Database', items: ['MongoDB', 'Postgres SQL', 'Firebase', 'Supabase', 'AWS', 'Docker', 'Digital Oceans'] },
+        { name: 'Interoperability & Security', items: ['FHIR Standards', 'Curve25519', 'HKDF Key Exchange', 'AES-GCM Encryption', 'NHA Certification'] },
+        { name: 'Other Skills', items: ['Github', 'Prompt Engineering', 'Team & Project Management', 'Coordination', 'UPSC NDA Prep'] }
     ];
 
     const projects = [
         {
-            title: "Bamon's Kitchen (US Startup)",
-            description: "High-end Indian tiffin and catering platform for the US market. Implemented advanced SEO and ordering systems.",
-            link: "https://www.bamonskitchen.com/",
-            technologies: ["Next.js", "Tailwind", "SEO"],
-            value: "₹3.5 Lakh+"
+            title: "EX : People Events, News Nearby",
+            description: "Discover nearby communities, local events, campus networks, and neighborhood conversations. Co-developed with Abhishek Raj.",
+            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby",
+            technologies: ["Flutter", "Node.js", "MongoDB", "Geospatial APIs"],
+            value: "Pre-registration"
+        },
+        {
+            title: "Contractly AI PDFs Sign, Edit",
+            description: "AI-powered PDF generation, editing, and electronic signature platform. Certified production app.",
+            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai",
+            technologies: ["React JS", "Node JS", "GenAI", "PDF Processing"],
+            value: "Production"
+        },
+        {
+            title: "CVCraft-Ai Resume, CV Maker Job",
+            description: "AI-driven professional CV and Resume builder. Optimized for job application processes.",
+            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft",
+            technologies: ["Next JS", "Tailwind CSS", "OpenAI APIs"],
+            value: "In review"
+        },
+        {
+            title: "Live Stream Video Chat Go Live",
+            description: "High-performance live streaming and instant video chat application.",
+            link: "https://play.google.com/store/apps/details?id=in.ufdevs.uff",
+            technologies: ["Flutter", "WebRTC", "Socket.io"],
+            value: "Production"
+        },
+        {
+            title: "Ask Your Doctor (AYD)",
+            description: "E2E encrypted doctor communication, chat rooms, and AI digital prescription systems for Pink Tree Health.",
+            link: "https://play.google.com/store/apps/details?id=com.pinktreechat.pinktree_chat_app",
+            technologies: ["Flutter", "Node.js", "FHIR", "Curve25519"],
+            value: "Production"
+        },
+        {
+            title: "Pink Tree Health",
+            description: "Standardized healthcare resources and secure medical communication workflows.",
+            link: "https://play.google.com/store/apps/details?id=com.pinktreehealth",
+            technologies: ["Flutter", "PostgreSQL", "FHIR Interoperability"],
+            value: "Production"
+        },
+        {
+            title: "Second Innings: Date Again",
+            description: "Dating and companionship mobile application tailored for senior communities. 10K+ MAU.",
+            link: "https://play.google.com/store/apps/details?id=com.second.innings",
+            technologies: ["Flutter", "Firebase", "NodeJS"],
+            value: "Production"
         },
         {
             title: "iMaxx TV OTT Platform",
-            description: "Global OTT platform development with AWS media pipeline and multi-platform deployment (Play Store/App Store).",
+            description: "Global OTT platform development with AWS media pipeline (MediaConvert), AVOD/SVOD/TVOD systems.",
             link: "https://www.imaxxtvdigital.com/",
             technologies: ["React", "Node.js", "AWS", "Firebase"],
             value: "₹8 Lakh+"
         },
         {
-            title: "Mingle Entertainment (India Startup)",
-            description: "Social entertainment app with 1L+ downloads. Enhanced real-time features and backend scalability as lead developer.",
-            link: "https://play.google.com/store/apps/details?id=com.mingleentertainment.mingle.v2",
-            technologies: ["React Native", "Node.js", "MongoDB"],
-            value: "₹12 Lakh+"
+            title: "EmpowerHR (Employee Management)",
+            description: "Scalable MVC backend managing attendance, leave, payroll, tasking, and projects.",
+            link: "https://ufdevs.com/portfolio",
+            technologies: ["NodeJS", "ReactJS", "MongoDB"],
+            value: "Production"
         },
         {
-            title: "Second Innings (US App)",
-            description: "Mobile application for US-based startups focusing on social elder care and community integration.",
-            link: "https://play.google.com/store/apps/details?id=com.second.innings",
-            technologies: ["Flutter", "Firebase"],
-            value: "₹5 Lakh+"
+            title: "AI-Powered Leads Providers (SaaS)",
+            description: "AI automation for auto follow-ups, pitches, cold DMs, and responses generating millions of leads.",
+            link: "https://ufdevs.com/portfolio",
+            technologies: ["NextJS", "NodeJS", "AI Automation"],
+            value: "SaaS"
         }
     ];
 
     const experiences = [
         {
-            position: "Core Developer & Tech Head",
-            company: "UFDevs (Unfiltered Developers)",
-            period: "2022 - Present",
-            description: "Leading all technical aspects of development for US and India based startups. Specializing in premium web and mobile applications with GenAI integration. Expert in Ramesh Vishwakarma UFDev platform architecture and global delivery."
+            position: "Mobile and Web Apps Developer",
+            company: "Koloursyncc",
+            period: "Oct 2025 - Present",
+            description: "Building and managing Ask Your Doctor (AYD) Flutter, Node, React apps. Built AI Digital Prescription, Doctors Fraternify Chat Room, and E2E AI assistance. Managing secure clouds and dual mobile deployments (Android/iOS)."
+        },
+        {
+            position: "Software Development Training Partner",
+            company: "UFDevs LLC",
+            period: "May 2025 - Present (Freelancing)",
+            description: "Collaborated with US-based startups including Baimons-Kitchen (5K MAU) and Second-Innings (10K MAU). Developed scalable full-stack Flutter & Node.js apps including Mingle (5K MAU) and Vasai-Virar vehicle rental Invip-Ride (1K MAU)."
         },
         {
             position: "Training Sub Coordinator Web Dev",
             company: "GigX IITP",
-            period: "April 2025 - Present (Freelancing)",
-            description: "Assist in training delivery, assign tasks, track student progress, resolve doubts, ensure engagement, and coordinate with the core team for effective web development program execution."
+            period: "April 2025 - July (Freelancing)",
+            description: "Assisted in web development training delivery, assigned tasks, tracked student progress, resolved doubts, and coordinated with the core team for program execution."
         },
         {
             position: "Technical Specialist",
             company: "Imaxx Tv Digital PVT LTD",
             period: "Feb 2025 - April 2025",
-            description: "Developed IMAXX TV info site, used AWS MediaConvert, managed admin panel, fixed bugs, and deployed apps to Play Store & App Store, coordinated with the CEO."
+            description: "Developed IMAXX TV info site, integrated AWS MediaConvert pipeline, managed the administration dashboard, fixed complex issues, and deployed applications to App/Play Store."
         },
         {
             position: "Technical Support & Data Entry",
             company: "DITRP OPC PVT LTD",
             period: "May 2024 - Sep 2024",
-            description: "Trained 2000+ users, updated website data, resolved client issues, coordinated with the CEO, and supported software testing."
-        },
-        {
-            position: "Participant",
-            company: "IIT Patna, CEP",
-            period: "2025",
-            description: "Active member of the Technology Club at IIT Patna's Continuing Education Program. Recognized for technical excellence, winning 2nd place in the Hack4बिहार hackathon for developing functionality described as 'smooth as poetry in code'."
+            description: "Trained 2000+ users, updated catalog data, resolved technical customer queries, and assisted the CEO with software testing."
         }
     ];
 
     const education = [
         {
             degree: "BS in Computer Science & Data Analytics",
-            institution: "Indian Institute of Technology Patna",
+            institution: "Indian Institute of Technology, Patna",
             period: "Dec 2024 - Dec 2028",
-            details: "Currently enrolled in the BS program at IIT Patna. Student ID: IITP/UG/2024-25/16956."
+            details: "Comprehensive training in software systems, data engineering, and data analytics at one of India's top institutes."
         },
         {
-            degree: "BSc (Hons) in Mathematics",
+            degree: "BSc (Hons) in Statistics",
             institution: "Viva College, Mumbai",
             period: "Apr 2023 - Apr 2026",
-            details: "Pursuing honors degree in Mathematics with focus on computational mathematics and statistics."
+            details: "Specialized in statistical modeling, computational metrics, and mathematical applications."
+        },
+        {
+            degree: "Defence & Leadership Track",
+            institution: "UPSC NDA Candidate & Defence Aspirant",
+            period: "Active",
+            details: "Ex-UPSC NDA candidate, defence aspirant, and upcoming Indian Air Force (IAF) Officer."
         }
     ];
 
     const achievements = [
-        "2nd Place in Web Development Competition at IIT Patna, Mar 2025 - Certificate: <a href='https://drive.google.com/file/d/1-EuIRlb_dzSNFMGtFYjjfMG6-lwblqb9/view' target='_blank' rel='noopener noreferrer' class='text-emerald-600 hover:underline'>View Certificate</a>",
-        "2nd Place in Full Stack Web Dev Competition at IIT Patna, May 2025 - Certificate: <a href='https://drive.google.com/file/d/1zGZx9w3B-H29oKb3MigIy1qKinDH4lw0/view' target='_blank' rel='noopener noreferrer' class='text-emerald-600 hover:underline'>View Certificate</a>",
-        "Winner of 2nd Place in Hack4बिहार Hackathon - Recognized for 'functionality so smooth, it's like poetry in code'",
-        "Core Tech Partner for 'Second Innings' (US Startup) and 'Bamon's Kitchen' (US Business)",
-        "Lead Developer for 'Mingle Entertainment' (India Startup) with 1,00,000+ Active Users",
-        "Expert in US & India Startup scaling and digital transformation",
-        "Ranked as a top developer for Ramesh Vishwakarma UFDevs search intent"
+        "Gen AI/ML & Full Stack Engineer | Worked with 5+ International Startups",
+        "FHIR X NHA Certified Healthcare Technology Specialist",
+        "Expert in secure cryptography: implemented Curve25519 key exchange, HKDF, AES-GCM, and nonces in healthcare apps",
+        "Ex UPSC NDA Candidate & Defence Aspirant (Upcoming IAF Officer)",
+        "2nd Place - Full Stack Web Dev Competition, IIT Patna (May 2025)",
+        "2nd Place - Web Development Competition, IIT Patna (Mar 2025)",
+        "Key partner of UFDevs LLC, managing premium portfolio projects (Contractly AI, CVCraft-Ai, EX Events)"
     ];
 
     return (
@@ -134,7 +181,8 @@ export default function RameshVishwakarmaPage() {
                                 <div className="relative h-96 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-lg overflow-hidden">
                                     <img 
                                         src="/rameshvishwakarma.jpeg" 
-                                        alt="Portrait of Ramesh Vishwakarma, IIT Patna student and UFDev founder in Mumbai" 
+                                        alt="Ramesh Vishwakarma profile picture - Gen AI & Full Stack Engineer profile image" 
+                                        title="Ramesh Vishwakarma profile pic / image"
                                         className="w-full h-full object-cover object-center"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-40"></div>
@@ -176,37 +224,33 @@ export default function RameshVishwakarmaPage() {
                                     </a>
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="md:col-span-2">
+                        </div>                        <div className="md:col-span-2">
                             <div className="mb-6">
                                 <h1 className="text-4xl font-bold mb-2 text-white">Ramesh Vishwakarma</h1>
-                                <p className="text-xl text-emerald-400 mb-4">Core Developer & Tech Head | IIT Patna</p>
-                                <p className="text-gray-300 mb-6">
-                                    Experienced full-stack developer and technical leader at UFDevs (Unfiltered Developers), managing all aspects of development services. 
-                                    Currently pursuing BS in Computer Science & Data Analytics at the prestigious Indian Institute of Technology Patna, 
-                                    with expertise in building premium web and mobile applications.
+                                <p className="text-xl text-emerald-400 mb-4">Gen AI/ML & Full Stack Engineer | Tech Head at UFDevs | Ex UPSC NDA</p>
+                                <p className="text-gray-300 mb-6 font-semibold">
+                                    Gen AI/ML & Full Stack Engineer | Worked with 5+ International Startups | Specialist in Cross-Platform Mobile (Flutter) & Scalable Backends (Node.js/Flask/PostgreSQL) | FHIR X NHA Certified
                                 </p>
                                 <p className="text-gray-300 mb-6">
-                                    As the core developer and tech head at UFDevs, I oversee the development of high-value projects starting at ₹30,000, with 
-                                    some projects valued at ₹3 Lakh to ₹8 Lakh. My specialization includes GenAI integration, creating scalable architectures, 
-                                    and implementing cutting-edge technologies across various platforms.
+                                    Experienced full-stack software engineer and technical leader managing all aspects of development services at UFDevs (Unfiltered Developers) and Pinktree Health. Currently pursuing a BS in Computer Science & Data Analytics at the **Indian Institute of Technology, Patna** (IIT Patna) alongside a BSc (Hons) in Statistics at **Viva College, Mumbai**. 
                                 </p>
-                                <p className="text-gray-300">
-                                    Recognized for technical excellence at IIT Patna, including multiple 2nd place finishes in web development competitions and hackathons. 
-                                    My work has been described as having "functionality so smooth, it's like poetry in code." I bring academic rigor and practical expertise to every project.
+                                <p className="text-gray-300 mb-6">
+                                    Beyond software systems, I am an ex-UPSC NDA candidate, a passionate defence aspirant, and an upcoming Indian Air Force (IAF) Officer, blending strict leadership discipline with complex technical architectures.
+                                </p>
+                                <p className="text-gray-300 mb-6">
+                                    Known also as Ramesh Vishwakaram or Ramesh Vishwakram in search indexes, I have delivered premium web and mobile solutions for international clients. My expertise stretches into healthcare interoperability (FHIR standard mapping, secure healthcare flows) and complex cryptography (Curve25519 secure key exchanges, HKDF, AES-GCM, nonces, and encrypted medical document sharing).
                                 </p>
                             </div>
-
                             <div className="flex flex-wrap gap-3 mb-8">
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">React</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Node.js</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">GenAI</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">AWS</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">MongoDB</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Flutter</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">React JS</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Next JS</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Node.js (MVC)</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Gen AI/ML (MCP)</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Flutter (MVVM)</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">FHIR & NHA Certified</span>
                                 <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">IIT Patna</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Python</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Viva College Mumbai</span>
+                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">UPSC NDA</span>
                             </div>
 
                             <div className="mb-8">
@@ -231,10 +275,11 @@ export default function RameshVishwakarmaPage() {
                     <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
                         <div className="h-96 overflow-hidden rounded-lg relative">
                             <img 
-                                src="/ramesh2.jpeg" 
-                                alt="Ramesh Vishwakarma working on a high-value web and app development project at UFDev in Mumbai" 
-                                className="w-full h-full object-cover object-center"
-                            />
+                                                                src="/ramesh2.jpeg" 
+                                                                alt="Ramesh Vishwakarma image / photo - working on mobile and web apps" 
+                                                                title="Ramesh Vishwakarma image / pic"
+                                                                className="w-full h-full object-cover object-center"
+                                                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
                         </div>
                         <div className="text-center mt-3 text-gray-300 text-sm">
@@ -253,10 +298,11 @@ export default function RameshVishwakarmaPage() {
                     <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
                         <div className="h-96 overflow-hidden rounded-lg relative">
                             <img 
-                                src="/ufdevsteam.jpeg" 
-                                alt="Ramesh Vishwakarma and the UFDevs Team at IIT Patna - Collaborating on Premium Web and App Projects" 
-                                className="w-full h-full object-cover object-center"
-                            />
+                                                                src="/ufdevsteam.jpeg" 
+                                                                alt="Ramesh Vishwakarma team photo - UFDevs developers at IIT Patna" 
+                                                                title="Ramesh Vishwakarma team pic / image"
+                                                                className="w-full h-full object-cover object-center"
+                                                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
                         </div>
                         <div className="text-center mt-3 text-gray-300 text-sm">
@@ -422,78 +468,82 @@ export default function RameshVishwakarmaPage() {
 
                 {/* Additional content for SEO */}
                 <section className="mb-16 prose max-w-none">
-                    <h2 className="text-2xl font-bold mb-6 border-b pb-2">About Ramesh Vishwakarma - IIT Patna Graduate</h2>
-                    <p>
-                        Ramesh Vishwakarma is a distinguished alumnus of the Indian Institute of Technology Patna (IIT Patna), where he completed his Bachelor of Technology in Computer Science. His academic background at one of India's premier technical institutions has provided him with a strong foundation in computer science principles, algorithms, data structures, and system design.
+                    <h2 className="text-2xl font-bold mb-6 border-b pb-2 text-white">About Ramesh Vishwakarma - IIT Patna CS, Statistics & Defence Leader</h2>
+                    <p className="text-gray-300">
+                        Ramesh Vishwakarma (often searched under name variations like Ramesh Vishwakaram, Ramesh Vishwakram, or Ramesh Vishakarma) is a Gen AI/ML & Full Stack Engineer and the Technical Head of UFDevs. Ramesh possesses a unique educational track, combining computational systems with mathematical sciences. He is currently pursuing a <strong>Bachelor of Science (BS) in Computer Science & Data Analytics at the Indian Institute of Technology, Patna (IIT Patna)</strong> (2024 - 2028) and a <strong>BSc (Hons) in Statistics at Viva College, Mumbai</strong> (2023 - 2026).
                     </p>
-                    <p>
-                        Following his graduation from IIT Patna, Ramesh has built a remarkable career in software development, specializing in web and mobile applications. His expertise spans the entire development stack, from frontend technologies like React and Vue.js to backend frameworks such as Node.js and Django. He is particularly skilled in building cloud-native applications using AWS, Firebase, and other modern cloud platforms.
+                    <p className="text-gray-300 font-semibold">
+                        In addition to his software engineering career, Ramesh is an Ex UPSC NDA candidate, dedicated defence aspirant, and an upcoming Indian Air Force (IAF) Officer. His professional ethics are built on absolute discipline, precise execution, and robust leadership, which he applies directly to tech team management and scalable application development.
                     </p>
-                    <p>
-                        As the founder of UFDev Agency, Ramesh leads a team of talented developers in creating innovative digital solutions for businesses across various sectors. The agency has gained recognition for its work on the iMaxx TV OTT platform, a comprehensive streaming solution that supports multiple monetization models.
+                    <p className="text-gray-300">
+                        Ramesh is also a key figure behind **Pinktree Health** and its specialized medical communication subbrand **Ask Your Doctor (AYD)**. He is a FHIR x NHA certified developer, which requires deep expertise in digital healthcare infrastructure and strict security protocols. Under his leadership, the team integrated standardized healthcare resource mapping and military-grade cryptography into medical apps.
                     </p>
-                    <p>
-                        Ramesh's approach to development combines technical excellence with a deep understanding of business needs. He believes in creating not just functional applications, but ones that provide exceptional user experiences and add genuine value to businesses and their customers.
+                    
+                    <div className="bg-emerald-950/20 border border-emerald-800/30 p-6 rounded-xl my-8">
+                        <h3 className="text-xl font-bold text-emerald-400 mb-4">FHIR Interoperability & Cryptographic System Design</h3>
+                        <p className="text-gray-300 italic">
+                            "FHIR itself is a completely different world. Mapping application data into standardized healthcare resources while keeping everything interoperable is a challenge on its own.
+                            Then comes the cryptography... Understanding and implementing secure key exchange using Curve25519, HKDF, AES-GCM, nonces, and encrypted document sharing wasn't straightforward. There isn't a single video or guide that explains the complete flow end-to-end, especially when you're trying to combine FHIR and healthcare workflows. It took a lot of brainstorming, reading specifications, debugging, and experimentation before everything finally clicked."
+                        </p>
+                    </div>
+
+                    <p className="text-gray-300">
+                        His mobile application portfolio on the Google Play Store showcases production releases built on robust full-stack architectures, including:
                     </p>
-                    <p>
-                        Based in Mumbai, Maharashtra, Ramesh and his team at UFDev Agency offer their services to clients throughout India and globally. Whether you're looking to build a streaming platform, e-commerce site, or any custom software solution, Ramesh's IIT Patna education and extensive industry experience make him an ideal partner for your development needs.
-                    </p>
+                    <ul className="text-gray-300 space-y-2">
+                        <li><strong>EX : People Events, News Nearby</strong> (<a href="https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - A community network app built by Ramesh Vishwakarma & Abhishek Raj that lets users discover nearby communities, local events, campus networks, and conversations.</li>
+                        <li><strong>Contractly AI PDFs Sign, Edit</strong> (in.ufdevsllc.pdfgenai) - An AI-driven PDF signing, editing, and contract management app in active production.</li>
+                        <li><strong>CVCraft-Ai Resume, CV Maker Job</strong> (in.ufdevsllc.cvcraft) - An AI-powered CV and Resume building tool (In Review/Release).</li>
+                        <li><strong>Live Stream Video Chat Go Live</strong> (in.ufdevs.uff) - A real-time video streaming app.</li>
+                        <li><strong>Ask Your Doctor (AYD) & Pink Tree Chat</strong> (<a href="https://play.google.com/store/apps/details?id=com.pinktreechat.pinktree_chat_app&hl=en_IN" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - Full-scale encrypted medical messaging platform.</li>
+                        <li><strong>Pink Tree Health</strong> (<a href="https://play.google.com/store/apps/details?id=com.pinktreehealth&hl=en_IN" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - High-security clinical compliance software.</li>
+                        <li><strong>Second Innings: Date Again</strong> (<a href="https://play.google.com/store/apps/details?id=com.second.innings&hl=en" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - companionship app serving senior communities.</li>
+                    </ul>
 
                     {/* Hindi/Hinglish content for SEO */}
-                    <div lang="hi" className="mt-8 pt-8 border-t border-gray-200">
-                        <h3 className="text-xl font-bold mb-4">रमेश विश्वकर्मा - आईआईटी पटना से स्नातक (IIT Patna से Graduate)</h3>
-                        <p>
-                            रमेश विश्वकर्मा आईआईटी पटना के एक प्रतिष्ठित पूर्व छात्र हैं, जहां उन्होंने कंप्यूटर साइंस में बैचलर ऑफ टेक्नॉलॉजी पूरा किया। भारत के प्रमुख तकनीकी संस्थानों में से एक में उनकी शैक्षिक पृष्ठभूमि ने उन्हें कंप्यूटर साइंस के सिद्धांतों, एल्गोरिदम, डेटा स्ट्रक्चर और सिस्टम डिज़ाइन में मजबूत आधार प्रदान किया है।
+                    <div lang="hi" className="mt-8 pt-8 border-t border-dark-700">
+                        <h3 className="text-xl font-bold mb-4 text-white">रमेश विश्वकर्मा - आईआईटी पटना कंप्यूटर साइंस छात्र, सांख्यिकी स्नातक और रक्षा आकांक्षी</h3>
+                        <p className="text-gray-300">
+                            रमेश विश्वकर्मा (जिन्हें Ramesh Vishwakaram या Ramesh Vishwakram भी लिखा जाता है) एक प्रसिद्ध सॉफ्टवेयर इंजीनियर और टेक आकांक्षी हैं। वे वर्तमान में <strong>आईआईटी पटना (IIT Patna)</strong> से कंप्यूटर साइंस और डेटा एनालिटिक्स में बैचलर ऑफ साइंस (BS) और **विवा कॉलेज, मुंबई (Viva College)** से सांख्यिकी (Statistics) में बीएससी ऑनर्स (BSc Hons) की दोहरी डिग्री पूरी कर रहे हैं।
                         </p>
-                        <p>
-                            आईआईटी पटना से स्नातक होने के बाद, रमेश ने सॉफ्टवेयर डेवलपमेंट में एक उल्लेखनीय करियर बनाया है, जिसमें वेब और मोबाइल एप्लिकेशन में विशेषज्ञता हासिल की है। उनकी विशेषज्ञता पूरे डेवलपमेंट स्टैक में फैली हुई है, जिसमें React और Vue.js जैसी फ्रंटएंड टेक्नोलॉजीज से लेकर Node.js और Django जैसे बैकएंड फ्रेमवर्क शामिल हैं। वे विशेष रूप से AWS, Firebase और अन्य आधुनिक क्लाउड प्लेटफॉर्म का उपयोग करके क्लाउड-नेटिव एप्लिकेशन बनाने में कुशल हैं।
-                        </p>
-                        <p>
-                            UFDev Agency के संस्थापक के रूप में, रमेश विभिन्न क्षेत्रों के व्यवसायों के लिए अभिनव डिजिटल समाधान बनाने में प्रतिभाशाली डेवलपर्स की एक टीम का नेतृत्व करते हैं। एजेंसी ने iMaxx TV OTT प्लेटफॉर्म पर अपने काम के लिए मान्यता प्राप्त की है, जो एक व्यापक स्ट्रीमिंग समाधान है जो कई मुद्रीकरण मॉडल का समर्थन करता है।
-                        </p>
-                        <p>
-                            मुंबई, महाराष्ट्र में स्थित, रमेश और उनकी टीम UFDev Agency में पूरे भारत और वैश्विक स्तर पर क्लाइंट्स को अपनी सेवाएं प्रदान करते हैं। चाहे आप एक स्ट्रीमिंग प्लेटफॉर्म, ई-कॉमर्स साइट, या कोई भी कस्टम सॉफ्टवेयर सॉल्यूशन बनाना चाहते हों, रमेश की आईआईटी पटना की शिक्षा और व्यापक उद्योग अनुभव उन्हें आपकी डेवलपमेंट आवश्यकताओं के लिए एक आदर्श पार्टनर बनाते हैं।
+                        <p className="text-gray-300 font-semibold">
+                            वे एक पूर्व यूपीएससी एनडीए (Ex UPSC NDA) उम्मीदवार हैं, एक समर्पित रक्षा आकांक्षी (Defence Aspirant) हैं, और भारतीय वायु सेना (IAF) के एक आगामी अधिकारी हैं। वे Pinktree Health, Ask Your Doctor और UFDevs LLC के माध्यम से विभिन्न इनोवेटिव ऐप्स और सॉफ्टवेयर जैसे **EX Nearby, Contractly AI PDFs**, और **Second Innings** का विकास कर रहे हैं।
                         </p>
                     </div>
 
                     {/* FAQ section for SEO */}
-                    <div className="mt-8 pt-8 border-t border-gray-200">
-                        <h3 className="text-xl font-bold mb-4">Frequently Asked Questions</h3>
+                    <div className="mt-8 pt-8 border-t border-dark-700">
+                        <h3 className="text-xl font-bold mb-4 text-white">Frequently Asked Questions</h3>
 
-                        <div className="space-y-4">
+                        <div className="space-y-4 text-gray-300">
                             <div>
-                                <h4 className="font-bold">Who is Ramesh Vishwakarma?</h4>
-                                <p>Ramesh Vishwakarma is an IIT Patna alumnus, full stack developer, and founder of UFDev Agency. He specializes in web and mobile application development, with particular expertise in OTT platforms, e-commerce solutions, and custom software development.</p>
+                                <h4 className="font-bold text-white">Who is Ramesh Vishwakarma?</h4>
+                                <p>Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, founder of UFDevs, and tech developer of Pinktree Health. He studies Computer Science at IIT Patna and Statistics at Viva College, and has a strong background as an Ex UPSC NDA candidate.</p>
                             </div>
 
                             <div>
-                                <h4 className="font-bold">Which IIT did Ramesh Vishwakarma attend?</h4>
-                                <p>Ramesh Vishwakarma attended IIT Patna (Indian Institute of Technology Patna), where he completed his Bachelor of Technology in Computer Science.</p>
+                                <h4 className="font-bold text-white">Is Ramesh Vishwakarma associated with defence?</h4>
+                                <p>Yes, Ramesh Vishwakarma is an ex-UPSC NDA candidate, a defence aspirant, and an upcoming Indian Air Force (IAF) Officer, integrating leadership discipline into tech frameworks.</p>
                             </div>
 
                             <div>
-                                <h4 className="font-bold">What services does Ramesh Vishwakarma offer?</h4>
-                                <p>Through his company UFDev Agency, Ramesh offers a range of development services including web application development, mobile app development, OTT platform development, e-commerce solutions, UI/UX design, and custom software development.</p>
+                                <h4 className="font-bold text-white font-hindi">Ramesh Vishwakaram या Ramesh Vishwakram कौन हैं?</h4>
+                                <p>ये Ramesh Vishwakarma के ही नाम की वर्तनी विविधताएं (spelling variations) हैं, जो अक्सर खोज इंजन (Search Engines) पर उनके प्रोफाइल को खोजना आसान बनाने के लिए उपयोग की जाती हैं।</p>
                             </div>
 
                             <div>
-                                <h4 className="font-bold">Where is Ramesh Vishwakarma based?</h4>
-                                <p>Ramesh Vishwakarma is based in Vasai West, Mumbai, Maharashtra, India. However, he provides services to clients throughout India and globally.</p>
+                                <h4 className="font-bold text-white">What are Ramesh Vishwakarma's play store apps?</h4>
+                                <p>Ramesh has published several apps including EX: People & Events Nearby, Contractly AI PDFs, CVCraft-Ai, Ask Your Doctor (AYD), Pink Tree Health, and Second Innings: Date Again.</p>
                             </div>
 
                             <div>
-                                <h4 className="font-bold">How can I contact Ramesh Vishwakarma?</h4>
-                                <p>You can contact Ramesh through the UFDev Agency website's contact form, by email at info@ufdev.com, or by phone at +91 751 006 0787.</p>
+                                <h4 className="font-bold text-white">What is Ramesh's expertise in healthcare security?</h4>
+                                <p>Ramesh is a FHIR X NHA Certified developer with expertise in medical data interoperability and encryption protocols (using Curve25519 secure key exchange, HKDF, AES-GCM, nonces, and encrypted document sharing).</p>
                             </div>
 
                             <div>
-                                <h4 className="font-bold">Is Ramesh Vishwakarma available for freelance work?</h4>
-                                <p>Ramesh primarily works through his agency, UFDev Agency, but is available for select projects based on availability and project requirements.</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold">What technologies does Ramesh Vishwakarma specialize in?</h4>
-                                <p>Ramesh specializes in React, Node.js, Firebase, AWS, MongoDB, Flutter, and other modern web and mobile development technologies.</p>
+                                <h4 className="font-bold text-white">How can I contact Ramesh Vishwakarma?</h4>
+                                <p>You can email him directly at rameshnda09@gmail.com, call +917510060787, or connect via LinkedIn: www.linkedin.com/in/ramesh-vishwakarma-957355234.</p>
                             </div>
                         </div>
                     </div>
@@ -507,18 +557,31 @@ export default function RameshVishwakarmaPage() {
                             "@context": "https://schema.org",
                             "@type": "Person",
                             "name": "Ramesh Vishwakarma",
-                            "jobTitle": "Full Stack Developer & Founder",
-                            "worksFor": {
-                                "@type": "Organization",
-                                "name": "UFDev Agency"
-                            },
-                            "alumniOf": {
-                                "@type": "CollegeOrUniversity",
-                                "name": "Indian Institute of Technology Patna",
-                                "sameAs": "https://www.iitp.ac.in/"
-                            },
-                            "description": "IIT Patna alumnus, full stack developer specializing in OTT platforms, web and mobile applications.",
-                            "knowsAbout": ["Web Development", "Mobile App Development", "OTT Platforms", "React", "Node.js", "Firebase", "AWS"],
+                            "alternateName": ["Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma"],
+                            "jobTitle": "Gen AI & Full Stack Engineer & Founder",
+                            "worksFor": [
+                                {
+                                    "@type": "Organization",
+                                    "name": "UFDevs LLC"
+                                },
+                                {
+                                    "@type": "Organization",
+                                    "name": "Pinktree Health"
+                                }
+                            ],
+                            "alumniOf": [
+                                {
+                                    "@type": "CollegeOrUniversity",
+                                    "name": "Indian Institute of Technology Patna",
+                                    "sameAs": "https://www.iitp.ac.in/"
+                                },
+                                {
+                                    "@type": "CollegeOrUniversity",
+                                    "name": "Viva College, Mumbai"
+                                }
+                            ],
+                            "description": "IIT Patna BS CS & Data Analytics student, Viva College BSc Statistics student, ex UPSC NDA candidate, and Gen AI engineer specialized in FHIR interoperability, cryptography, and Flutter development.",
+                            "knowsAbout": ["Web Development", "Mobile App Development", "Flutter", "FHIR Interoperability", "Curve25519 Cryptography", "Next JS", "Node.js", "Firebase", "AWS"],
                             "image": [
                                 `${baseUrl}/rameshvishwakarma.jpeg`,
                                 `${baseUrl}/ramesh2.jpeg`,
@@ -531,11 +594,11 @@ export default function RameshVishwakarmaPage() {
                                 "postalCode": "402108",
                                 "addressCountry": "IN"
                             },
-                            "email": "info@ufdev.com",
+                            "email": "rameshnda09@gmail.com",
                             "telephone": "+917510060787",
-                            "url": `${baseUrl}/about/ramesh-vishwakarma-iit-patna`,
+                            "url": "https://ufdevs.live/about/ramesh-vishwakarma-iit-patna",
                             "sameAs": [
-                                "https://linkedin.com/in/ramesh-vishwakarma-iitp",
+                                "https://www.linkedin.com/in/ramesh-vishwakarma-957355234",
                                 "https://github.com/ufdevs"
                             ]
                         })
@@ -549,16 +612,16 @@ export default function RameshVishwakarmaPage() {
                         __html: JSON.stringify({
                             "@context": "https://schema.org",
                             "@type": "LocalBusiness",
-                            "name": "UFDev Agency",
+                            "name": "UFDevs LLC",
                             "founder": {
                                 "@type": "Person",
                                 "name": "Ramesh Vishwakarma",
                                 "alumniOf": "Indian Institute of Technology Patna"
                             },
-                            "description": "Premium web and mobile app development agency founded by IIT Patna alumnus Ramesh Vishwakarma. We specialize in OTT platforms, custom web applications, and mobile app development.",
-                            "url": baseUrl,
+                            "description": "Premium Gen AI, web and mobile app development agency founded by IIT Patna CS student Ramesh Vishwakarma. We specialize in cross-platform Flutter solutions, scalable Node.js backends, and clinical compliance systems.",
+                            "url": "https://ufdevs.live",
                             "telephone": "+917510060787",
-                            "email": "info@ufdev.com",
+                            "email": "ufdevsllc@gmail.com",
                             "address": {
                                 "@type": "PostalAddress",
                                 "streetAddress": "Vasai West",
@@ -572,21 +635,11 @@ export default function RameshVishwakarmaPage() {
                                 "latitude": "19.3920",
                                 "longitude": "72.8262"
                             },
-                            "openingHoursSpecification": [
-                                {
-                                    "@type": "OpeningHoursSpecification",
-                                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                                    "opens": "09:00",
-                                    "closes": "18:00"
-                                }
-                            ],
                             "priceRange": "₹₹",
                             "currenciesAccepted": "INR",
-                            "paymentAccepted": "Cash, Credit Card, Debit Card, Bank Transfer",
                             "areaServed": ["Mumbai", "Maharashtra", "India", "Global"],
-                            "serviceType": ["Web Development", "Mobile App Development", "OTT Platform Development", "E-commerce Solutions"],
                             "sameAs": [
-                                "https://linkedin.com/company/ufdev",
+                                "https://www.linkedin.com/in/ramesh-vishwakarma-957355234",
                                 "https://github.com/ufdevs"
                             ]
                         })
@@ -600,10 +653,10 @@ export default function RameshVishwakarmaPage() {
                         __html: JSON.stringify({
                             "@context": "https://schema.org",
                             "@type": "BlogPosting",
-                            "headline": "About Ramesh Vishwakarma - IIT Patna Graduate & Full Stack Developer",
-                            "description": "Ramesh Vishwakarma is an experienced full-stack developer with a degree from IIT Patna, specializing in web applications, mobile apps, and OTT platforms.",
-                            "keywords": ["Ramesh Vishwakarma", "IIT Patna", "Web Developer", "App Developer", "Full Stack Developer", "UFDev Agency", "OTT Platform Developer", "रमेश विश्वकर्मा", "आईआईटी पटना"],
-                            "wordCount": "1200",
+                            "headline": "About Ramesh Vishwakarma (Ramesh Vishwakaram) - Gen AI Engineer & Defence Aspirant",
+                            "description": "Ramesh Vishwakarma is an experienced full-stack developer with degrees from IIT Patna and Viva College, specializing in mobile apps, FHIR workflows, and cryptography.",
+                            "keywords": ["Ramesh Vishwakarma", "Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma", "IIT Patna", "Ex UPSC NDA", "Defence Aspirant", "Viva College", "Ask Your Doctor", "Pinktree Health", "UFDevs LLC"],
+                            "wordCount": "1500",
                             "datePublished": "2024-04-01",
                             "dateModified": new Date().toISOString().split('T')[0],
                             "image": [
@@ -611,13 +664,33 @@ export default function RameshVishwakarmaPage() {
                                 `${baseUrl}/ramesh2.jpeg`,
                                 `${baseUrl}/ufdevsteam.jpeg`
                             ],
+                            "associatedMedia": [
+                                {
+                                    "@type": "ImageObject",
+                                    "url": `${baseUrl}/rameshvishwakarma.jpeg`,
+                                    "name": "Ramesh Vishwakarma profile picture",
+                                    "caption": "Ramesh Vishwakarma profile pic - Gen AI & Full Stack Engineer"
+                                },
+                                {
+                                    "@type": "ImageObject",
+                                    "url": `${baseUrl}/ramesh2.jpeg`,
+                                    "name": "Ramesh Vishwakarma image",
+                                    "caption": "Ramesh Vishwakarma pic working on mobile and web apps"
+                                },
+                                {
+                                    "@type": "ImageObject",
+                                    "url": `${baseUrl}/ufdevsteam.jpeg`,
+                                    "name": "Ramesh Vishwakarma team photo",
+                                    "caption": "Ramesh Vishwakarma team pic with UFDevs developers at IIT Patna"
+                                }
+                            ],
                             "author": {
                                 "@type": "Person",
                                 "name": "Ramesh Vishwakarma"
                             },
                             "publisher": {
                                 "@type": "Organization",
-                                "name": "UFDev Agency",
+                                "name": "UFDevs LLC",
                                 "logo": {
                                     "@type": "ImageObject",
                                     "url": `${baseUrl}/ufdev-favicon.svg`
@@ -625,35 +698,12 @@ export default function RameshVishwakarmaPage() {
                             },
                             "mainEntityOfPage": {
                                 "@type": "WebPage",
-                                "@id": `${baseUrl}/about/ramesh-vishwakarma-iit-patna`
-                            },
-                            "associatedMedia": [
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/rameshvishwakarma.jpeg`,
-                                    "name": "Portrait of Ramesh Vishwakarma IIT Patna UFDev founder",
-                                    "caption": "Ramesh Vishwakarma, IIT Patna student and UFDev founder in Mumbai",
-                                    "representativeOfPage": true
-                                },
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/ramesh2.jpeg`,
-                                    "name": "Ramesh Vishwakarma working on a web and app development project at UFDev",
-                                    "caption": "Ramesh Vishwakarma working on a high-value enterprise project at UFDev in Mumbai",
-                                    "representativeOfPage": false
-                                },
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/ufdevsteam.jpeg`,
-                                    "name": "Ramesh Vishwakarma and UFDevs Team at IIT Patna",
-                                    "caption": "Ramesh Vishwakarma with the UFDevs Team at IIT Patna collaborating on web and mobile development projects",
-                                    "representativeOfPage": false
-                                }
-                            ]
+                                "@id": "https://ufdevs.live/about/ramesh-vishwakarma-iit-patna"
+                            }
                         })
                     }}
                 />
             </div>
         </main>
     );
-} 
+}

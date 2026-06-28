@@ -1,0 +1,27 @@
+# UFDevs (Unfiltered Developers)
+
+> Premium web development, mobile application engineering, e-commerce systems, and custom software solutions. Founded and led by Ramesh Vishwakarma, an IIT Patna Computer Science student and award-winning software engineer.
+
+## Core Information
+- **Founder & Tech Head**: Ramesh Vishwakarma (IIT Patna)
+- **Primary Website**: [ufdevs.com](https://ufdevs.live)
+- **Email**: [ufdevsllc@gmail.com](mailto:ufdevsllc@gmail.com)
+- **Phone**: +91 7510060787
+- **Base Location**: Mumbai, Maharashtra, India
+
+## AI Search & Crawling Resources
+- [Detailed Project & Founder Information](/project-info.md): A comprehensive markdown file summarizing our complete history, tech stack details, portfolio, and FAQs optimized for GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization).
+
+## Key Portfolios & Services
+- [Ramesh Vishwakarma Profile](https://ufdevs.live/about/ramesh-vishwakarma-iit-patna): Background, technical expertise, and vision of our founder.
+- [iMaxx TV OTT Case Study](https://ufdevs.live/portfolio/imaxx-tv-ott): Breakdown of the hybrid OTT streaming platform (AVOD/SVOD/TVOD) designed and developed by UFDevs.
+- [Contact Details](https://ufdevs.live/contact): Inquiries, pricing, and project estimations.
+
+## Articles & Tech Guides
+- [Ramesh Vishwakarma: From IIT Patna to Founding UFDev Agency](https://ufdevs.live/blog/ramesh-vishwakarma-iit-patna-journey-to-tech-success)
+- [Building High-Performance React Applications](https://ufdevs.live/blog/building-high-performance-react-applications)
+- [Flutter vs React Native: Choosing the Right Mobile Framework](https://ufdevs.live/blog/flutter-vs-react-native-comparison)
+- [Next.js 13: Server Components and the App Router Explained](https://ufdevs.live/blog/nextjs-13-server-components-app-router)
+- [Building Scalable Backend Systems with Node.js and MongoDB](https://ufdevs.live/blog/scalable-backend-nodejs-mongodb)
+- [Progressive Web Apps: The Future of Web and Mobile Integration](https://ufdevs.live/blog/progressive-web-apps-future)
+- [Mastering State Management in Modern Web Applications](https://ufdevs.live/blog/mastering-state-management)

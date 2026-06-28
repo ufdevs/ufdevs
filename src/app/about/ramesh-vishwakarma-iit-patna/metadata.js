@@ -1,11 +1,11 @@
 // SEO metadata - extremely rich for targeting specific searches
 export const metadata = {
-    title: 'Ramesh Vishwakarma - Core Developer & Tech Head in Mumbai | IIT Patna | UFDevs',
-    description: 'Ramesh Vishwakarma is a Core Developer & Tech Head at UFDevs, based in Mumbai and a student at IIT Patna pursuing BSc Honors in Computer Science & Data Analytics. Award-winning developer recognized for technical excellence at Hack4बिहार hackathon.',
-    keywords: 'Ramesh Vishwakarma, IIT Patna, UFDevs, Unfiltered Developers, web development, mobile app development, GenAI integration, Hack4बिहार, BSc Honors Computer Science, full stack developer, technology club IIT Patna, ramesh vishwakarma iit patna, ramesh vishwakarma ufdevs, ramesh vishwakarma mumbai, रमेश विश्वकर्मा मुंबई',
+    title: 'Ramesh Vishwakarma (Ramesh Vishwakaram) - Gen AI & Full Stack Engineer | IIT Patna | Ex UPSC NDA | UFDevs',
+    description: 'Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, Tech Head at UFDevs, ex-UPSC NDA candidate, defence aspirant, and upcoming IAF officer. Enrolled at IIT Patna (BS in CS & Data Analytics) and Viva College (BSc Hons in Statistics), specializing in cross-platform mobile development (Flutter), FHIR interoperability, and scalable backends.',
+    keywords: 'Ramesh Vishwakarma, Ramesh Vishwakaram, Ramesh Vishwakram, Ramesh Vishakarma, IIT Patna, UFDevs, Unfiltered Developers, Web development, Mobile app development, Flutter, Node.js, GenAI, FHIR NHA certified, Ex UPSC NDA, Defence aspirant, Upcoming IAF officer, Hack4बिहार, BSc Honors Computer Science, Viva College statistics, full stack developer, ramesh vishwakarma iit patna, ramesh vishwakarma ufdevs, ramesh vishwakarma mumbai, रमेश विश्वकर्मा मुंबई, ask your doctor pinktree health',
     openGraph: {
-        title: 'Ramesh Vishwakarma - Core Developer & Tech Head in Mumbai | IIT Patna | UFDevs',
-        description: 'Core Developer & Tech Head at UFDevs in Mumbai, IIT Patna student, and award-winning developer specializing in premium web and mobile applications with GenAI integration.',
+        title: 'Ramesh Vishwakarma - Gen AI & Full Stack Engineer | IIT Patna | Ex UPSC NDA',
+        description: 'Core Developer & Tech Head at UFDevs, IIT Patna CS student, ex UPSC NDA candidate, defence aspirant, and upcoming IAF officer specializing in Flutter, scalable backends, and FHIR interoperability.',
         url: '/about/ramesh-vishwakarma-iit-patna',
         siteName: 'UFDevs',
         locale: 'en_US',
@@ -15,29 +15,29 @@ export const metadata = {
                 url: '/rameshvishwakarma.jpeg',
                 width: 1200,
                 height: 1600,
-                alt: 'Ramesh Vishwakarma - IIT Patna graduate and full stack developer in Mumbai',
+                alt: 'Ramesh Vishwakarma profile picture - Gen AI & Full Stack Engineer profile image',
             },
             {
                 url: '/ramesh2.jpeg',
                 width: 1200,
                 height: 800,
-                alt: 'Ramesh Vishwakarma working on web and app development projects in Mumbai',
+                alt: 'Ramesh Vishwakarma photo / pic - working on mobile and web apps',
             },
             {
                 url: '/ufdevsteam.jpeg',
                 width: 1280,
                 height: 720,
-                alt: 'Ramesh Vishwakarma and the UFDevs Team at IIT Patna - Expert Web & App Developers',
+                alt: 'Ramesh Vishwakarma team photo - UFDevs developers at IIT Patna',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Ramesh Vishwakarma - Core Developer & Tech Head in Mumbai | IIT Patna',
-        description: 'Core Developer & Tech Head at UFDevs, IIT Patna student, and award-winning developer specializing in premium web and mobile applications.',
+        title: 'Ramesh Vishwakarma - IIT Patna CS | Ex UPSC NDA | Tech Head at UFDevs',
+        description: 'Core Tech Head at UFDevs, Gen AI & Full Stack Engineer, ex UPSC NDA candidate, and upcoming IAF officer.',
         creator: '@ufdevs',
     },
     alternates: {
-        canonical: 'https://ufdevs.me/about/ramesh-vishwakarma-iit-patna',
+        canonical: 'https://ufdevs.live/about/ramesh-vishwakarma-iit-patna',
     }
-}; 
+};

@@ -1,5 +1,5 @@
 # UFDevs - Robots.txt
-# Website: https://ufdevs.com
+# Website: https://ufdevs.live
 
 User-agent: *
 Allow: /
@@ -26,7 +26,7 @@ Disallow: /*?s=*
 Disallow: /*?search=*
 
 # Sitemaps
-Sitemap: https://ufdevs.com/sitemap.xml
+Sitemap: https://ufdevs.live/sitemap.xml
 
 # Crawl-delay for specific bots
 User-agent: Googlebot

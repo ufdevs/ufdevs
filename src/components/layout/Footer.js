@@ -62,8 +62,8 @@ const Footer = () => {
                             </div>
                             <div className="flex items-start">
                                 <FiMail className="text-emerald-400 mt-1 mr-3" />
-                                <a href="mailto:info@ufdev.com" className="text-gray-300 hover:text-emerald-400">
-                                    info@ufdev.com
+                                <a href="mailto:ufdevsllc@gmail.com" className="text-gray-300 hover:text-emerald-400">
+                                    ufdevsllc@gmail.com
                                 </a>
                             </div>
                             <div className="flex items-start">
@@ -124,16 +124,16 @@ const Footer = () => {
                         &copy; {year} UFDev.LLC. All rights reserved.
                     </div>
                     <div className="flex space-x-4">
-                        <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
+                        <a href="https://www.linkedin.com/in/ufdevs-llcs" className="text-gray-400 hover:text-emerald-400 transition-colors">
                             <FiLinkedin size={20} />
                         </a>
-                        <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
+                        <a href="https://x.com/CrowdTaskGlobe" className="text-gray-400 hover:text-emerald-400 transition-colors">
                             <FiTwitter size={20} />
                         </a>
-                        <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
+                        <a href="https://www.instagram.com/ufdevsllc/" className="text-gray-400 hover:text-emerald-400 transition-colors">
                             <FiInstagram size={20} />
                         </a>
-                        <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
+                        <a href="https://github.com/ufdevsllc" className="text-gray-400 hover:text-emerald-400 transition-colors">
                             <FiGithub size={20} />
                         </a>
                     </div>
