@@ -144,12 +144,16 @@ export default function PortfolioPage() {
                                         ))}
                                     </div>
 
-                                    <Link
-                                        href={project.link}
-                                        className="inline-flex items-center text-emerald-400 hover:text-emerald-300 font-medium"
-                                    >
-                                        View Project <FiExternalLink className="ml-1" />
-                                    </Link>
+                                    {project.link && (
+                                        <Link
+                                            href={project.link}
+                                            target={project.link.startsWith('http') ? "_blank" : "_self"}
+                                            rel={project.link.startsWith('http') ? "noopener noreferrer" : ""}
+                                            className="inline-flex items-center text-emerald-400 hover:text-emerald-300 font-medium"
+                                        >
+                                            View Project <FiExternalLink className="ml-1" />
+                                        </Link>
+                                    )}
                                 </div>
                             </div>
                         </SectionReveal>
