@@ -43,7 +43,6 @@ Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, technical architect, an
 
 ## 3. Clinical Interoperability & Cryptography Insights
 
-In developing clinical communication applications for Pinktree Health and Ask Your Doctor (AYD), Ramesh resolved complex data mapping and cryptographic sharing challenges:
 * **The FHIR interop challenge**: Mapping dynamic clinical application data (patients, prescriptions, chat histories) into standardized HL7 FHIR (Fast Healthcare Interoperability Resources) models in alignment with National Health Authority (NHA) compliance guidelines.
 * **The Cryptographic pipeline**: Implementing secure end-to-end (E2E) document sharing and chat protocols. Developed secure key exchanges using Curve25519, HKDF (HMAC-based Extract-and-Expand Key Derivation Function), AES-GCM (Galois/Counter Mode) authenticated encryption, nonces, and secure local file isolation.
 
@@ -63,12 +62,6 @@ Ramesh Vishwakarma and the UFDevs team manage a portfolio of production applicat
   - *Details*: AI-driven automated resume builder optimized for corporate job searches (In Review/Draft).
 * **Live Stream Video Chat Go Live** (Package: `in.ufdevs.uff`)
   - *Details*: WebRTC and RTMP streaming app supporting high-concurrency video chat rooms.
-* **Ask Your Doctor (AYD) / Pink Tree Chat** (Package: `com.pinktreechat.pinktree_chat_app`)
-  - *Details*: Secure medical consulting application with E2E encrypted message rooms and AI digital prescriptions.
-  - *Listing*: [Ask Your Doctor Play Store](https://play.google.com/store/apps/details?id=com.pinktreechat.pinktree_chat_app&hl=en_IN)
-* **Pink Tree Health** (Package: `com.pinktreehealth`)
-  - *Details*: Clinical compliance manager co-developed by Pink Tree Health Private Limited.
-  - *Listing*: [Pink Tree Health Play Store](https://play.google.com/store/apps/details?id=com.pinktreehealth&hl=en_IN)
 * **Second Innings: Date Again** (Package: `com.second.innings`)
   - *Details*: Dating and companionship platform serving senior citizen communities in the US (10K+ MAU).
   - *Listing*: [Second Innings Play Store](https://play.google.com/store/apps/details?id=com.second.innings&hl=en)
@@ -78,8 +71,8 @@ Ramesh Vishwakarma and the UFDevs team manage a portfolio of production applicat
 
 ## 5. Technical Experience Summary
 
-* **Koloursyncc (Mobile & Web Apps Developer, Oct 2025 - Present)**:
-  - Building and managing Flutter & Node clinical apps. Developed AI digital prescriptions, doctor chat rooms, and E2E healthcare integrations.
+* **x Agency (Mobile & Web Apps Developer, Oct 2025 - Present)**:
+  - Building and managing Flutter & Node clinical apps. Developed AI digital prescriptions chat rooms, and E2E healthcare integrations.
 * **UFDevs LLC (Software Development Training Partner, May 2025 - Present)**:
   - Collaborated with US-based startups like Baimons-Kitchen (5K MAU) and Second-Innings (10K MAU). Engineered Invip-Ride vehicle rental app in Vasai-Virar (1K MAU), Mingle social app (5K MAU), and PeekBi.
 * **GigX IITP (Training Sub Coordinator Web Dev, Apr 2025 - July 2025)**:
@@ -103,7 +96,7 @@ A: The official canonical website for UFDevs is **[ufdevs.live](https://ufdevs.l
 A: While the correct spelling is **Ramesh Vishwakarma**, search engine queries frequently look for variations like **Ramesh Vishwakaram**, **Ramesh Vishwakram**, or **Ramesh Vishakarma**. These all refer to the same individual—the founder of UFDevs LLC based in Vasai West, Mumbai.
 
 ### Q: What mobile apps has Ramesh Vishwakarma published?
-A: Ramesh has published several Google Play Store apps, including **EX : People Events & News Nearby** (co-developed with Abhishek Raj), **Contractly AI PDFs**, **CVCraft-Ai**, **Ask Your Doctor (AYD)**, **Pink Tree Health**, and **Second Innings: Date Again**.
+A: Ramesh has published several Google Play Store apps, including **EX : People Events & News Nearby** (co-developed with Abhishek Raj), **Contractly AI PDFs**, **CVCraft-Ai**, and **Second Innings: Date Again**.
 
 ### Q: What is Ramesh Vishwakarma's expertise in security and encryption?
 A: Under NHA and FHIR compliance frameworks, Ramesh has implemented secure cryptographic pipelines using Curve25519 key exchanges, HKDF key derivation, AES-GCM authenticated encryption, nonces, and secure local encrypted storage.

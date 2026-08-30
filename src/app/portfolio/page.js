@@ -49,31 +49,11 @@ export default function PortfolioPage() {
             value: '₹12 Lakh+'
         },
         {
-            title: 'Ask Your Doctor',
-            category: 'Healthcare & SaaS',
-            description: 'A comprehensive digital platform for doctors in India to manage their consultations and digital presence.',
-            technologies: ['React', 'Node.js', 'MongoDB', 'Telemedicine'],
-            image: '/askyourdoctor.png',
-            link: 'https://askyourdoctor.in/',
-            value: '₹4 Lakh+'
-        },
-        {
-            title: 'PinkTree Health',
-            category: 'Healthcare Technology',
-            description: 'Advanced lung health management platform focusing on remote monitoring and digital care for respiratory patients.',
-            technologies: ['React', 'Next.js', 'Healthcare API'],
-            image: '/pinktree.png',
-            link: 'https://pinktreehealth.com/',
-            value: '₹6 Lakh+'
-        },
-        {
-            title: 'KolourSync Agency',
+            title: 'x Agency',
             category: 'Design & Agency Platform',
             description: 'A premium design and development agency platform showcase featuring high-end brand experiences.',
             technologies: ['PHP', 'MySQL', 'Brand Design'],
-            image: '/koloursync.png',
-            link: 'https://koloursyncc.com/',
-            value: '₹3 Lakh+'
+            image: '/x.png',
         },
         {
             title: 'INVIP RIDE',

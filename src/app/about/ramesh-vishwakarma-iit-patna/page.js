@@ -55,20 +55,6 @@ export default function RameshVishwakarmaPage() {
             value: "Production"
         },
         {
-            title: "Ask Your Doctor (AYD)",
-            description: "E2E encrypted doctor communication, chat rooms, and AI digital prescription systems for Pink Tree Health.",
-            link: "https://play.google.com/store/apps/details?id=com.pinktreechat.pinktree_chat_app",
-            technologies: ["Flutter", "Node.js", "FHIR", "Curve25519"],
-            value: "Production"
-        },
-        {
-            title: "Pink Tree Health",
-            description: "Standardized healthcare resources and secure medical communication workflows.",
-            link: "https://play.google.com/store/apps/details?id=com.pinktreehealth",
-            technologies: ["Flutter", "PostgreSQL", "FHIR Interoperability"],
-            value: "Production"
-        },
-        {
             title: "Second Innings: Date Again",
             description: "Dating and companionship mobile application tailored for senior communities. 10K+ MAU.",
             link: "https://play.google.com/store/apps/details?id=com.second.innings",
@@ -101,9 +87,9 @@ export default function RameshVishwakarmaPage() {
     const experiences = [
         {
             position: "Mobile and Web Apps Developer",
-            company: "Koloursyncc",
+            company: "x",
             period: "Oct 2025 - Present",
-            description: "Building and managing Ask Your Doctor (AYD) Flutter, Node, React apps. Built AI Digital Prescription, Doctors Fraternify Chat Room, and E2E AI assistance. Managing secure clouds and dual mobile deployments (Android/iOS)."
+            description: "Building and managing Flutter, Node, React apps. Built AI Digital Prescription, Fraternify Chat Room, and E2E AI assistance. Managing secure clouds and dual mobile deployments (Android/iOS)."
         },
         {
             position: "Software Development Training Partner",
@@ -179,9 +165,9 @@ export default function RameshVishwakarmaPage() {
                         <div className="md:col-span-1">
                             <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
                                 <div className="relative h-96 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-lg overflow-hidden">
-                                    <img 
-                                        src="/rameshvishwakarma.jpeg" 
-                                        alt="Ramesh Vishwakarma profile picture - Gen AI & Full Stack Engineer profile image" 
+                                    <img
+                                        src="/rameshvishwakarma.jpeg"
+                                        alt="Ramesh Vishwakarma profile picture - Gen AI & Full Stack Engineer profile image"
                                         title="Ramesh Vishwakarma profile pic / image"
                                         className="w-full h-full object-cover object-center"
                                     />
@@ -232,7 +218,7 @@ export default function RameshVishwakarmaPage() {
                                     Gen AI/ML & Full Stack Engineer | Worked with 5+ International Startups | Specialist in Cross-Platform Mobile (Flutter) & Scalable Backends (Node.js/Flask/PostgreSQL) | FHIR X NHA Certified
                                 </p>
                                 <p className="text-gray-300 mb-6">
-                                    Experienced full-stack software engineer and technical leader managing all aspects of development services at UFDevs (Unfiltered Developers) and Pinktree Health. Currently pursuing a BS in Computer Science & Data Analytics at the **Indian Institute of Technology, Patna** (IIT Patna) alongside a BSc (Hons) in Statistics at **Viva College, Mumbai**. 
+                                    Experienced full-stack software engineer and technical leader managing all aspects of development services at UFDevs (Unfiltered Developers). Currently pursuing a BS in Computer Science & Data Analytics at the **Indian Institute of Technology, Patna** (IIT Patna) alongside a BSc (Hons) in Statistics at **Viva College, Mumbai**.
                                 </p>
                                 <p className="text-gray-300 mb-6">
                                     Beyond software systems, I am an ex-UPSC NDA candidate, a passionate defence aspirant, and an upcoming Indian Air Force (IAF) Officer, blending strict leadership discipline with complex technical architectures.
@@ -274,12 +260,12 @@ export default function RameshVishwakarmaPage() {
                 >
                     <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
                         <div className="h-96 overflow-hidden rounded-lg relative">
-                            <img 
-                                                                src="/ramesh2.jpeg" 
-                                                                alt="Ramesh Vishwakarma image / photo - working on mobile and web apps" 
-                                                                title="Ramesh Vishwakarma image / pic"
-                                                                className="w-full h-full object-cover object-center"
-                                                            />
+                            <img
+                                src="/ramesh2.jpeg"
+                                alt="Ramesh Vishwakarma image / photo - working on mobile and web apps"
+                                title="Ramesh Vishwakarma image / pic"
+                                className="w-full h-full object-cover object-center"
+                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
                         </div>
                         <div className="text-center mt-3 text-gray-300 text-sm">
@@ -297,12 +283,12 @@ export default function RameshVishwakarmaPage() {
                 >
                     <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
                         <div className="h-96 overflow-hidden rounded-lg relative">
-                            <img 
-                                                                src="/ufdevsteam.jpeg" 
-                                                                alt="Ramesh Vishwakarma team photo - UFDevs developers at IIT Patna" 
-                                                                title="Ramesh Vishwakarma team pic / image"
-                                                                className="w-full h-full object-cover object-center"
-                                                            />
+                            <img
+                                src="/ufdevsteam.jpeg"
+                                alt="Ramesh Vishwakarma team photo - UFDevs developers at IIT Patna"
+                                title="Ramesh Vishwakarma team pic / image"
+                                className="w-full h-full object-cover object-center"
+                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
                         </div>
                         <div className="text-center mt-3 text-gray-300 text-sm">
@@ -475,10 +461,6 @@ export default function RameshVishwakarmaPage() {
                     <p className="text-gray-300 font-semibold">
                         In addition to his software engineering career, Ramesh is an Ex UPSC NDA candidate, dedicated defence aspirant, and an upcoming Indian Air Force (IAF) Officer. His professional ethics are built on absolute discipline, precise execution, and robust leadership, which he applies directly to tech team management and scalable application development.
                     </p>
-                    <p className="text-gray-300">
-                        Ramesh is also a key figure behind **Pinktree Health** and its specialized medical communication subbrand **Ask Your Doctor (AYD)**. He is a FHIR x NHA certified developer, which requires deep expertise in digital healthcare infrastructure and strict security protocols. Under his leadership, the team integrated standardized healthcare resource mapping and military-grade cryptography into medical apps.
-                    </p>
-                    
                     <div className="bg-emerald-950/20 border border-emerald-800/30 p-6 rounded-xl my-8">
                         <h3 className="text-xl font-bold text-emerald-400 mb-4">FHIR Interoperability & Cryptographic System Design</h3>
                         <p className="text-gray-300 italic">
@@ -495,8 +477,6 @@ export default function RameshVishwakarmaPage() {
                         <li><strong>Contractly AI PDFs Sign, Edit</strong> (in.ufdevsllc.pdfgenai) - An AI-driven PDF signing, editing, and contract management app in active production.</li>
                         <li><strong>CVCraft-Ai Resume, CV Maker Job</strong> (in.ufdevsllc.cvcraft) - An AI-powered CV and Resume building tool (In Review/Release).</li>
                         <li><strong>Live Stream Video Chat Go Live</strong> (in.ufdevs.uff) - A real-time video streaming app.</li>
-                        <li><strong>Ask Your Doctor (AYD) & Pink Tree Chat</strong> (<a href="https://play.google.com/store/apps/details?id=com.pinktreechat.pinktree_chat_app&hl=en_IN" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - Full-scale encrypted medical messaging platform.</li>
-                        <li><strong>Pink Tree Health</strong> (<a href="https://play.google.com/store/apps/details?id=com.pinktreehealth&hl=en_IN" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - High-security clinical compliance software.</li>
                         <li><strong>Second Innings: Date Again</strong> (<a href="https://play.google.com/store/apps/details?id=com.second.innings&hl=en" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - companionship app serving senior communities.</li>
                     </ul>
 
@@ -505,9 +485,6 @@ export default function RameshVishwakarmaPage() {
                         <h3 className="text-xl font-bold mb-4 text-white">रमेश विश्वकर्मा - आईआईटी पटना कंप्यूटर साइंस छात्र, सांख्यिकी स्नातक और रक्षा आकांक्षी</h3>
                         <p className="text-gray-300">
                             रमेश विश्वकर्मा (जिन्हें Ramesh Vishwakaram या Ramesh Vishwakram भी लिखा जाता है) एक प्रसिद्ध सॉफ्टवेयर इंजीनियर और टेक आकांक्षी हैं। वे वर्तमान में <strong>आईआईटी पटना (IIT Patna)</strong> से कंप्यूटर साइंस और डेटा एनालिटिक्स में बैचलर ऑफ साइंस (BS) और **विवा कॉलेज, मुंबई (Viva College)** से सांख्यिकी (Statistics) में बीएससी ऑनर्स (BSc Hons) की दोहरी डिग्री पूरी कर रहे हैं।
-                        </p>
-                        <p className="text-gray-300 font-semibold">
-                            वे एक पूर्व यूपीएससी एनडीए (Ex UPSC NDA) उम्मीदवार हैं, एक समर्पित रक्षा आकांक्षी (Defence Aspirant) हैं, और भारतीय वायु सेना (IAF) के एक आगामी अधिकारी हैं। वे Pinktree Health, Ask Your Doctor और UFDevs LLC के माध्यम से विभिन्न इनोवेटिव ऐप्स और सॉफ्टवेयर जैसे **EX Nearby, Contractly AI PDFs**, और **Second Innings** का विकास कर रहे हैं।
                         </p>
                     </div>
 
@@ -518,7 +495,7 @@ export default function RameshVishwakarmaPage() {
                         <div className="space-y-4 text-gray-300">
                             <div>
                                 <h4 className="font-bold text-white">Who is Ramesh Vishwakarma?</h4>
-                                <p>Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, founder of UFDevs, and tech developer of Pinktree Health. He studies Computer Science at IIT Patna and Statistics at Viva College, and has a strong background as an Ex UPSC NDA candidate.</p>
+                                <p>Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, founder of UFDevs, and tech developer. He studies Computer Science at IIT Patna and Statistics at Viva College, and has a strong background as an Ex UPSC NDA candidate.</p>
                             </div>
 
                             <div>
@@ -533,7 +510,7 @@ export default function RameshVishwakarmaPage() {
 
                             <div>
                                 <h4 className="font-bold text-white">What are Ramesh Vishwakarma's play store apps?</h4>
-                                <p>Ramesh has published several apps including EX: People & Events Nearby, Contractly AI PDFs, CVCraft-Ai, Ask Your Doctor (AYD), Pink Tree Health, and Second Innings: Date Again.</p>
+                                <p>Ramesh has published several apps including EX: People & Events Nearby, Contractly AI PDFs, CVCraft-Ai, and Second Innings: Date Again.</p>
                             </div>
 
                             <div>
@@ -564,10 +541,6 @@ export default function RameshVishwakarmaPage() {
                                     "@type": "Organization",
                                     "name": "UFDevs LLC"
                                 },
-                                {
-                                    "@type": "Organization",
-                                    "name": "Pinktree Health"
-                                }
                             ],
                             "alumniOf": [
                                 {
@@ -655,7 +628,7 @@ export default function RameshVishwakarmaPage() {
                             "@type": "BlogPosting",
                             "headline": "About Ramesh Vishwakarma (Ramesh Vishwakaram) - Gen AI Engineer & Defence Aspirant",
                             "description": "Ramesh Vishwakarma is an experienced full-stack developer with degrees from IIT Patna and Viva College, specializing in mobile apps, FHIR workflows, and cryptography.",
-                            "keywords": ["Ramesh Vishwakarma", "Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma", "IIT Patna", "Ex UPSC NDA", "Defence Aspirant", "Viva College", "Ask Your Doctor", "Pinktree Health", "UFDevs LLC"],
+                            "keywords": ["Ramesh Vishwakarma", "Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma", "IIT Patna", "Ex UPSC NDA", "Defence Aspirant", "Viva College", "UFDevs LLC"],
                             "wordCount": "1500",
                             "datePublished": "2024-04-01",
                             "dateModified": new Date().toISOString().split('T')[0],
