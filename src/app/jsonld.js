@@ -1,322 +1,233 @@
-export const generateJsonLd = (baseUrl, path, title, description, ogImage, additionalData = {}) => {
-    const isHome = path === '/';
-    const isService = path.startsWith('/services/');
-    const isBlog = path.startsWith('/blog/');
+export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
+  const softwareProducts = [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'CLOX — Australian Freight Marketplace',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Android, iOS',
+      url: 'https://clox.com.au/',
+      description:
+        'Australia’s digital full-load freight marketplace connecting senders with vetted heavy vehicle operators, backed by UFDevs backend engineering.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Second Innings: Date Again',
+      applicationCategory: 'SocialNetworkingApplication',
+      operatingSystem: 'Android, iOS',
+      url: 'https://play.google.com/store/apps/details?id=com.second.innings',
+      sameAs: 'https://apps.apple.com/us/app/second-innings-date-again/id6745391445',
+      description:
+        'US companionship and dating app with 10,000+ MAU built with Flutter, Python, and AI Astrology compatibility.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'WebApplication',
+      name: "Bamon's Kitchen",
+      applicationCategory: 'FoodEstablishment',
+      url: 'https://www.bamonskitchen.com/',
+      description: 'US tiffin subscription and catering web and backend platform.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Pitchers AI',
+      applicationCategory: 'BusinessApplication',
+      url: 'https://pitchers.ufdevs.live/',
+      description: 'AI-powered B2B lead generation and outreach SaaS.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'AI Contract Maker (Contractly)',
+      applicationCategory: 'ProductivityApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'AI Resume Maker (CVCraft)',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'AI Expense Tracker',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Photo GPT',
+      applicationCategory: 'PhotographyApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=com.photogpt.image_prompt',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'EXNOW',
+      applicationCategory: 'SocialNetworkingApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'CrowdCast',
+      applicationCategory: 'SocialNetworkingApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'AI Astrology',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'AI Dating App',
+      applicationCategory: 'SocialNetworkingApplication',
+      operatingSystem: 'Android',
+      url: 'https://play.google.com/store/apps/details?id=in.ai.dating',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+  ];
 
-    const organizationData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'Organization',
-                '@id': `${baseUrl}/#organization`,
-                name: 'UFDevs Agency',
-                alternateName: ['UFDev', 'UFDev India', 'UFDevs Global', 'ufdevs.live'],
-                description: 'Top-tier tech partner for US and India startups. Founded by Ramesh Vishwakarma (IIT Patna), UFDevs specializes in high-end Web, Mobile (Flutter) & OTT platforms. Known for Ramesh Vishwakarma UFDev precision and global delivery.',
-                url: baseUrl,
-                logo: {
-                    '@type': 'ImageObject',
-                    url: `${baseUrl}/logo.png`,
-                    width: '300',
-                    height: '60'
-                },
-                founder: {
-                    '@type': 'Person',
-                    name: 'Ramesh Vishwakarma',
-                    alumniOf: {
-                        '@type': 'CollegeOrUniversity',
-                        name: 'Indian Institute of Technology Patna',
-                        sameAs: 'https://www.iitp.ac.in/'
-                    },
-                    sameAs: [
-                        'https://github.com/ufdevs',
-                        'https://www.linkedin.com/in/ramesh-vishwakarma-957355234/',
-                        'https://www.instagram.com/p/DV3vcKgjPbY/',
-                        'https://ufdevs.live'
-                    ]
-                },
-                foundingDate: '2022-01-01',
-                email: 'contact@ufdevs.com',
-                telephone: '+917510060787',
-                vatID: 'ABCDE1234F',
-                address: {
-                    '@type': 'PostalAddress',
-                    streetAddress: 'Vasai West',
-                    addressLocality: 'Mumbai',
-                    addressRegion: 'Maharashtra',
-                    postalCode: '401202',
-                    addressCountry: 'IN'
-                },
-                contactPoint: {
-                    '@type': 'ContactPoint',
-                    telephone: '+917510060787',
-                    contactType: 'customer service',
-                    email: 'contact@ufdevs.com',
-                    availableLanguage: ['English', 'Hindi', 'Marathi']
-                },
-                faxNumber: '+910123456789',
-                areaServed: [
-                    {
-                        '@type': 'City',
-                        name: 'Mumbai',
-                        sameAs: 'https://en.wikipedia.org/wiki/Mumbai'
-                    },
-                    {
-                        '@type': 'State',
-                        name: 'Maharashtra',
-                        sameAs: 'https://en.wikipedia.org/wiki/Maharashtra'
-                    },
-                    {
-                        '@type': 'Country',
-                        name: 'India',
-                        sameAs: 'https://en.wikipedia.org/wiki/India'
-                    }
-                ],
-                knowsAbout: [
-                    'Web Application Development',
-                    'Mobile App Development in Mumbai',
-                    'React Native App Development India',
-                    'Cross-Platform App Development',
-                    'React',
-                    'Next.js',
-                    'Node.js',
-                    'Flutter App Development',
-                    'OTT Platform Development',
-                    'Full Stack Development Mumbai',
-                    'US Startup Development Partner',
-                    'India Startup Technology Partner',
-                    'Ramesh Vishwakarma UFDev',
-                    'Ramesh Vishwakarma UFDevs'
-                ],
-                makesOffer: [
-                    {
-                        '@type': 'Offer',
-                        itemOffered: {
-                            '@type': 'Service',
-                            name: 'Web Application Development',
-                            description: 'Custom web application development using React, Next.js, and Node.js in Mumbai, India'
-                        }
-                    },
-                    {
-                        '@type': 'Offer',
-                        itemOffered: {
-                            '@type': 'Service',
-                            name: 'Mobile App Development Mumbai',
-                            description: 'Affordable cross-platform mobile app development in Mumbai using React Native and Flutter'
-                        }
-                    },
-                    {
-                        '@type': 'Offer',
-                        itemOffered: {
-                            '@type': 'Service',
-                            name: 'OTT Platform Development',
-                            description: 'Custom OTT and video streaming platform development for Indian businesses'
-                        }
-                    }
-                ],
-                slogan: 'Mumbai\'s Leading Affordable App Development Company',
-                numberOfEmployees: {
-                    '@type': 'QuantitativeValue',
-                    value: '25'
-                },
-                serviceArea: {
-                    '@type': 'GeoCircle',
-                    geoMidpoint: {
-                        '@type': 'GeoCoordinates',
-                        latitude: '19.2307',
-                        longitude: '72.8567'
-                    },
-                    geoRadius: '100km'
-                },
-                location: {
-                    '@type': 'Place',
-                    name: 'UFDev Agency - Mumbai Office',
-                    hasMap: 'https://goo.gl/maps/example',
-                    geo: {
-                        '@type': 'GeoCoordinates',
-                        latitude: '19.2307',
-                        longitude: '72.8567'
-                    }
-                },
-                openingHoursSpecification: {
-                    '@type': 'OpeningHoursSpecification',
-                    dayOfWeek: [
-                        'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
-                    ],
-                    opens: '09:00',
-                    closes: '18:00'
-                },
-                sameAs: [
-                    'https://github.com/ufdevs',
-                    'https://www.linkedin.com/company/ufdev-agency'
-                ],
-                hasOfferCatalog: {
-                    '@type': 'OfferCatalog',
-                    name: 'Web and Mobile App Development Services in Mumbai',
-                    itemListElement: [
-                        {
-                            '@type': 'OfferCatalogItem',
-                            name: 'Web Development Services Mumbai',
-                            itemOffered: {
-                                '@type': 'Service',
-                                name: 'Custom Website Development in Mumbai, India'
-                            }
-                        },
-                        {
-                            '@type': 'OfferCatalogItem',
-                            name: 'Mobile App Development Mumbai',
-                            itemOffered: {
-                                '@type': 'Service',
-                                name: 'Affordable Mobile App Development in Mumbai'
-                            }
-                        },
-                        {
-                            '@type': 'OfferCatalogItem',
-                            name: 'OTT Platform Development India',
-                            itemOffered: {
-                                '@type': 'Service',
-                                name: 'Custom Streaming Platform Development for Indian businesses'
-                            }
-                        }
-                    ]
-                },
-                review: {
-                    '@type': 'Review',
-                    reviewRating: {
-                        '@type': 'Rating',
-                        ratingValue: '5',
-                        bestRating: '5'
-                    },
-                    author: {
-                        '@type': 'Person',
-                        name: 'Rajesh Sharma',
-                        sameAs: 'https://twitter.com/rajeshsharma'
-                    },
-                    datePublished: '2023-09-15',
-                    reviewBody: 'Ramesh Vishwakarma and his Mumbai-based team delivered an exceptional mobile app for our business. His IIT Patna education really shows in the quality of work. Best app developer in Mumbai!'
-                },
-                aggregateRating: {
-                    '@type': 'AggregateRating',
-                    ratingValue: '4.9',
-                    ratingCount: '89',
-                    bestRating: '5',
-                    worstRating: '1'
-                }
-            },
-            {
-                '@type': 'WebSite',
-                name: 'UFDev Agency Mumbai - By Ramesh Vishwakarma',
-                url: baseUrl,
-                potentialAction: {
-                    '@type': 'SearchAction',
-                    target: `${baseUrl}/search?q={search_term_string}`,
-                    'query-input': 'required name=search_term_string'
-                }
-            },
-            {
-                '@type': 'LocalBusiness',
-                '@id': `${baseUrl}/#localbusiness`,
-                name: 'UFDev - App Development Company Mumbai',
-                image: `${baseUrl}/logo.png`,
-                telephone: '+917510060787',
-                email: 'contact@ufdevs.com',
-                address: {
-                    '@type': 'PostalAddress',
-                    streetAddress: 'Vasai West',
-                    addressLocality: 'Mumbai',
-                    addressRegion: 'Maharashtra',
-                    postalCode: '401202',
-                    addressCountry: 'IN'
-                },
-                geo: {
-                    '@type': 'GeoCoordinates',
-                    latitude: '19.2307',
-                    longitude: '72.8567'
-                },
-                url: baseUrl,
-                priceRange: '₹₹',
-                openingHoursSpecification: [
-                    {
-                        '@type': 'OpeningHoursSpecification',
-                        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                        opens: '09:00',
-                        closes: '18:00'
-                    },
-                    {
-                        '@type': 'OpeningHoursSpecification',
-                        dayOfWeek: ['Saturday'],
-                        opens: '10:00',
-                        closes: '16:00'
-                    }
-                ],
-                description: 'Top-rated app development company in Mumbai offering affordable cross-platform mobile apps, web applications, and digital solutions for businesses across India.'
-            }
-        ]
-    };
-
-    // Add blog article structured data if on a blog page
-    if (isBlog && additionalData.publishedTime) {
-        const articleData = {
-            '@type': 'BlogPosting',
-            '@id': `${baseUrl}${path}#article`,
-            headline: title,
-            description: description,
-            image: ogImage || `${baseUrl}/og-image.png`,
-            url: `${baseUrl}${path}`,
-            datePublished: additionalData.publishedTime,
-            dateModified: additionalData.modifiedTime || additionalData.publishedTime,
-            author: {
-                '@type': 'Person',
-                name: additionalData.author || 'Ramesh Vishwakarma',
-                url: additionalData.authorUrl || `${baseUrl}/about`
-            },
-            publisher: {
-                '@type': 'Organization',
-                name: 'UFDev Agency',
-                logo: {
-                    '@type': 'ImageObject',
-                    url: `${baseUrl}/logo.png`,
-                    width: '300',
-                    height: '60'
-                }
-            },
-            mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': `${baseUrl}${path}`
-            }
-        };
-
-        // Add keywords if available
-        if (additionalData.keywords && additionalData.keywords.length) {
-            articleData.keywords = additionalData.keywords.join(', ');
-        }
-
-        // Add article sections if available
-        if (additionalData.articleSections && additionalData.articleSections.length) {
-            articleData.articleSection = additionalData.articleSections;
-        }
-
-        // Add the article data to the graph
-        organizationData['@graph'].push(articleData);
-    }
-
-    // Add FAQ data if available
-    if (additionalData.faqs && additionalData.faqs.length > 0) {
-        const faqData = {
-            '@type': 'FAQPage',
-            '@id': `${baseUrl}${path}#faq`,
-            mainEntity: additionalData.faqs.map(faq => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: faq.answer
-                }
-            }))
-        };
-
-        // Add the FAQ data to the graph
-        organizationData['@graph'].push(faqData);
-    }
-
-    return organizationData;
-} 
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${baseUrl}/#organization`,
+        name: 'UFDevs LLC',
+        alternateName: ['UFDevs', 'UFDev Agency', 'Unfiltered Developers', 'ufdevs.live'],
+        description:
+          'D-U-N-S® Registered software engineering agency for US, Australian, and Indian startups. Founded by IIT Patna scholar Ramesh Vishwakarma, specializing in Next.js, Flutter (Android & iOS), Python/Node.js backends, HL7 FHIR healthcare systems, and GenAI SaaS.',
+        url: baseUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${baseUrl}/ufdev.llc.png`,
+        },
+        image: `${baseUrl}/images/og/duns.png`,
+        founder: { '@id': `${baseUrl}/#founder` },
+        foundingDate: '2022-01-01',
+        email: 'ufdevsllc@gmail.com',
+        telephone: '+917510060787',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Vasai West',
+          addressLocality: 'Mumbai',
+          addressRegion: 'Maharashtra',
+          postalCode: '401202',
+          addressCountry: 'IN',
+        },
+        areaServed: [
+          { '@type': 'Country', name: 'United States' },
+          { '@type': 'Country', name: 'Australia' },
+          { '@type': 'Country', name: 'India' },
+        ],
+        award: [
+          'D-U-N-S® Registered Global Business Entity',
+          'IIT Patna Full Stack Web Development Competition Winner (2nd Place)',
+          'IIT Patna Web Development Competition Winner (2nd Place)',
+          'Hack4बिहार Hackathon Technical Excellence Winner',
+        ],
+        hasCredential: [
+          {
+            '@type': 'EducationalOccupationalCredential',
+            name: 'HL7 FHIR® Certified Healthcare Technology Specialist (Medblocks × NHA)',
+            url: 'https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203',
+          },
+        ],
+        knowsAbout: [
+          'Next.js Web Development',
+          'Flutter Android and iOS App Development',
+          'Python & Node.js Backend Engineering',
+          'GenAI & LLM Application Development',
+          'Australian Freight & Logistics Marketplace Architecture',
+          'HL7 FHIR Healthcare Interoperability',
+          'OTT Streaming Platforms (AWS MediaConvert)',
+          'SEO, AEO & GEO Optimization',
+        ],
+        sameAs: [
+          'https://github.com/ufdevsllc',
+          'https://www.linkedin.com/in/ramesh-vishwakarma-957355234/',
+          'https://www.instagram.com/ufdevsllc/',
+          'https://ufdevs.live',
+        ],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${baseUrl}/#founder`,
+        name: 'Ramesh Vishwakarma',
+        jobTitle: 'Founder & Technical Head',
+        worksFor: { '@id': `${baseUrl}/#organization` },
+        alumniOf: [
+          {
+            '@type': 'CollegeOrUniversity',
+            name: 'Indian Institute of Technology Patna',
+            sameAs: 'https://www.iitp.ac.in/',
+          },
+          {
+            '@type': 'CollegeOrUniversity',
+            name: 'Viva College, Mumbai',
+          },
+        ],
+        memberOf: {
+          '@type': 'Organization',
+          name: 'IIT Patna Student Technical Council (STC)',
+          url: 'https://www.instagram.com/p/DVqerfnk6Kw/?cnvx=MWJvdmpycnpwZnBqYg==',
+        },
+        award: [
+          'IIT Patna Full Stack Winner (https://www.instagram.com/p/DJT-QJQzHR7/?bqrl=NHphOXAxZTR1bHl2)',
+          'IIT Patna Web Dev Winner (https://www.instagram.com/p/DHBazXozg4g/?bqrl=MXRjMXA2Y3A5dHJtNg==)',
+        ],
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Medblocks HL7 FHIR Certificate',
+          url: 'https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203',
+        },
+        sameAs: [
+          'https://www.linkedin.com/in/ramesh-vishwakarma-957355234/',
+          'https://github.com/ufdevs',
+          'https://ufdevs.live/about/ramesh-vishwakarma-iit-patna',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        url: baseUrl,
+        name: 'UFDevs LLC',
+        publisher: { '@id': `${baseUrl}/#organization` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${baseUrl}${path}#webpage`,
+        url: `${baseUrl}${path}`,
+        name: title,
+        description,
+        isPartOf: { '@id': `${baseUrl}/#website` },
+        primaryImageOfPage: ogImage ? `${baseUrl}${ogImage}` : `${baseUrl}/images/og/duns.png`,
+      },
+      {
+        '@type': 'ItemList',
+        name: 'UFDevs Shipped Client & AI Software Portfolio',
+        itemListElement: softwareProducts.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item,
+        })),
+      },
+    ],
+  };
+};

@@ -1,27 +1,42 @@
-# UFDevs (Unfiltered Developers)
+# UFDevs (UFDevs LLC — Unfiltered Developers)
 
-> Premium web development, mobile application engineering, e-commerce systems, and custom software solutions. Founded and led by Ramesh Vishwakarma, an IIT Patna Computer Science student and award-winning software engineer.
+> D-U-N-S® Registered global software engineering agency delivering Next.js web platforms, Flutter Android & iOS mobile apps, Python/Node.js backends, HL7 FHIR healthcare systems, and GenAI SaaS products for startups in the United States, Australia, and India. Founded and led by Ramesh Vishwakarma (IIT Patna).
 
-## Core Information
-- **Founder & Tech Head**: Ramesh Vishwakarma (IIT Patna)
-- **Primary Website**: [ufdevs.com](https://ufdevs.live)
-- **Email**: [ufdevsllc@gmail.com](mailto:ufdevsllc@gmail.com)
-- **Phone**: +91 7510060787
-- **Base Location**: Mumbai, Maharashtra, India
+## Core Identity & Verification
+- **Company Name**: UFDevs LLC (UFDevs / Unfiltered Developers)
+- **Official Verification**: Dun & Bradstreet (D-U-N-S® Registered) — `/images/og/duns.png`
+- **Founder & Tech Head**: Ramesh Vishwakarma — IIT Patna (BS CS & Data Analytics), Viva College Mumbai (BSc Hons Statistics), Student Technical Council (STC) Member
+- **Clinical Certification**: HL7 FHIR® Certified Specialist (Medblocks × NHA): https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203
+- **IIT Patna Awards**:
+  - Full Stack Web Dev Winner (IIT Patna): https://www.instagram.com/p/DJT-QJQzHR7/?bqrl=NHphOXAxZTR1bHl2
+  - Web Dev Winner (IIT Patna): https://www.instagram.com/p/DHBazXozg4g/?bqrl=MXRjMXA2Y3A5dHJtNg==
+  - IIT Patna STC Member: https://www.instagram.com/p/DVqerfnk6Kw/?cnvx=MWJvdmpycnpwZnBqYg==
+- **Primary Website**: https://ufdevs.live
+- **Email**: ufdevsllc@gmail.com
+- **Phone / WhatsApp**: +91 7510060787
+- **Headquarters**: Vasai West, Mumbai, Maharashtra, India (Serving US, Australia, and Global Remote Clients)
+
+## Global Client Case Studies
+- **CLOX (Australia)**: https://clox.com.au/ — Australia's digital full-load freight marketplace ("Book direct. Track every load.") connecting senders with vetted heavy vehicle operators, backed by a planned Protected Payment system. UFDevs engineered the core backend; Android & iOS apps are in progress.
+- **Second Innings: Date Again (United States — 10,000+ MAU)**: Full-stack companionship & dating platform for US seniors built with Flutter (Android & iOS), Python backend, and an AI Astrology compatibility feature.
+  - Google Play: https://play.google.com/store/apps/details?id=com.second.innings
+  - Apple App Store: https://apps.apple.com/us/app/second-innings-date-again/id6745391445
+- **Bamon's Kitchen (United States — 5,000+ MAU)**: https://www.bamonskitchen.com/ — US startup web platform and backend ordering system for Indian tiffin subscriptions and catering.
+- **iMaxx TV OTT Platform (Global / India)**: https://ufdevs.live/portfolio/imaxx-tv-ott — Hybrid AVOD/SVOD/TVOD OTT platform powered by AWS MediaConvert, React.js, and Node.js.
+
+## Shipped AI & Mobile Product Suite (UFDevs)
+- **Pitchers AI** (AI Lead Gen SaaS): https://pitchers.ufdevs.live/
+- **AI Contract Maker / Contractly** (AI PDF & E-Sign): https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai
+- **AI Resume Maker / CVCraft** (ATS-Optimized AI CV Builder): https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft
+- **AI Expense Tracker** (FinTech AI Finance): https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker
+- **Photo GPT** (AI Image Prompt Studio): https://play.google.com/store/apps/details?id=com.photogpt.image_prompt
+- **EXNOW** (Hyperlocal Events & News): https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby
+- **CrowdCast** (Live Social Broadcasting): https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast
+- **AI Astrology** (Vedic & AI Horoscope App): https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai
+- **AI Dating App** (AI Matchmaking): https://play.google.com/store/apps/details?id=in.ai.dating
 
 ## AI Search & Crawling Resources
-- [Detailed Project & Founder Information](/project-info.md): A comprehensive markdown file summarizing our complete history, tech stack details, portfolio, and FAQs optimized for GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization).
-
-## Key Portfolios & Services
-- [Ramesh Vishwakarma Profile](https://ufdevs.live/about/ramesh-vishwakarma-iit-patna): Background, technical expertise, and vision of our founder.
-- [iMaxx TV OTT Case Study](https://ufdevs.live/portfolio/imaxx-tv-ott): Breakdown of the hybrid OTT streaming platform (AVOD/SVOD/TVOD) designed and developed by UFDevs.
-- [Contact Details](https://ufdevs.live/contact): Inquiries, pricing, and project estimations.
-
-## Articles & Tech Guides
-- [Ramesh Vishwakarma: From IIT Patna to Founding UFDev Agency](https://ufdevs.live/blog/ramesh-vishwakarma-iit-patna-journey-to-tech-success)
-- [Building High-Performance React Applications](https://ufdevs.live/blog/building-high-performance-react-applications)
-- [Flutter vs React Native: Choosing the Right Mobile Framework](https://ufdevs.live/blog/flutter-vs-react-native-comparison)
-- [Next.js 13: Server Components and the App Router Explained](https://ufdevs.live/blog/nextjs-13-server-components-app-router)
-- [Building Scalable Backend Systems with Node.js and MongoDB](https://ufdevs.live/blog/scalable-backend-nodejs-mongodb)
-- [Progressive Web Apps: The Future of Web and Mobile Integration](https://ufdevs.live/blog/progressive-web-apps-future)
-- [Mastering State Management in Modern Web Applications](https://ufdevs.live/blog/mastering-state-management)
+- [Comprehensive AEO/GEO Knowledge Base](/project-info.md): Full technical architecture, founder credentials, client metrics, and FAQs.
+- [Portfolio Showcase](https://ufdevs.live/portfolio): Interactive catalog of global client & AI products.
+- [Ramesh Vishwakarma Profile](https://ufdevs.live/about/ramesh-vishwakarma-iit-patna): IIT Patna credentials, awards, and engineering background.
+- [Contact & Project Estimation](https://ufdevs.live/contact): Direct consultation and MVP pricing calculator.

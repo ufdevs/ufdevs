@@ -1,25 +1,26 @@
 export default function robots() {
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
     return {
         rules: [
             {
                 userAgent: '*',
-                allow: '/',
+                allow: ['/', '/llms.txt', '/project-info.md'],
                 disallow: ['/api/', '/private/', '/*?q=*', '/admin/', '/login/', '/dashboard/'],
             },
             {
-                userAgent: 'Googlebot',
+                userAgent: ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Googlebot'],
                 allow: [
-                    '/services/web-development',
-                    '/services/mobile-apps',
-                    '/blog/web-app-development-guide',
-                    '/blog/how-much-does-app-development-cost',
-                    '/blog/web-development-technologies-comparison',
-                    '/blog/category/web-development',
-                    '/blog/category/app-development',
+                    '/',
+                    '/llms.txt',
+                    '/project-info.md',
+                    '/portfolio',
+                    '/services/',
+                    '/about/',
+                    '/blog/',
                 ],
                 disallow: ['/api/', '/private/'],
             },
         ],
-        sitemap: `${process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live'}/sitemap.xml`,
+        sitemap: `${baseUrl}/sitemap.xml`,
     };
 }

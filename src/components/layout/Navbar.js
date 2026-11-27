@@ -1,282 +1,202 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FiMenu, FiX, FiChevronDown } from 'react-icons/fi';
-import { usePathname, useRouter } from 'next/navigation';
+import { FiMenu, FiX, FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import { usePathname } from 'next/navigation';
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [servicesOpen, setServicesOpen] = useState(false);
-    const pathname = usePathname();
-    const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const pathname = usePathname();
 
-    // Define closeMenu function before it's used in useCallback
-    const closeMenu = () => {
-        setIsOpen(false);
-        setServicesOpen(false);
-    };
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
-        };
+  useEffect(() => {
+    setIsOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
+  const navLinks = [
+    { name: 'Work', path: '/portfolio' },
+    {
+      name: 'Services',
+      path: '/services',
+      dropdown: true,
+      subItems: [
+        { name: 'Web & Next.js Platforms', path: '/services/web-development' },
+        { name: 'Flutter & Mobile Apps', path: '/services/mobile-apps' },
+        { name: 'Custom AI & Software', path: '/services/custom-software-development' },
+      ],
+    },
+    { name: 'Credentials', path: '/about/ramesh-vishwakarma-iit-patna' },
+    { name: 'Pricing', path: '/pricing-calculator' },
+    { name: 'Insights', path: '/blog' },
+  ];
 
-    // Close menu when route changes
-    useEffect(() => {
-        closeMenu();
-    }, [pathname]);
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+      <nav
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl transition-all duration-300 ${
+          isScrolled
+            ? 'apple-glass shadow-2xl shadow-black/60 px-4 sm:px-6 py-2.5'
+            : 'bg-black/40 backdrop-blur-md border border-white/[0.06] px-4 sm:px-6 py-3'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-4">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <Image
+              src="/ufdev.llc.png"
+              alt="UFDevs LLC Logo"
+              width={132}
+              height={34}
+              className="h-8 w-auto object-contain"
+              priority
+            />
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              D-U-N-S®
+            </span>
+          </Link>
 
-    const scrollToSection = useCallback((e, sectionId) => {
-        e.preventDefault();
-        closeMenu();
-
-        // If we're already on the home page, scroll to the section with animation
-        if (pathname === '/') {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                // Create flicker effect by briefly fading the target section
-                const sectionElement = document.getElementById(sectionId);
-                if (sectionElement) {
-                    // Add flicker effect class
-                    sectionElement.classList.add('section-transition-flicker');
-
-                    // Scroll with smooth behavior
-                    window.scrollTo({
-                        top: section.offsetTop - 100, // Offset for navbar height
-                        behavior: 'smooth'
-                    });
-
-                    // Remove flicker class after animation completes
-                    setTimeout(() => {
-                        sectionElement.classList.remove('section-transition-flicker');
-                    }, 1000);
-                }
-            }
-        } else {
-            // If we're on another page, navigate to home then scroll
-            router.push(`/#${sectionId}`);
-        }
-    }, [pathname, router]); // Remove closeMenu from dependencies
-
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-        if (servicesOpen) setServicesOpen(false);
-    };
-
-    const toggleServices = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setServicesOpen(!servicesOpen);
-    };
-
-    const navbarClasses = `fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-dark-800 shadow-lg py-2' : 'bg-transparent py-4'
-        }`;
-
-    const navLinks = [
-        { name: 'Home', path: '/', sectionId: 'hero' },
-        { name: 'About', path: '/#about', sectionId: 'about' },
-        {
-            name: 'Services',
-            path: '/services',
-            dropdown: true,
-            subItems: [
-                { name: 'Web Development', path: '/services/web-development' },
-                { name: 'Mobile Apps', path: '/services/mobile-apps' },
-                { name: 'UI/UX Design', path: '/services/ui-ux-design' },
-                { name: 'Backend Services', path: '/services/backend' },
-                { name: 'Cloud Integration', path: '/services/cloud' },
-            ]
-        },
-        { name: 'Portfolio', path: '/#portfolio', sectionId: 'portfolio' },
-        { name: 'Pricing', path: '/#pricing', sectionId: 'pricing' },
-        { name: 'Contact', path: '/#contact', sectionId: 'contact' },
-    ];
-
-    return (
-        <nav className={navbarClasses}>
-            <div className="container mx-auto px-4">
-                <div className="flex justify-between items-center">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center" onClick={closeMenu}>
-                        <Image
-                            src="/ufdev.llc.png"
-                            alt="UFDev.LLC Logo"
-                            width={150}
-                            height={40}
-                            className="h-10 w-auto"
-                        />
-                    </Link>
-
-                    {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
-                        {navLinks.map((link, index) => (
-                            <div key={index} className="relative group">
-                                {link.dropdown ? (
-                                    <div className="flex items-center cursor-pointer">
-                                        <Link href={link.path}>
-                                            <span className={`text-white hover:text-emerald-400 font-medium ${pathname === link.path ? 'text-emerald-400' : ''}`}>{link.name}</span>
-                                        </Link>
-                                        <FiChevronDown className="ml-1 text-gray-300 group-hover:text-emerald-400" />
-
-                                        {/* Dropdown */}
-                                        <div className="absolute top-full left-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                                            <div className="bg-dark-800 rounded-lg shadow-xl py-2 border border-gray-700">
-                                                {link.subItems.map((subItem, subIndex) => (
-                                                    <Link
-                                                        key={subIndex}
-                                                        href={subItem.path}
-                                                        className={`block px-4 py-2 text-sm text-gray-300 hover:bg-dark-700 hover:text-emerald-400 ${pathname === subItem.path ? 'bg-dark-700 text-emerald-400' : ''}`}
-                                                    >
-                                                        {subItem.name}
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                ) : (
-                                    link.sectionId ? (
-                                        <a
-                                            href={link.path}
-                                            className={`text-white hover:text-emerald-400 font-medium ${pathname === link.path ? 'text-emerald-400' : ''}`}
-                                        >
-                                            {link.name}
-                                        </a>
-                                    ) : (
-                                        <Link
-                                            href={link.path}
-                                            className={`text-white hover:text-emerald-400 font-medium ${pathname === link.path ? 'text-emerald-400' : ''}`}
-                                        >
-                                            {link.name}
-                                        </Link>
-                                    )
-                                )}
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <div className="md:hidden">
-                        <button
-                            onClick={toggleMenu}
-                            className="text-white p-2 focus:outline-none"
-                            aria-label={isOpen ? "Close menu" : "Open menu"}
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-7">
+            {navLinks.map((link) =>
+              link.dropdown ? (
+                <div key={link.name} className="relative group">
+                  <Link
+                    href={link.path}
+                    className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+                      pathname?.startsWith(link.path)
+                        ? 'text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {link.name}
+                    <FiChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
+                  </Link>
+                  <div className="absolute left-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div className="w-60 rounded-2xl apple-glass p-2 shadow-2xl">
+                      {link.subItems.map((sub) => (
+                        <Link
+                          key={sub.path}
+                          href={sub.path}
+                          className="block px-3.5 py-2.5 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
                         >
-                            {isOpen ? (
-                                <FiX className="h-6 w-6 text-emerald-400" />
-                            ) : (
-                                <FiMenu className="h-6 w-6" />
-                            )}
-                        </button>
+                          {sub.name}
+                        </Link>
+                      ))}
                     </div>
+                  </div>
                 </div>
+              ) : (
+                <Link
+                  key={link.name}
+                  href={link.path}
+                  className={`text-sm font-medium transition-colors ${
+                    pathname === link.path ? 'text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
+          </div>
 
-                {/* Mobile Menu */}
-                <AnimatePresence>
-                    {isOpen && (
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="md:hidden fixed inset-x-0 top-[72px] overflow-hidden bg-dark-900/95 backdrop-blur-sm border-t border-gray-700"
-                        >
-                            <div className="px-6 py-6 space-y-4 max-h-[calc(100vh-72px)] overflow-y-auto">
-                                {navLinks.map((link, index) => (
-                                    <div key={index} className="border-b border-gray-700/30 pb-3">
-                                        {link.dropdown ? (
-                                            <div>
-                                                <button
-                                                    onClick={toggleServices}
-                                                    className="flex items-center justify-between w-full py-2 text-white hover:text-emerald-400 font-medium"
-                                                >
-                                                    <span className={`text-lg ${pathname === link.path ? 'text-emerald-400' : ''}`}>{link.name}</span>
-                                                    <motion.div
-                                                        animate={{ rotate: servicesOpen ? 180 : 0 }}
-                                                        transition={{ duration: 0.2 }}
-                                                    >
-                                                        <FiChevronDown className="text-emerald-400 h-5 w-5" />
-                                                    </motion.div>
-                                                </button>
+          {/* Right CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/contact"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F5F7] text-black text-xs font-semibold tracking-tight hover:bg-white transition-all hover:scale-[1.02]"
+            >
+              Start a Project
+              <FiArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
 
-                                                <AnimatePresence>
-                                                    {servicesOpen && (
-                                                        <motion.div
-                                                            initial={{ opacity: 0, height: 0 }}
-                                                            animate={{ opacity: 1, height: 'auto' }}
-                                                            exit={{ opacity: 0, height: 0 }}
-                                                            transition={{ duration: 0.2 }}
-                                                            className="pl-4 space-y-3 mt-2 overflow-hidden"
-                                                        >
-                                                            {link.subItems.map((subItem, subIndex) => (
-                                                                <Link
-                                                                    key={subIndex}
-                                                                    href={subItem.path}
-                                                                    className={`block py-2 text-gray-300 hover:text-emerald-400 transition-colors ${pathname === subItem.path ? 'text-emerald-400 font-medium' : ''
-                                                                        }`}
-                                                                    onClick={closeMenu}
-                                                                >
-                                                                    {subItem.name}
-                                                                </Link>
-                                                            ))}
-                                                        </motion.div>
-                                                    )}
-                                                </AnimatePresence>
-                                            </div>
-                                        ) : (
-                                            link.sectionId ? (
-                                                <a
-                                                    href={link.path}
-                                                    onClick={(e) => scrollToSection(e, link.sectionId)}
-                                                    className={`block py-2 text-lg text-white hover:text-emerald-400 font-medium ${pathname === link.path ? 'text-emerald-400' : ''
-                                                        }`}
-                                                >
-                                                    {link.name}
-                                                </a>
-                                            ) : (
-                                                <Link
-                                                    href={link.path}
-                                                    className={`block py-2 text-lg text-white hover:text-emerald-400 font-medium ${pathname === link.path ? 'text-emerald-400' : ''
-                                                        }`}
-                                                    onClick={closeMenu}
-                                                >
-                                                    {link.name}
-                                                </Link>
-                                            )
-                                        )}
-                                    </div>
-                                ))}
+            <button
+              type="button"
+              aria-label="Toggle Menu"
+              onClick={() => setIsOpen((prev) => !prev)}
+              className="md:hidden p-2 rounded-xl bg-white/[0.06] text-zinc-200 hover:bg-white/[0.12] transition-colors"
+            >
+              {isOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
 
-                                {/* Mobile Contact Button */}
-                                <div className="pt-2">
-                                    <Link
-                                        href="/contact"
-                                        className="block w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-md text-center transition-colors"
-                                        onClick={closeMenu}
-                                    >
-                                        Get in Touch
-                                    </Link>
-                                </div>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        </nav>
-    );
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="pt-4 pb-2 mt-3 border-t border-white/[0.08] space-y-1">
+                {navLinks.map((link) =>
+                  link.dropdown ? (
+                    <div key={link.name}>
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((prev) => !prev)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
+                      >
+                        <span>{link.name}</span>
+                        <FiChevronDown
+                          className={`w-4 h-4 transition-transform ${
+                            servicesOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {servicesOpen && (
+                        <div className="pl-4 space-y-1 pb-1">
+                          {link.subItems.map((sub) => (
+                            <Link
+                              key={sub.path}
+                              href={sub.path}
+                              className="block px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      href={link.path}
+                      className="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
+                    >
+                      {link.name}
+                    </Link>
+                  )
+                )}
+                <div className="pt-2">
+                  <Link
+                    href="/contact"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#F5F5F7] text-black text-sm font-semibold"
+                  >
+                    Book Architecture Call
+                    <FiArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </header>
+  );
 };
 
 export default Navbar;

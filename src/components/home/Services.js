@@ -1,151 +1,124 @@
 "use client";
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FiMonitor, FiSmartphone, FiUsers, FiServer, FiCloud, FiCode, FiSettings, FiShoppingBag, FiTrendingUp, FiDatabase, FiShield, FiLayers } from 'react-icons/fi';
-import SectionReveal from '../common/SectionReveal';
+import {
+  FiMonitor,
+  FiSmartphone,
+  FiCpu,
+  FiServer,
+  FiShield,
+  FiTrendingUp,
+  FiArrowUpRight,
+} from 'react-icons/fi';
 
 const Services = () => {
-    // Main featured services to display on homepage
-    const featuredServices = [
-        {
-            icon: <FiMonitor className="text-emerald-400 text-3xl mb-4" />,
-            title: 'Web Development',
-            description: 'Responsive, engaging, and scalable websites built with modern technologies that drive business growth.',
-            link: '/services/web-development',
-        },
-        {
-            icon: <FiSmartphone className="text-emerald-400 text-3xl mb-4" />,
-            title: 'Android App Development',
-            description: 'Custom Android solutions tailored to your business needs with intuitive interfaces.',
-            link: '/services/mobile-apps/android',
-        },
-        {
-            icon: <FiSmartphone className="text-emerald-400 text-3xl mb-4" />,
-            title: 'iOS App Development',
-            description: 'Sleek iOS applications designed for optimal performance and user experience.',
-            link: '/services/mobile-apps/ios',
-        },
-        {
-            icon: <FiServer className="text-emerald-400 text-3xl mb-4" />,
-            title: 'Backend Services',
-            description: 'Secure and scalable backend management systems that handle complex business logic.',
-            link: '/services/backend',
-        },
-        {
-            icon: <FiTrendingUp className="text-emerald-400 text-3xl mb-4" />,
-            title: 'SEO & Digital Marketing',
-            description: 'Boost visibility, drive traffic, and increase conversions with effective digital strategies.',
-            link: '/services/digital-marketing',
-        },
-        {
-            icon: <FiCloud className="text-emerald-400 text-3xl mb-4" />,
-            title: 'Cloud Integration',
-            description: 'Leverage cloud technology for flexibility, scalability, and enhanced efficiency.',
-            link: '/services/cloud',
-        }
-    ];
+  const capabilities = [
+    {
+      icon: <FiMonitor className="w-5 h-5 text-emerald-400" />,
+      title: 'Next.js & SEO/AEO/GEO Web',
+      badge: 'Web Platforms',
+      description:
+        'Mobile-first, Apple-grade web apps engineered with JSON-LD knowledge graphs, llms.txt, and sub-second Core Web Vitals to rank on Google and AI search.',
+      link: '/services/web-development',
+      span: 'lg:col-span-2',
+    },
+    {
+      icon: <FiSmartphone className="w-5 h-5 text-cyan-400" />,
+      title: 'Flutter Android & iOS Apps',
+      badge: 'Cross-Platform',
+      description:
+        'Production dual-platform apps from 0 to 10K+ MAU—proven across Second Innings, CLOX, and 9+ Play Store & App Store launches.',
+      link: '/services/mobile-apps',
+      span: 'lg:col-span-1',
+    },
+    {
+      icon: <FiCpu className="w-5 h-5 text-violet-400" />,
+      title: 'GenAI & LLM Product Engineering',
+      badge: 'AI / ML',
+      description:
+        'Custom AI SaaS, document/PDF intelligence, ATS resume engines, AI matchmaking, and prompt studios built with Python, Node.js, and modern LLM APIs.',
+      link: '/services/custom-software-development',
+      span: 'lg:col-span-1',
+    },
+    {
+      icon: <FiServer className="w-5 h-5 text-amber-400" />,
+      title: 'Marketplace & Logistics Backends',
+      badge: 'Scale Systems',
+      description:
+        'High-concurrency APIs, protected payment workflows, AWS MediaConvert OTT pipelines, and real-time tracking built for global startups like CLOX (Australia).',
+      link: '/services/custom-software-development',
+      span: 'lg:col-span-1',
+    },
+    {
+      icon: <FiShield className="w-5 h-5 text-rose-400" />,
+      title: 'HL7 FHIR® & E2E Encrypted HealthTech',
+      badge: 'Medblocks Certified',
+      description:
+        'NHA-compliant clinical interoperability and Curve25519 + AES-GCM encrypted medical chat & prescription systems.',
+      link: '/about/ramesh-vishwakarma-iit-patna',
+      span: 'lg:col-span-1',
+    },
+  ];
 
-    // We no longer need to manage "showAll" state or additionalServices since we'll navigate to Services page
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5
-            }
-        }
-    };
-
-    const getCardBgClass = (color) => {
-        return 'bg-dark-800 hover:bg-dark-700';
-    };
-
-    const getTextColorClass = (color) => {
-        return 'text-emerald-400';
-    };
-
-    return (
-        <section className="py-16 bg-dark-900" id="services">
-            <div className="container mx-auto px-4">
-                <SectionReveal
-                    direction="up"
-                    duration={0.6}
-                >
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold mb-4 text-white">Our Services</h2>
-                        <p className="text-base text-gray-300 max-w-2xl mx-auto">
-                            We provide comprehensive digital solutions to help businesses transform, innovate, and grow in today's competitive marketplace.
-                        </p>
-                    </div>
-                </SectionReveal>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {featuredServices.map((service, index) => (
-                        <SectionReveal
-                            key={index}
-                            direction="up"
-                            duration={0.5}
-                            delay={index * 0.1}
-                        >
-                            <motion.div
-                                className={`rounded-xl p-6 transition-all duration-300 shadow-md hover:shadow-lg bg-dark-800 hover:bg-dark-700 border border-emerald-900/20`}
-                                whileHover={{
-                                    y: -8,
-                                    boxShadow: "0 15px 30px -10px rgba(16, 185, 129, 0.15)"
-                                }}
-                            >
-                                <div className="mb-2">
-                                    {service.icon}
-                                </div>
-                                <h3 className="text-xl font-semibold mb-3 text-white">{service.title}</h3>
-                                <p className="text-gray-400 mb-4">{service.description}</p>
-                                <Link
-                                    href={service.link}
-                                    className={`text-emerald-400 font-medium hover:underline inline-flex items-center`}
-                                >
-                                    Learn More
-                                    <svg className="w-4 h-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
-                                        <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                                    </svg>
-                                </Link>
-                            </motion.div>
-                        </SectionReveal>
-                    ))}
-                </div>
-
-                <SectionReveal
-                    className="text-center mt-12"
-                    direction="up"
-                    duration={0.5}
-                    delay={0.6}
-                >
-                    <Link
-                        href="/services"
-                        className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-8 py-3 rounded-lg hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-lg shadow-emerald-900/30 inline-flex items-center justify-center font-medium"
-                    >
-                        View All Services
-                        <svg className="w-5 h-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                        </svg>
-                    </Link>
-                </SectionReveal>
+  return (
+    <section id="services" className="py-20 sm:py-28 bg-black border-t border-white/[0.06]">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
+              Engineering Capabilities
             </div>
-        </section>
-    );
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-gradient-apple">
+              Built for global scale.
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+          >
+            View all services <FiArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {capabilities.map((cap, idx) => (
+            <motion.div
+              key={cap.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: idx * 0.06 }}
+              className={`apple-bento rounded-3xl p-6 sm:p-8 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 ${cap.span}`}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center">
+                    {cap.icon}
+                  </div>
+                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/[0.05] text-zinc-300 border border-white/[0.07]">
+                    {cap.badge}
+                  </span>
+                </div>
+                <h3 className="text-xl font-semibold tracking-tight text-white mb-3">
+                  {cap.title}
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  {cap.description}
+                </p>
+              </div>
+              <Link
+                href={cap.link}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors"
+              >
+                Explore capability <FiTrendingUp className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
-export default Services; 
+export default Services;
