@@ -101,6 +101,16 @@ export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
       url: 'https://play.google.com/store/apps/details?id=in.ai.dating',
       creator: { '@id': `${baseUrl}/#organization` },
     },
+    {
+      '@type': 'WebApplication',
+      name: 'InvipRide — Smart Vehicle Rental Platform',
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'Web',
+      url: 'https://invipride.com/',
+      description:
+        'Full-stack vehicle and two-wheeler rental booking platform serving Mumbai and Vasai-Virar with real-time fleet availability and instant reservations.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
   ];
 
   return {
@@ -170,8 +180,47 @@ export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
         '@type': 'Person',
         '@id': `${baseUrl}/#founder`,
         name: 'Ramesh Vishwakarma',
+        alternateName: ['Ramesh Vishwakaram', 'Ramesh Vishwakram', 'Ramesh Vishwakarma IIT Patna'],
         jobTitle: 'Founder & Technical Head',
         worksFor: { '@id': `${baseUrl}/#organization` },
+        image: [
+          {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/rameshvishwakarma.jpeg`,
+            contentUrl: `${baseUrl}/rameshvishwakarma.jpeg`,
+            name: 'Ramesh Vishwakarma — IIT Patna & UFDevs LLC Founder',
+            caption: 'Ramesh Vishwakarma, GenAI & Full Stack Engineer, IIT Patna CS & Founder of UFDevs LLC',
+            representativeOfPage: true,
+          },
+          {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/images/og/ramesh_iitp_full_stack_winner.jpeg`,
+            contentUrl: `${baseUrl}/images/og/ramesh_iitp_full_stack_winner.jpeg`,
+            name: 'Ramesh Vishwakarma IIT Patna Full Stack Winner',
+            caption: 'Ramesh Vishwakarma winning 2nd Place at IIT Patna Full Stack Web Development Competition',
+          },
+          {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/images/og/ramesh_iitp_winner.jpeg`,
+            contentUrl: `${baseUrl}/images/og/ramesh_iitp_winner.jpeg`,
+            name: 'Ramesh Vishwakarma IIT Patna Web Dev Winner',
+            caption: 'Ramesh Vishwakarma recognized at IIT Patna Web Development Competition',
+          },
+          {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/images/og/ramesh_iitp_stc_member.jpeg`,
+            contentUrl: `${baseUrl}/images/og/ramesh_iitp_stc_member.jpeg`,
+            name: 'Ramesh Vishwakarma IIT Patna Student Technical Council',
+            caption: 'Ramesh Vishwakarma as IIT Patna Student Technical Council (STC) Member',
+          },
+          {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/ufdevsteam.jpeg`,
+            contentUrl: `${baseUrl}/ufdevsteam.jpeg`,
+            name: 'Ramesh Vishwakarma with UFDevs Engineering Team at IIT Patna',
+            caption: 'Ramesh Vishwakarma and the UFDevs LLC engineering team',
+          },
+        ],
         alumniOf: [
           {
             '@type': 'CollegeOrUniversity',

@@ -138,6 +138,22 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     borderAccent: 'border-cyan-500/30',
   },
   {
+    id: 'invipride',
+    title: 'InvipRide — Smart Vehicle Rental Platform',
+    shortTitle: 'InvipRide',
+    region: 'India',
+    category: 'Global Clients',
+    featured: true,
+    metric: '1,000+ MAU • Mobility',
+    status: 'Live Web & Mobility Platform',
+    description:
+      'Full-stack vehicle and two-wheeler rental booking platform serving Mumbai & Vasai-Virar with real-time fleet availability, KYC verification, dynamic pricing, and instant reservation workflows.',
+    tags: ['Next.js / React', 'Node.js', 'Fleet Booking', 'Local SEO'],
+    links: [{ label: 'Visit invipride.com', url: 'https://invipride.com/', type: 'web' }],
+    accent: 'from-lime-500/20 via-emerald-500/10 to-transparent',
+    borderAccent: 'border-lime-500/30',
+  },
+  {
     id: 'pitchers-ai',
     title: 'Pitchers AI',
     shortTitle: 'Pitchers AI',

@@ -8,7 +8,7 @@ export default function robots() {
                 disallow: ['/api/', '/private/', '/*?q=*', '/admin/', '/login/', '/dashboard/'],
             },
             {
-                userAgent: ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Googlebot'],
+                userAgent: ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Googlebot', 'Googlebot-Image'],
                 allow: [
                     '/',
                     '/llms.txt',
@@ -17,6 +17,10 @@ export default function robots() {
                     '/services/',
                     '/about/',
                     '/blog/',
+                    '/images/',
+                    '/rameshvishwakarma.jpeg',
+                    '/ramesh2.jpeg',
+                    '/ufdevsteam.jpeg',
                 ],
                 disallow: ['/api/', '/private/'],
             },

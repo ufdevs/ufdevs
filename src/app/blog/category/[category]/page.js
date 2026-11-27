@@ -312,7 +312,7 @@ export default function CategoryPage({ params }) {
                             <input
                                 type="email"
                                 placeholder="Your email address"
-                                className="flex-1 px-4 py-3 bg-dark-800 border border-dark-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                className="flex-1 px-4 py-3 bg-[#0d0d10] border border-white/10 text-[#F5F5F7] rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                 required
                             />
                             <button

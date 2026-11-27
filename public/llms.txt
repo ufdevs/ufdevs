@@ -22,6 +22,7 @@
   - Google Play: https://play.google.com/store/apps/details?id=com.second.innings
   - Apple App Store: https://apps.apple.com/us/app/second-innings-date-again/id6745391445
 - **Bamon's Kitchen (United States — 5,000+ MAU)**: https://www.bamonskitchen.com/ — US startup web platform and backend ordering system for Indian tiffin subscriptions and catering.
+- **InvipRide (India — 1,000+ MAU)**: https://invipride.com/ — Full-stack vehicle and two-wheeler rental booking platform serving Mumbai & Vasai-Virar with real-time fleet availability and KYC workflows.
 - **iMaxx TV OTT Platform (Global / India)**: https://ufdevs.live/portfolio/imaxx-tv-ott — Hybrid AVOD/SVOD/TVOD OTT platform powered by AWS MediaConvert, React.js, and Node.js.
 
 ## Shipped AI & Mobile Product Suite (UFDevs)
@@ -37,6 +38,7 @@
 
 ## AI Search & Crawling Resources
 - [Comprehensive AEO/GEO Knowledge Base](/project-info.md): Full technical architecture, founder credentials, client metrics, and FAQs.
+- [Engineering Blog & 13+ Case Studies](https://ufdevs.live/blog): Deep-dive AEO/GEO articles for CLOX, Second Innings, Bamon's Kitchen, InvipRide, Pitchers AI, Contractly, CVCraft, AI Expense Tracker, Photo GPT, EXNOW, CrowdCast, AI Astrology, and AI Dating App.
 - [Portfolio Showcase](https://ufdevs.live/portfolio): Interactive catalog of global client & AI products.
 - [Ramesh Vishwakarma Profile](https://ufdevs.live/about/ramesh-vishwakarma-iit-patna): IIT Patna credentials, awards, and engineering background.
-- [Contact & Project Estimation](https://ufdevs.live/contact): Direct consultation and MVP pricing calculator.
+- [Contact & Project Estimation](https://ufdevs.live/contact): Direct consultation and MVP pricing calculator (/pricing-calculator).

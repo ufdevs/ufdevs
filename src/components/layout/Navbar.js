@@ -25,6 +25,7 @@ const Navbar = () => {
   }, [pathname]);
 
   const navLinks = [
+    { name: 'Blog', path: '/blog' },
     { name: 'Work', path: '/portfolio' },
     {
       name: 'Services',
@@ -36,9 +37,8 @@ const Navbar = () => {
         { name: 'Custom AI & Software', path: '/services/custom-software-development' },
       ],
     },
-    { name: 'Credentials', path: '/about/ramesh-vishwakarma-iit-patna' },
+    { name: 'Ramesh', path: '/about/ramesh-vishwakarma-iit-patna' },
     { name: 'Pricing', path: '/pricing-calculator' },
-    { name: 'Insights', path: '/blog' },
   ];
 
   return (

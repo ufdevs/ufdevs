@@ -1,276 +1,220 @@
-import Link from "next/link";
-import { FiCalendar, FiTag, FiArrowRight } from "react-icons/fi";
+import Link from 'next/link';
+import Script from 'next/script';
+import { FiArrowUpRight, FiBookOpen, FiClock, FiGlobe, FiLayers } from 'react-icons/fi';
+import Layout from '../../components/layout/Layout';
+import { PROJECT_BLOG_POSTS, ENGINEERING_GUIDES } from '../../data/blogData';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
 
 export const metadata = {
-    title: "Web & App Development Blog | Latest Guides & Tutorials",
-    description: "Expert web development and app development articles, tutorials, and guides written by IIT Patna alumnus Ramesh Vishwakarma. Latest trends, best practices, and technical insights.",
-    keywords: [
-        "web development blog",
-        "app development articles",
-        "React tutorials",
-        "Next.js guides",
-        "Flutter development",
-        "mobile app development",
-        "JavaScript frameworks",
-        "frontend development",
-        "backend development",
-        "full stack development",
-        "IIT Patna developer",
-        "Ramesh Vishwakarma blog",
-        "software engineering articles",
-        "coding tutorials",
-        "tech stack selection"
-    ],
-    openGraph: {
-        title: "Web & App Development Blog | UFDev Technologies",
-        description: "Expert web and app development guides written by IIT Patna alumnus Ramesh Vishwakarma",
-        url: "https://ufdevs.com/blog",
-        siteName: "UFDev Technologies",
-        images: [
-            {
-                url: "https://ufdevs.com/images/blog-og.jpg",
-                width: 1200,
-                height: 630,
-                alt: "UFDev Blog"
-            }
-        ],
-        locale: "en_US",
-        type: "website"
-    }
+  title: 'Engineering Blog & Case Studies — CLOX, Second Innings, InvipRide & 10+ AI Apps',
+  description:
+    'Deep-dive architecture case studies and AEO/GEO engineering guides by Ramesh Vishwakarma (IIT Patna) & D-U-N-S® registered UFDevs LLC. Covering Flutter, Next.js, Python, HL7 FHIR, and GenAI.',
+  keywords: [
+    'UFDevs blog',
+    'CLOX Australia freight backend',
+    'Second Innings Flutter Python case study',
+    'InvipRide vehicle rental platform',
+    'GenAI app development case studies',
+    'Ramesh Vishwakarma IIT Patna blog',
+  ],
+  alternates: {
+    canonical: `${siteUrl}/blog`,
+  },
+  openGraph: {
+    title: 'UFDevs Engineering Blog & 13+ Production Case Studies',
+    description:
+      'Explore how UFDevs LLC ships production platforms for US, Australian, and Indian startups.',
+    url: `${siteUrl}/blog`,
+    type: 'website',
+  },
 };
 
-const blogPosts = [
-    {
-        id: 1,
-        title: "Building High-Performance React Applications",
-        slug: "building-high-performance-react-applications",
-        excerpt:
-            "Learn advanced techniques for optimizing React applications, including code splitting, memoization, and efficient state management strategies.",
-        date: "June 15, 2023",
-        category: "Web Development",
-        tags: ["React", "Performance", "JavaScript"],
-        coverImage: "/images/blog/react-performance.jpg"
+const blogIndexJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'UFDevs LLC Engineering Blog & Case Studies',
+  url: `${siteUrl}/blog`,
+  publisher: {
+    '@type': 'Organization',
+    name: 'UFDevs LLC',
+    url: siteUrl,
+  },
+  blogPost: PROJECT_BLOG_POSTS.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    url: `${siteUrl}/blog/${post.slug}`,
+    datePublished: post.date,
+    author: {
+      '@type': 'Person',
+      name: 'Ramesh Vishwakarma',
     },
-    {
-        id: 2,
-        title: "Flutter vs React Native: Choosing the Right Framework for Your Mobile App",
-        slug: "flutter-vs-react-native-comparison",
-        excerpt:
-            "A comprehensive comparison of Flutter and React Native frameworks for cross-platform mobile app development. Analyze performance, developer experience, and use cases.",
-        date: "May 22, 2023",
-        category: "App Development",
-        tags: ["Flutter", "React Native", "Mobile Development"],
-        coverImage: "/images/blog/flutter-react-native.jpg"
-    },
-    {
-        id: 3,
-        title: "Next.js 13: Server Components and the App Router Explained",
-        slug: "nextjs-13-server-components-app-router",
-        excerpt:
-            "Explore the revolutionary features in Next.js 13, including React Server Components, the new App Router, and how they transform web application architecture.",
-        date: "April 10, 2023",
-        category: "Web Development",
-        tags: ["Next.js", "React", "Server Components"],
-        coverImage: "/images/blog/nextjs-13.jpg"
-    },
-    {
-        id: 4,
-        title: "Building Scalable Backend Systems with Node.js and MongoDB",
-        slug: "scalable-backend-nodejs-mongodb",
-        excerpt:
-            "Learn how to design and implement scalable backend architectures using Node.js and MongoDB that can handle millions of users and requests.",
-        date: "March 5, 2023",
-        category: "Backend Development",
-        tags: ["Node.js", "MongoDB", "Scalability"],
-        coverImage: "/images/blog/backend-scalability.jpg"
-    },
-    {
-        id: 5,
-        title: "Progressive Web Apps: The Future of Web and Mobile Integration",
-        slug: "progressive-web-apps-future",
-        excerpt:
-            "Discover how Progressive Web Apps (PWAs) are bridging the gap between web and mobile experiences, offering offline capabilities, push notifications, and app-like interfaces.",
-        date: "February 18, 2023",
-        category: "Web Development",
-        tags: ["PWA", "Mobile Web", "Service Workers"],
-        coverImage: "/images/blog/pwa.jpg"
-    },
-    {
-        id: 6,
-        title: "Mastering State Management in Modern Web Applications",
-        slug: "mastering-state-management",
-        excerpt:
-            "A deep dive into different state management approaches including Redux, Context API, Zustand, and Jotai. Learn which solution is best for different application scenarios.",
-        date: "January 30, 2023",
-        category: "Web Development",
-        tags: ["State Management", "Redux", "React"],
-        coverImage: "/images/blog/state-management.jpg"
-    }
-];
+  })),
+};
 
 export default function BlogPage() {
-    return (
-        <main className="min-h-screen bg-dark-800">
-            {/* Hero Section */}
-            <section className="py-20 bg-gradient-to-b from-dark-900 to-dark-800">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-3xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                            Web & App Development Blog
-                        </h1>
-                        <p className="text-xl text-gray-300 mb-8">
-                            Expert insights, tutorials, and best practices in web and mobile application development
-                        </p>
-                        <div className="flex flex-wrap justify-center gap-3">
-                            <Link
-                                href="/blog/category/web-development"
-                                className="px-4 py-2 bg-emerald-600/20 text-emerald-400 rounded-full hover:bg-emerald-600/30 transition-colors"
-                            >
-                                Web Development
-                            </Link>
-                            <Link
-                                href="/blog/category/app-development"
-                                className="px-4 py-2 bg-emerald-600/20 text-emerald-400 rounded-full hover:bg-emerald-600/30 transition-colors"
-                            >
-                                App Development
-                            </Link>
-                            <Link
-                                href="/blog/category/backend-development"
-                                className="px-4 py-2 bg-emerald-600/20 text-emerald-400 rounded-full hover:bg-emerald-600/30 transition-colors"
-                            >
-                                Backend Development
-                            </Link>
-                            <Link
-                                href="/blog/category/frontend-development"
-                                className="px-4 py-2 bg-emerald-600/20 text-emerald-400 rounded-full hover:bg-emerald-600/30 transition-colors"
-                            >
-                                Frontend Development
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  const globalClients = PROJECT_BLOG_POSTS.filter((p) => p.category === 'Global Clients');
+  const aiAndConsumer = PROJECT_BLOG_POSTS.filter((p) => p.category !== 'Global Clients');
 
-            {/* Featured Posts */}
-            <section className="py-16">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-white mb-12 text-center">
-                        Latest Articles
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {blogPosts.map((post) => (
-                            <article
-                                key={post.id}
-                                className="bg-dark-900 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-                            >
-                                <Link href={`/blog/${post.slug}`}>
-                                    <div className="relative h-48 overflow-hidden">
-                                        <img
-                                            src={post.coverImage}
-                                            alt={post.title}
-                                            className="w-full h-full object-cover"
-                                        />
-                                        <div className="absolute top-4 right-4 bg-emerald-600 text-white text-xs px-3 py-1 rounded-full">
-                                            {post.category}
-                                        </div>
-                                    </div>
-                                </Link>
-                                <div className="p-6">
-                                    <div className="flex items-center text-sm text-gray-400 mb-3">
-                                        <FiCalendar className="mr-2" />
-                                        <span>{post.date}</span>
-                                    </div>
-                                    <Link href={`/blog/${post.slug}`}>
-                                        <h3 className="text-xl font-bold text-white mb-3 hover:text-emerald-400 transition-colors">
-                                            {post.title}
-                                        </h3>
-                                    </Link>
-                                    <p className="text-gray-400 mb-4 text-sm">{post.excerpt}</p>
-                                    <div className="flex flex-wrap gap-2 mb-4">
-                                        {post.tags.map((tag, i) => (
-                                            <Link
-                                                key={i}
-                                                href={`/blog/tag/${tag.toLowerCase().replace(/ /g, "-")}`}
-                                                className="text-xs px-2 py-1 bg-emerald-900/30 text-emerald-400 rounded-full hover:bg-emerald-900/50 transition-colors"
-                                            >
-                                                <FiTag className="inline mr-1" /> {tag}
-                                            </Link>
-                                        ))}
-                                    </div>
-                                    <Link
-                                        href={`/blog/${post.slug}`}
-                                        className="text-emerald-400 hover:text-emerald-300 inline-flex items-center text-sm font-medium"
-                                    >
-                                        Read Full Article <FiArrowRight className="ml-2" />
-                                    </Link>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
+  return (
+    <Layout>
+      <Script id="blog-index-jsonld" type="application/ld+json" strategy="beforeInteractive">
+        {JSON.stringify(blogIndexJsonLd)}
+      </Script>
+      <div className="min-h-screen pt-24 pb-20 bg-black text-[#F5F5F7]">
+        <div className="container mx-auto px-4 sm:px-6">
+          {/* Header */}
+          <div className="max-w-4xl mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full apple-glass text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-4">
+              <FiBookOpen className="w-3.5 h-3.5" /> Architecture &amp; Case Studies
+            </div>
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-gradient-apple mb-4">
+              Production blueprints. Real metrics.
+            </h1>
+            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+              Technical breakdowns of every global client platform and AI product shipped by{' '}
+              <Link
+                href="/about/ramesh-vishwakarma-iit-patna"
+                className="text-emerald-400 hover:underline font-medium"
+              >
+                Ramesh Vishwakarma
+              </Link>{' '}
+              and <strong className="text-zinc-200">UFDevs LLC</strong> across the US, Australia, and India.
+            </p>
+          </div>
 
-            {/* Newsletter */}
-            <section className="py-16 bg-dark-900">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-3xl mx-auto bg-gradient-to-r from-emerald-900/30 to-teal-900/30 rounded-2xl p-8 border border-emerald-800/50">
-                        <div className="text-center mb-6">
-                            <h2 className="text-2xl font-bold text-white mb-2">
-                                Subscribe to Our Development Newsletter
-                            </h2>
-                            <p className="text-gray-300">
-                                Get the latest web and app development tips, tutorials, and resources directly in your inbox.
-                            </p>
-                        </div>
-                        <form className="flex flex-col sm:flex-row gap-3">
-                            <input
-                                type="email"
-                                placeholder="Enter your email"
-                                className="flex-grow px-4 py-3 bg-dark-800 border border-dark-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                                required
-                            />
-                            <button
-                                type="submit"
-                                className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-3 rounded-lg hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-lg shadow-emerald-900/30 font-medium whitespace-nowrap"
-                            >
-                                Subscribe
-                            </button>
-                        </form>
-                        <p className="text-xs text-gray-400 mt-4 text-center">
-                            We respect your privacy. Unsubscribe at any time.
-                        </p>
+          {/* Global Client Case Studies */}
+          <section className="mb-16">
+            <div className="flex items-center gap-2 mb-6">
+              <FiGlobe className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                Global Client Case Studies
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {globalClients.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="apple-bento rounded-3xl p-6 sm:p-8 flex flex-col justify-between group hover:border-emerald-500/40 transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                        {post.region}
+                      </span>
+                      <span className="text-xs text-zinc-400 flex items-center gap-1">
+                        <FiClock className="w-3.5 h-3.5" /> {post.readTime}
+                      </span>
                     </div>
-                </div>
-            </section>
+                    <h3 className="text-xl font-semibold text-white group-hover:text-emerald-300 transition-colors mb-3">
+                      {post.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
+                      {post.directAnswer}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.06] text-xs font-semibold text-white group-hover:text-emerald-400">
+                    <span>Read Architecture Case Study</span>
+                    <FiArrowUpRight className="w-4 h-4" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
 
-            {/* SEO Content */}
-            <section className="py-16 bg-dark-800">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-2xl font-bold text-white mb-6">
-                            Expert Web and App Development Resources
-                        </h2>
-                        <div className="prose prose-invert prose-emerald max-w-none">
-                            <p>
-                                Welcome to UFDev's comprehensive blog on web and app development. Our articles are written by industry professionals led by Ramesh Vishwakarma, an IIT Patna alumnus with expertise in modern development technologies. Whether you're a beginner learning the fundamentals or an experienced developer looking to enhance your skills, our blog provides valuable insights and practical guidance.
-                            </p>
-                            <p>
-                                We cover a wide range of topics including frontend frameworks like React, Angular, and Vue.js; backend technologies such as Node.js, Django, and Laravel; mobile app development with Flutter, React Native, and Swift; database management; cloud deployment; performance optimization; and much more. Our tutorials are detailed, easy to follow, and include real-world examples that you can apply to your own projects.
-                            </p>
-                            <p>
-                                Stay updated with the latest trends, best practices, and emerging technologies in the rapidly evolving field of web and app development. Subscribe to our newsletter to receive notifications about new articles, tutorials, and resources to help you build better digital experiences.
-                            </p>
-                            <h3>Why Choose UFDev for Web and App Development?</h3>
-                            <p>
-                                At UFDev, we combine technical expertise with a deep understanding of business needs to deliver exceptional web and mobile applications. Our development approach focuses on creating scalable, maintainable, and high-performance solutions that provide real value to users and businesses alike.
-                            </p>
-                            <p>
-                                Looking for professional web or app development services? <Link href="/contact" className="text-emerald-400 hover:text-emerald-300">Contact us</Link> today to discuss your project requirements and discover how we can help turn your ideas into reality.
-                            </p>
-                        </div>
+          {/* AI SaaS & Consumer Mobile Apps */}
+          <section className="mb-16">
+            <div className="flex items-center gap-2 mb-6">
+              <FiLayers className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                GenAI SaaS &amp; Consumer App Breakdowns
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {aiAndConsumer.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="apple-bento rounded-3xl p-6 flex flex-col justify-between group hover:border-emerald-500/40 transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.05] text-emerald-300 border border-white/[0.08]">
+                        {post.category}
+                      </span>
+                      <span className="text-[11px] text-zinc-400">{post.readTime}</span>
                     </div>
-                </div>
-            </section>
-        </main>
-    );
-} 
+                    <h3 className="text-base font-semibold text-white group-hover:text-emerald-300 transition-colors mb-2.5">
+                      {post.title}
+                    </h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-5 line-clamp-3">
+                      {post.directAnswer}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs font-semibold text-zinc-200 group-hover:text-emerald-400">
+                    <span>Read Breakdown</span>
+                    <FiArrowUpRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* Engineering Guides */}
+          <section className="mb-16">
+            <h2 className="text-xl sm:text-2xl font-semibold text-white mb-6">
+              Engineering &amp; Pricing Guides
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {ENGINEERING_GUIDES.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="apple-bento rounded-2xl p-5 flex flex-col justify-between hover:border-white/25 transition-all group"
+                >
+                  <div>
+                    <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+                      {guide.category}
+                    </span>
+                    <h3 className="text-sm font-semibold text-white mt-1.5 mb-2 group-hover:text-emerald-300">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-4">{guide.excerpt}</p>
+                  </div>
+                  <span className="text-xs font-medium text-white inline-flex items-center gap-1 group-hover:text-emerald-400">
+                    Read Guide <FiArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* CTA */}
+          <div className="apple-bento rounded-3xl p-8 sm:p-12 text-center border border-emerald-500/20">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-white mb-3">
+              Ready to build your next flagship product?
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto mb-7">
+              Estimate your MVP cost in 30 seconds or book a direct architecture consultation with Ramesh Vishwakarma.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="/pricing-calculator"
+                className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-semibold transition-all"
+              >
+                Open Cost Calculator
+              </Link>
+              <Link
+                href="/contact"
+                className="px-6 py-3 rounded-full bg-[#F5F5F7] hover:bg-white text-black text-sm font-semibold transition-all"
+              >
+                Get In Touch
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}

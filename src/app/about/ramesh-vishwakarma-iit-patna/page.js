@@ -1,682 +1,489 @@
 "use client";
 
-import { useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { FiArrowLeft, FiLinkedin, FiGithub, FiMail, FiPhone, FiAward, FiCode, FiMonitor, FiSmartphone, FiExternalLink } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import SectionReveal from '../../../components/common/SectionReveal';
+import {
+  FiArrowLeft,
+  FiArrowUpRight,
+  FiAward,
+  FiCode,
+  FiExternalLink,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiPhone,
+  FiShield,
+  FiBookOpen,
+  FiBriefcase,
+} from 'react-icons/fi';
+import Layout from '../../../components/layout/Layout';
+import { CREDENTIALS_AND_AWARDS, CLIENT_AND_PRODUCT_PORTFOLIO } from '../../../data/portfolioData';
+
+const SKILL_GROUPS = [
+  {
+    title: 'Core Languages',
+    items: ['Python', 'TypeScript / JavaScript', 'Dart', 'Java', 'SQL'],
+  },
+  {
+    title: 'Web & Mobile Frameworks',
+    items: ['Next.js (App Router)', 'React.js', 'Flutter (MVVM)', 'Node.js (MVC)', 'Tailwind CSS', 'React Native'],
+  },
+  {
+    title: 'Cloud, Data & AI',
+    items: ['AWS (MediaConvert / EC2)', 'PostgreSQL', 'MongoDB', 'Firebase / Supabase', 'Docker', 'LLM / MCP Agents'],
+  },
+  {
+    title: 'Healthcare & Cryptography',
+    items: ['HL7 FHIR® Standards', 'NHA Interoperability', 'Curve25519 Key Exchange', 'HKDF', 'AES-GCM E2E Encryption'],
+  },
+];
+
+const EXPERIENCES = [
+  {
+    position: 'Founder & Technical Head',
+    company: 'UFDevs LLC (D-U-N-S® Registered)',
+    period: '2024 – Present',
+    description:
+      'Leading global full-stack & AI engineering delivery across the US, Australia, and India. Architected CLOX (clox.com.au), Second Innings (10K+ MAU, Flutter + Python), Bamon’s Kitchen (5K+ MAU), InvipRide (invipride.com), and 9+ Google Play AI & consumer apps.',
+  },
+  {
+    position: 'Healthcare & Mobile Systems Engineer',
+    company: 'Clinical & AI Product Engineering',
+    period: 'Oct 2025 – Present',
+    description:
+      'Architected AI Digital Prescription flows, HL7 FHIR®-aligned interoperability, Curve25519 + AES-GCM encrypted medical sharing, and dual-platform Android/iOS deployments.',
+  },
+  {
+    position: 'Training Sub-Coordinator — Web Dev',
+    company: 'GigX IIT Patna',
+    period: 'Apr 2025 – Jul 2025',
+    description:
+      'Mentored engineering cohorts at IIT Patna on full-stack web architecture, code reviews, and production deployment workflows.',
+  },
+  {
+    position: 'Technical Specialist',
+    company: 'iMaxx TV Digital Pvt. Ltd.',
+    period: 'Feb 2025 – Apr 2025',
+    description:
+      'Engineered the iMaxx TV OTT ecosystem with AWS MediaConvert transcoding pipelines, AVOD/SVOD/TVOD monetization, and Play Store / App Store releases.',
+  },
+];
+
+const EDUCATION = [
+  {
+    degree: 'BS in Computer Science & Data Analytics',
+    institution: 'Indian Institute of Technology (IIT) Patna',
+    period: 'Dec 2024 – Dec 2028',
+    details:
+      'Student Technical Council (STC) member and multi-time IIT Patna Full Stack & Web Engineering competition winner.',
+  },
+  {
+    degree: 'BSc (Hons) in Statistics',
+    institution: 'Viva College, Mumbai',
+    period: 'Apr 2023 – Apr 2026',
+    details: 'Statistical modeling, probability theory, and quantitative data systems.',
+  },
+  {
+    degree: 'Leadership & Defence Track',
+    institution: 'Ex-UPSC NDA Candidate',
+    period: 'Discipline & Execution',
+    details: 'Applying UPSC NDA & defence-grade operational discipline to high-stakes software delivery.',
+  },
+];
+
+const RAMESH_FAQS = [
+  {
+    q: 'Who is Ramesh Vishwakarma?',
+    a: 'Ramesh Vishwakarma is the Founder & Technical Head of UFDevs LLC, an IIT Patna BS Computer Science & Data Analytics scholar, Student Technical Council member, and Medblocks × NHA HL7 FHIR® certified full-stack & GenAI engineer.',
+  },
+  {
+    q: 'What production platforms has Ramesh Vishwakarma architected?',
+    a: 'He has shipped CLOX (Australian freight marketplace), Second Innings (US senior dating app at 10K+ MAU), Bamon’s Kitchen (US, 5K+ MAU), InvipRide (Mumbai vehicle rental platform), iMaxx TV OTT, and 9+ AI & consumer apps on Google Play.',
+  },
+  {
+    q: 'How can founders hire Ramesh Vishwakarma and UFDevs LLC?',
+    a: 'Founders can submit a brief on the Contact page, use the interactive Project Cost Calculator, or message +91 7510060787 on WhatsApp for a direct architecture review within 4 hours.',
+  },
+];
 
 export default function RameshVishwakarmaPage() {
-    const baseUrl =
-        typeof window !== 'undefined'
-            ? window.location.origin
-            : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
-    useEffect(() => {
-        // Scroll to top on page load
-        window.scrollTo(0, 0);
-    }, []);
+  const featuredWork = CLIENT_AND_PRODUCT_PORTFOLIO.slice(0, 8);
 
-    const skills = [
-        { name: 'Languages', items: ['Python', 'JavaScript', 'Dart', 'Java', 'XML'] },
-        { name: 'Frameworks', items: ['Next JS', 'Tailwind CSS', 'React JS', 'Flutter (MVVM)', 'Node JS (MVC)', 'AI/ML (MCP)'] },
-        { name: 'Cloud & Database', items: ['MongoDB', 'Postgres SQL', 'Firebase', 'Supabase', 'AWS', 'Docker', 'Digital Oceans'] },
-        { name: 'Interoperability & Security', items: ['FHIR Standards', 'Curve25519', 'HKDF Key Exchange', 'AES-GCM Encryption', 'NHA Certification'] },
-        { name: 'Other Skills', items: ['Github', 'Prompt Engineering', 'Team & Project Management', 'Coordination', 'UPSC NDA Prep'] }
-    ];
+  return (
+    <Layout>
+      <div className="min-h-screen pt-24 pb-20 bg-black text-[#F5F5F7]">
+        <div className="container mx-auto px-4 sm:px-6">
+          {/* Back link */}
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-emerald-400 transition-colors mb-8"
+          >
+            <FiArrowLeft className="w-3.5 h-3.5" /> Back to About UFDevs
+          </Link>
 
-    const projects = [
-        {
-            title: "EX : People Events, News Nearby",
-            description: "Discover nearby communities, local events, campus networks, and neighborhood conversations. Co-developed with Abhishek Raj.",
-            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby",
-            technologies: ["Flutter", "Node.js", "MongoDB", "Geospatial APIs"],
-            value: "Pre-registration"
-        },
-        {
-            title: "Contractly AI PDFs Sign, Edit",
-            description: "AI-powered PDF generation, editing, and electronic signature platform. Certified production app.",
-            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai",
-            technologies: ["React JS", "Node JS", "GenAI", "PDF Processing"],
-            value: "Production"
-        },
-        {
-            title: "CVCraft-Ai Resume, CV Maker Job",
-            description: "AI-driven professional CV and Resume builder. Optimized for job application processes.",
-            link: "https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft",
-            technologies: ["Next JS", "Tailwind CSS", "OpenAI APIs"],
-            value: "In review"
-        },
-        {
-            title: "Live Stream Video Chat Go Live",
-            description: "High-performance live streaming and instant video chat application.",
-            link: "https://play.google.com/store/apps/details?id=in.ufdevs.uff",
-            technologies: ["Flutter", "WebRTC", "Socket.io"],
-            value: "Production"
-        },
-        {
-            title: "Second Innings: Date Again",
-            description: "Dating and companionship mobile application tailored for senior communities. 10K+ MAU.",
-            link: "https://play.google.com/store/apps/details?id=com.second.innings",
-            technologies: ["Flutter", "Firebase", "NodeJS"],
-            value: "Production"
-        },
-        {
-            title: "iMaxx TV OTT Platform",
-            description: "Global OTT platform development with AWS media pipeline (MediaConvert), AVOD/SVOD/TVOD systems.",
-            link: "https://www.imaxxtvdigital.com/",
-            technologies: ["React", "Node.js", "AWS", "Firebase"],
-            value: "₹8 Lakh+"
-        },
-        {
-            title: "EmpowerHR (Employee Management)",
-            description: "Scalable MVC backend managing attendance, leave, payroll, tasking, and projects.",
-            link: "https://ufdevs.com/portfolio",
-            technologies: ["NodeJS", "ReactJS", "MongoDB"],
-            value: "Production"
-        },
-        {
-            title: "AI-Powered Leads Providers (SaaS)",
-            description: "AI automation for auto follow-ups, pitches, cold DMs, and responses generating millions of leads.",
-            link: "https://ufdevs.com/portfolio",
-            technologies: ["NextJS", "NodeJS", "AI Automation"],
-            value: "SaaS"
-        }
-    ];
-
-    const experiences = [
-        {
-            position: "Mobile and Web Apps Developer",
-            company: "x",
-            period: "Oct 2025 - Present",
-            description: "Building and managing Flutter, Node, React apps. Built AI Digital Prescription, Fraternify Chat Room, and E2E AI assistance. Managing secure clouds and dual mobile deployments (Android/iOS)."
-        },
-        {
-            position: "Software Development Training Partner",
-            company: "UFDevs LLC",
-            period: "May 2025 - Present (Freelancing)",
-            description: "Collaborated with US-based startups including Baimons-Kitchen (5K MAU) and Second-Innings (10K MAU). Developed scalable full-stack Flutter & Node.js apps including Mingle (5K MAU) and Vasai-Virar vehicle rental Invip-Ride (1K MAU)."
-        },
-        {
-            position: "Training Sub Coordinator Web Dev",
-            company: "GigX IITP",
-            period: "April 2025 - July (Freelancing)",
-            description: "Assisted in web development training delivery, assigned tasks, tracked student progress, resolved doubts, and coordinated with the core team for program execution."
-        },
-        {
-            position: "Technical Specialist",
-            company: "Imaxx Tv Digital PVT LTD",
-            period: "Feb 2025 - April 2025",
-            description: "Developed IMAXX TV info site, integrated AWS MediaConvert pipeline, managed the administration dashboard, fixed complex issues, and deployed applications to App/Play Store."
-        },
-        {
-            position: "Technical Support & Data Entry",
-            company: "DITRP OPC PVT LTD",
-            period: "May 2024 - Sep 2024",
-            description: "Trained 2000+ users, updated catalog data, resolved technical customer queries, and assisted the CEO with software testing."
-        }
-    ];
-
-    const education = [
-        {
-            degree: "BS in Computer Science & Data Analytics",
-            institution: "Indian Institute of Technology, Patna",
-            period: "Dec 2024 - Dec 2028",
-            details: "Comprehensive training in software systems, data engineering, and data analytics at one of India's top institutes."
-        },
-        {
-            degree: "BSc (Hons) in Statistics",
-            institution: "Viva College, Mumbai",
-            period: "Apr 2023 - Apr 2026",
-            details: "Specialized in statistical modeling, computational metrics, and mathematical applications."
-        },
-        {
-            degree: "Defence & Leadership Track",
-            institution: "UPSC NDA Candidate & Defence Aspirant",
-            period: "Active",
-            details: "Ex-UPSC NDA candidate, defence aspirant, and upcoming Indian Air Force (IAF) Officer."
-        }
-    ];
-
-    const achievements = [
-        "Gen AI/ML & Full Stack Engineer | Worked with 5+ International Startups",
-        "FHIR X NHA Certified Healthcare Technology Specialist",
-        "Expert in secure cryptography: implemented Curve25519 key exchange, HKDF, AES-GCM, and nonces in healthcare apps",
-        "Ex UPSC NDA Candidate & Defence Aspirant (Upcoming IAF Officer)",
-        "2nd Place - Full Stack Web Dev Competition, IIT Patna (May 2025)",
-        "2nd Place - Web Development Competition, IIT Patna (Mar 2025)",
-        "Key partner of UFDevs LLC, managing premium portfolio projects (Contractly AI, CVCraft-Ai, EX Events)"
-    ];
-
-    return (
-        <main className="min-h-screen pt-28 pb-16 bg-dark-900 text-white">
-            <div className="container mx-auto px-4">
-                {/* Back link */}
-                <Link href="/about" className="inline-flex items-center text-emerald-400 hover:text-emerald-300 mb-8">
-                    <FiArrowLeft className="mr-2" /> Back to About
-                </Link>
-
-                {/* Profile Header */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                        <div className="md:col-span-1">
-                            <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
-                                <div className="relative h-96 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-lg overflow-hidden">
-                                    <img
-                                        src="/rameshvishwakarma.jpeg"
-                                        alt="Ramesh Vishwakarma profile picture - Gen AI & Full Stack Engineer profile image"
-                                        title="Ramesh Vishwakarma profile pic / image"
-                                        className="w-full h-full object-cover object-center"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-40"></div>
-                                </div>
-                            </div>
-                            <div className="mt-6 space-y-4">
-                                <div className="flex items-center">
-                                    <FiMail className="text-emerald-400 mr-3" />
-                                    <a href="mailto:rameshnda09@gmail.com" className="text-gray-300 hover:text-emerald-400">rameshnda09@gmail.com</a>
-                                </div>
-                                <div className="flex items-center">
-                                    <FiPhone className="text-emerald-400 mr-3" />
-                                    <a href="tel:+917510060787" className="text-gray-300 hover:text-emerald-400">+91 751 006 0787</a>
-                                </div>
-                                <div className="flex space-x-4 mt-4">
-                                    <a
-                                        href="https://www.linkedin.com/in/ramesh-vishwakarma-957355234/"
-                                        target="_blank"
-                                        rel="noopener noreferrer me"
-                                        className="bg-dark-800 hover:bg-dark-700 text-emerald-400 p-2 rounded-full transition"
-                                    >
-                                        <FiLinkedin size={20} />
-                                    </a>
-                                    <a
-                                        href="https://github.com/ufdevs"
-                                        target="_blank"
-                                        rel="noopener noreferrer me"
-                                        className="bg-dark-800 hover:bg-dark-700 text-emerald-400 p-2 rounded-full transition"
-                                    >
-                                        <FiGithub size={20} />
-                                    </a>
-                                    <a
-                                        href="https://ufdevs.me"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="bg-dark-800 hover:bg-dark-700 text-emerald-400 p-2 rounded-full transition"
-                                    >
-                                        <FiExternalLink size={20} />
-                                    </a>
-                                </div>
-                            </div>
-                        </div>                        <div className="md:col-span-2">
-                            <div className="mb-6">
-                                <h1 className="text-4xl font-bold mb-2 text-white">Ramesh Vishwakarma</h1>
-                                <p className="text-xl text-emerald-400 mb-4">Gen AI/ML & Full Stack Engineer | Tech Head at UFDevs | Ex UPSC NDA</p>
-                                <p className="text-gray-300 mb-6 font-semibold">
-                                    Gen AI/ML & Full Stack Engineer | Worked with 5+ International Startups | Specialist in Cross-Platform Mobile (Flutter) & Scalable Backends (Node.js/Flask/PostgreSQL) | FHIR X NHA Certified
-                                </p>
-                                <p className="text-gray-300 mb-6">
-                                    Experienced full-stack software engineer and technical leader managing all aspects of development services at UFDevs (Unfiltered Developers). Currently pursuing a BS in Computer Science & Data Analytics at the **Indian Institute of Technology, Patna** (IIT Patna) alongside a BSc (Hons) in Statistics at **Viva College, Mumbai**.
-                                </p>
-                                <p className="text-gray-300 mb-6">
-                                    Beyond software systems, I am an ex-UPSC NDA candidate, a passionate defence aspirant, and an upcoming Indian Air Force (IAF) Officer, blending strict leadership discipline with complex technical architectures.
-                                </p>
-                                <p className="text-gray-300 mb-6">
-                                    Known also as Ramesh Vishwakaram or Ramesh Vishwakram in search indexes, I have delivered premium web and mobile solutions for international clients. My expertise stretches into healthcare interoperability (FHIR standard mapping, secure healthcare flows) and complex cryptography (Curve25519 secure key exchanges, HKDF, AES-GCM, nonces, and encrypted medical document sharing).
-                                </p>
-                            </div>
-                            <div className="flex flex-wrap gap-3 mb-8">
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">React JS</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Next JS</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Node.js (MVC)</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Gen AI/ML (MCP)</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Flutter (MVVM)</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">FHIR & NHA Certified</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">IIT Patna</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">Viva College Mumbai</span>
-                                <span className="bg-emerald-900/30 text-emerald-400 text-sm px-3 py-1 rounded-full">UPSC NDA</span>
-                            </div>
-
-                            <div className="mb-8">
-                                <Link
-                                    href="/contact"
-                                    className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-3 rounded-lg hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 inline-flex items-center justify-center font-medium shadow-lg shadow-emerald-900/20"
-                                >
-                                    Contact Me
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </SectionReveal>
-
-                {/* Secondary Image */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.1}
-                    className="mb-16"
-                >
-                    <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
-                        <div className="h-96 overflow-hidden rounded-lg relative">
-                            <img
-                                src="/ramesh2.jpeg"
-                                alt="Ramesh Vishwakarma image / photo - working on mobile and web apps"
-                                title="Ramesh Vishwakarma image / pic"
-                                className="w-full h-full object-cover object-center"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
-                        </div>
-                        <div className="text-center mt-3 text-gray-300 text-sm">
-                            Ramesh Vishwakarma working on a high-value enterprise project at UFDevs
-                        </div>
-                    </div>
-                </SectionReveal>
-
-                {/* Team & Collaboration Image */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.15}
-                    className="mb-16"
-                >
-                    <div className="bg-gradient-to-r from-emerald-900/40 to-teal-900/40 p-3 rounded-xl shadow-lg">
-                        <div className="h-96 overflow-hidden rounded-lg relative">
-                            <img
-                                src="/ufdevsteam.jpeg"
-                                alt="Ramesh Vishwakarma team photo - UFDevs developers at IIT Patna"
-                                title="Ramesh Vishwakarma team pic / image"
-                                className="w-full h-full object-cover object-center"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-30"></div>
-                        </div>
-                        <div className="text-center mt-3 text-gray-300 text-sm">
-                            Ramesh Vishwakarma (Center) with the UFDevs Team at IIT Patna, collaborating on technical projects
-                        </div>
-                    </div>
-                </SectionReveal>
-
-                {/* Achievements Section */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.2}
-                    className="mb-16"
-                >
-                    <h2 className="text-2xl font-bold mb-6 border-b border-dark-700 pb-2 text-white">Achievements & Recognition</h2>
-                    <div className="bg-dark-800 p-6 rounded-xl">
-                        <ul className="space-y-4">
-                            {achievements.map((achievement, index) => (
-                                <li key={index} className="flex items-start">
-                                    <FiAward className="text-emerald-400 mt-1 mr-3 flex-shrink-0" />
-                                    <span className="text-gray-300" dangerouslySetInnerHTML={{ __html: achievement }}></span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </SectionReveal>
-
-                {/* Experience Section */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.3}
-                    className="mb-16"
-                >
-                    <h2 className="text-2xl font-bold mb-6 border-b border-dark-700 pb-2 text-white">Professional Experience</h2>
-                    <div className="space-y-8">
-                        {experiences.map((exp, index) => (
-                            <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                                <div className="md:col-span-1">
-                                    <p className="text-gray-400 text-sm">{exp.period}</p>
-                                </div>
-                                <div className="md:col-span-3">
-                                    <h3 className="text-xl font-semibold text-white">{exp.position}</h3>
-                                    <p className="text-emerald-400 mb-2">{exp.company}</p>
-                                    <p className="text-gray-300">{exp.description}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </SectionReveal>
-
-                {/* Education Section */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.4}
-                    className="mb-16"
-                >
-                    <h2 className="text-2xl font-bold mb-6 border-b border-dark-700 pb-2 text-white">Education</h2>
-                    <div className="space-y-8">
-                        {education.map((edu, index) => (
-                            <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                                <div className="md:col-span-1">
-                                    <p className="text-gray-400 text-sm">{edu.period}</p>
-                                </div>
-                                <div className="md:col-span-3">
-                                    <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
-                                    <p className="text-emerald-400 mb-2">{edu.institution}</p>
-                                    <p className="text-gray-300">{edu.details}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </SectionReveal>
-
-                {/* Skills Section */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.5}
-                    className="mb-16"
-                >
-                    <h2 className="text-2xl font-bold mb-6 border-b border-dark-700 pb-2 text-white">Technical Skills</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {skills.map((skillGroup, index) => (
-                            <div key={index} className="bg-dark-800 p-6 rounded-xl shadow-sm border border-dark-700">
-                                <h3 className="text-lg font-semibold mb-4 text-white">{skillGroup.name}</h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {skillGroup.items.map((skill, i) => (
-                                        <span key={i} className="bg-emerald-900/30 text-emerald-400 text-xs px-2 py-1 rounded">
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </SectionReveal>
-
-                {/* Featured Projects */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.6}
-                    className="mb-16"
-                >
-                    <h2 className="text-2xl font-bold mb-6 border-b border-dark-700 pb-2 text-white">Featured Projects</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {projects.map((project, index) => (
-                            <motion.div
-                                key={index}
-                                className="bg-dark-800 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-dark-700"
-                                whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(16, 185, 129, 0.1)" }}
-                            >
-                                <div className="flex justify-between items-start mb-2">
-                                    <h3 className="text-xl font-semibold text-white">{project.title}</h3>
-                                    <span className="bg-emerald-900/30 text-emerald-400 text-xs px-2 py-1 rounded">
-                                        {project.value}
-                                    </span>
-                                </div>
-                                <p className="text-gray-300 mb-4">{project.description}</p>
-                                <div className="flex flex-wrap gap-2 mb-4">
-                                    {project.technologies.map((tech, i) => (
-                                        <span key={i} className="bg-emerald-900/30 text-emerald-400 text-xs px-2 py-1 rounded-full">
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                                <a
-                                    href={project.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center text-emerald-400 hover:text-emerald-300"
-                                >
-                                    View Project <FiExternalLink className="ml-1" />
-                                </a>
-                            </motion.div>
-                        ))}
-                    </div>
-                </SectionReveal>
-
-                {/* CTA Section */}
-                <SectionReveal
-                    direction="up"
-                    duration={0.7}
-                    delay={0.7}
-                >
-                    <div className="bg-gradient-to-r from-emerald-900/30 to-teal-900/30 p-8 rounded-xl text-center">
-                        <h2 className="text-2xl font-bold mb-4 text-white">Work with an IIT Patna graduate on your next project</h2>
-                        <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-                            Looking for a developer with the technical expertise of an IIT education and practical industry experience?
-                            Contact Ramesh Vishwakarma to discuss how he can help bring your project to life.
-                        </p>
-                        <Link
-                            href="/contact"
-                            className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-3 rounded-lg hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 inline-flex items-center justify-center font-medium shadow-lg shadow-emerald-900/20"
-                        >
-                            Get in Touch
-                        </Link>
-                    </div>
-                </SectionReveal>
-
-                {/* Additional content for SEO */}
-                <section className="mb-16 prose max-w-none">
-                    <h2 className="text-2xl font-bold mb-6 border-b pb-2 text-white">About Ramesh Vishwakarma - IIT Patna CS, Statistics & Defence Leader</h2>
-                    <p className="text-gray-300">
-                        Ramesh Vishwakarma (often searched under name variations like Ramesh Vishwakaram, Ramesh Vishwakram, or Ramesh Vishakarma) is a Gen AI/ML & Full Stack Engineer and the Technical Head of UFDevs. Ramesh possesses a unique educational track, combining computational systems with mathematical sciences. He is currently pursuing a <strong>Bachelor of Science (BS) in Computer Science & Data Analytics at the Indian Institute of Technology, Patna (IIT Patna)</strong> (2024 - 2028) and a <strong>BSc (Hons) in Statistics at Viva College, Mumbai</strong> (2023 - 2026).
-                    </p>
-                    <p className="text-gray-300 font-semibold">
-                        In addition to his software engineering career, Ramesh is an Ex UPSC NDA candidate, dedicated defence aspirant, and an upcoming Indian Air Force (IAF) Officer. His professional ethics are built on absolute discipline, precise execution, and robust leadership, which he applies directly to tech team management and scalable application development.
-                    </p>
-                    <div className="bg-emerald-950/20 border border-emerald-800/30 p-6 rounded-xl my-8">
-                        <h3 className="text-xl font-bold text-emerald-400 mb-4">FHIR Interoperability & Cryptographic System Design</h3>
-                        <p className="text-gray-300 italic">
-                            "FHIR itself is a completely different world. Mapping application data into standardized healthcare resources while keeping everything interoperable is a challenge on its own.
-                            Then comes the cryptography... Understanding and implementing secure key exchange using Curve25519, HKDF, AES-GCM, nonces, and encrypted document sharing wasn't straightforward. There isn't a single video or guide that explains the complete flow end-to-end, especially when you're trying to combine FHIR and healthcare workflows. It took a lot of brainstorming, reading specifications, debugging, and experimentation before everything finally clicked."
-                        </p>
-                    </div>
-
-                    <p className="text-gray-300">
-                        His mobile application portfolio on the Google Play Store showcases production releases built on robust full-stack architectures, including:
-                    </p>
-                    <ul className="text-gray-300 space-y-2">
-                        <li><strong>EX : People Events, News Nearby</strong> (<a href="https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - A community network app built by Ramesh Vishwakarma & Abhishek Raj that lets users discover nearby communities, local events, campus networks, and conversations.</li>
-                        <li><strong>Contractly AI PDFs Sign, Edit</strong> (in.ufdevsllc.pdfgenai) - An AI-driven PDF signing, editing, and contract management app in active production.</li>
-                        <li><strong>CVCraft-Ai Resume, CV Maker Job</strong> (in.ufdevsllc.cvcraft) - An AI-powered CV and Resume building tool (In Review/Release).</li>
-                        <li><strong>Live Stream Video Chat Go Live</strong> (in.ufdevs.uff) - A real-time video streaming app.</li>
-                        <li><strong>Second Innings: Date Again</strong> (<a href="https://play.google.com/store/apps/details?id=com.second.innings&hl=en" target="_blank" rel="noopener noreferrer" className="text-emerald-400">Play Store</a>) - companionship app serving senior communities.</li>
-                    </ul>
-
-                    {/* Hindi/Hinglish content for SEO */}
-                    <div lang="hi" className="mt-8 pt-8 border-t border-dark-700">
-                        <h3 className="text-xl font-bold mb-4 text-white">रमेश विश्वकर्मा - आईआईटी पटना कंप्यूटर साइंस छात्र, सांख्यिकी स्नातक और रक्षा आकांक्षी</h3>
-                        <p className="text-gray-300">
-                            रमेश विश्वकर्मा (जिन्हें Ramesh Vishwakaram या Ramesh Vishwakram भी लिखा जाता है) एक प्रसिद्ध सॉफ्टवेयर इंजीनियर और टेक आकांक्षी हैं। वे वर्तमान में <strong>आईआईटी पटना (IIT Patna)</strong> से कंप्यूटर साइंस और डेटा एनालिटिक्स में बैचलर ऑफ साइंस (BS) और **विवा कॉलेज, मुंबई (Viva College)** से सांख्यिकी (Statistics) में बीएससी ऑनर्स (BSc Hons) की दोहरी डिग्री पूरी कर रहे हैं।
-                        </p>
-                    </div>
-
-                    {/* FAQ section for SEO */}
-                    <div className="mt-8 pt-8 border-t border-dark-700">
-                        <h3 className="text-xl font-bold mb-4 text-white">Frequently Asked Questions</h3>
-
-                        <div className="space-y-4 text-gray-300">
-                            <div>
-                                <h4 className="font-bold text-white">Who is Ramesh Vishwakarma?</h4>
-                                <p>Ramesh Vishwakarma is a Gen AI/ML & Full Stack Engineer, founder of UFDevs, and tech developer. He studies Computer Science at IIT Patna and Statistics at Viva College, and has a strong background as an Ex UPSC NDA candidate.</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-white">Is Ramesh Vishwakarma associated with defence?</h4>
-                                <p>Yes, Ramesh Vishwakarma is an ex-UPSC NDA candidate, a defence aspirant, and an upcoming Indian Air Force (IAF) Officer, integrating leadership discipline into tech frameworks.</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-white font-hindi">Ramesh Vishwakaram या Ramesh Vishwakram कौन हैं?</h4>
-                                <p>ये Ramesh Vishwakarma के ही नाम की वर्तनी विविधताएं (spelling variations) हैं, जो अक्सर खोज इंजन (Search Engines) पर उनके प्रोफाइल को खोजना आसान बनाने के लिए उपयोग की जाती हैं।</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-white">What are Ramesh Vishwakarma's play store apps?</h4>
-                                <p>Ramesh has published several apps including EX: People & Events Nearby, Contractly AI PDFs, CVCraft-Ai, and Second Innings: Date Again.</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-white">What is Ramesh's expertise in healthcare security?</h4>
-                                <p>Ramesh is a FHIR X NHA Certified developer with expertise in medical data interoperability and encryption protocols (using Curve25519 secure key exchange, HKDF, AES-GCM, nonces, and encrypted document sharing).</p>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-white">How can I contact Ramesh Vishwakarma?</h4>
-                                <p>You can email him directly at rameshnda09@gmail.com, call +917510060787, or connect via LinkedIn: www.linkedin.com/in/ramesh-vishwakarma-957355234.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Schema.org Person markup for SEO */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "Person",
-                            "name": "Ramesh Vishwakarma",
-                            "alternateName": ["Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma"],
-                            "jobTitle": "Gen AI & Full Stack Engineer & Founder",
-                            "worksFor": [
-                                {
-                                    "@type": "Organization",
-                                    "name": "UFDevs LLC"
-                                },
-                            ],
-                            "alumniOf": [
-                                {
-                                    "@type": "CollegeOrUniversity",
-                                    "name": "Indian Institute of Technology Patna",
-                                    "sameAs": "https://www.iitp.ac.in/"
-                                },
-                                {
-                                    "@type": "CollegeOrUniversity",
-                                    "name": "Viva College, Mumbai"
-                                }
-                            ],
-                            "description": "IIT Patna BS CS & Data Analytics student, Viva College BSc Statistics student, ex UPSC NDA candidate, and Gen AI engineer specialized in FHIR interoperability, cryptography, and Flutter development.",
-                            "knowsAbout": ["Web Development", "Mobile App Development", "Flutter", "FHIR Interoperability", "Curve25519 Cryptography", "Next JS", "Node.js", "Firebase", "AWS"],
-                            "image": [
-                                `${baseUrl}/rameshvishwakarma.jpeg`,
-                                `${baseUrl}/ramesh2.jpeg`,
-                                `${baseUrl}/ufdevsteam.jpeg`
-                            ],
-                            "address": {
-                                "@type": "PostalAddress",
-                                "addressLocality": "Mumbai",
-                                "addressRegion": "Maharashtra",
-                                "postalCode": "402108",
-                                "addressCountry": "IN"
-                            },
-                            "email": "rameshnda09@gmail.com",
-                            "telephone": "+917510060787",
-                            "url": "https://ufdevs.live/about/ramesh-vishwakarma-iit-patna",
-                            "sameAs": [
-                                "https://www.linkedin.com/in/ramesh-vishwakarma-957355234",
-                                "https://github.com/ufdevs"
-                            ]
-                        })
-                    }}
+          {/* Hero Bento */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-stretch"
+          >
+            {/* Portrait Card */}
+            <div className="lg:col-span-4 apple-bento rounded-3xl p-4 flex flex-col justify-between">
+              <div className="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
+                <img
+                  src="/rameshvishwakarma.jpeg"
+                  alt="Ramesh Vishwakarma — IIT Patna Computer Science & Founder of UFDevs LLC"
+                  title="Ramesh Vishwakarma (IIT Patna) — Founder & Tech Head at UFDevs LLC"
+                  className="w-full h-full object-cover object-center"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
+                    IIT Patna • STC Member
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-black/70 text-white border border-white/15 backdrop-blur-md">
+                    D-U-N-S®
+                  </span>
+                </div>
+              </div>
 
-                {/* LocalBusiness Schema for Local SEO */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "LocalBusiness",
-                            "name": "UFDevs LLC",
-                            "founder": {
-                                "@type": "Person",
-                                "name": "Ramesh Vishwakarma",
-                                "alumniOf": "Indian Institute of Technology Patna"
-                            },
-                            "description": "Premium Gen AI, web and mobile app development agency founded by IIT Patna CS student Ramesh Vishwakarma. We specialize in cross-platform Flutter solutions, scalable Node.js backends, and clinical compliance systems.",
-                            "url": "https://ufdevs.live",
-                            "telephone": "+917510060787",
-                            "email": "ufdevsllc@gmail.com",
-                            "address": {
-                                "@type": "PostalAddress",
-                                "streetAddress": "Vasai West",
-                                "addressLocality": "Mumbai",
-                                "addressRegion": "Maharashtra",
-                                "postalCode": "402108",
-                                "addressCountry": "IN"
-                            },
-                            "geo": {
-                                "@type": "GeoCoordinates",
-                                "latitude": "19.3920",
-                                "longitude": "72.8262"
-                            },
-                            "priceRange": "₹₹",
-                            "currenciesAccepted": "INR",
-                            "areaServed": ["Mumbai", "Maharashtra", "India", "Global"],
-                            "sameAs": [
-                                "https://www.linkedin.com/in/ramesh-vishwakarma-957355234",
-                                "https://github.com/ufdevs"
-                            ]
-                        })
-                    }}
-                />
-
-                {/* BlogPosting Schema for the About content */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "BlogPosting",
-                            "headline": "About Ramesh Vishwakarma (Ramesh Vishwakaram) - Gen AI Engineer & Defence Aspirant",
-                            "description": "Ramesh Vishwakarma is an experienced full-stack developer with degrees from IIT Patna and Viva College, specializing in mobile apps, FHIR workflows, and cryptography.",
-                            "keywords": ["Ramesh Vishwakarma", "Ramesh Vishwakaram", "Ramesh Vishwakram", "Ramesh Vishakarma", "IIT Patna", "Ex UPSC NDA", "Defence Aspirant", "Viva College", "UFDevs LLC"],
-                            "wordCount": "1500",
-                            "datePublished": "2024-04-01",
-                            "dateModified": new Date().toISOString().split('T')[0],
-                            "image": [
-                                `${baseUrl}/rameshvishwakarma.jpeg`,
-                                `${baseUrl}/ramesh2.jpeg`,
-                                `${baseUrl}/ufdevsteam.jpeg`
-                            ],
-                            "associatedMedia": [
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/rameshvishwakarma.jpeg`,
-                                    "name": "Ramesh Vishwakarma profile picture",
-                                    "caption": "Ramesh Vishwakarma profile pic - Gen AI & Full Stack Engineer"
-                                },
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/ramesh2.jpeg`,
-                                    "name": "Ramesh Vishwakarma image",
-                                    "caption": "Ramesh Vishwakarma pic working on mobile and web apps"
-                                },
-                                {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/ufdevsteam.jpeg`,
-                                    "name": "Ramesh Vishwakarma team photo",
-                                    "caption": "Ramesh Vishwakarma team pic with UFDevs developers at IIT Patna"
-                                }
-                            ],
-                            "author": {
-                                "@type": "Person",
-                                "name": "Ramesh Vishwakarma"
-                            },
-                            "publisher": {
-                                "@type": "Organization",
-                                "name": "UFDevs LLC",
-                                "logo": {
-                                    "@type": "ImageObject",
-                                    "url": `${baseUrl}/ufdev-favicon.svg`
-                                }
-                            },
-                            "mainEntityOfPage": {
-                                "@type": "WebPage",
-                                "@id": "https://ufdevs.live/about/ramesh-vishwakarma-iit-patna"
-                            }
-                        })
-                    }}
-                />
+              <div className="mt-4 space-y-2.5 text-xs">
+                <a
+                  href="mailto:ufdevsllc@gmail.com"
+                  className="flex items-center gap-2.5 text-zinc-300 hover:text-emerald-400 transition-colors"
+                >
+                  <FiMail className="w-4 h-4 text-emerald-400 shrink-0" />
+                  ufdevsllc@gmail.com
+                </a>
+                <a
+                  href="tel:+917510060787"
+                  className="flex items-center gap-2.5 text-zinc-300 hover:text-emerald-400 transition-colors"
+                >
+                  <FiPhone className="w-4 h-4 text-emerald-400 shrink-0" />
+                  +91 751 006 0787
+                </a>
+                <div className="flex items-center gap-2 pt-2">
+                  <a
+                    href="https://www.linkedin.com/in/ramesh-vishwakarma-957355234/"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label="LinkedIn"
+                    className="p-2.5 rounded-full apple-glass text-zinc-300 hover:text-emerald-400 transition-colors"
+                  >
+                    <FiLinkedin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://github.com/ufdevsllc"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label="GitHub"
+                    className="p-2.5 rounded-full apple-glass text-zinc-300 hover:text-emerald-400 transition-colors"
+                  >
+                    <FiGithub className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full apple-glass text-[11px] font-semibold text-emerald-300 hover:bg-white/[0.1] transition-all"
+                  >
+                    <FiShield className="w-3.5 h-3.5" /> FHIR® Verified
+                  </a>
+                </div>
+              </div>
             </div>
-        </main>
-    );
+
+            {/* Bio & Direct Answer Card */}
+            <div className="lg:col-span-8 apple-bento rounded-3xl p-6 sm:p-10 flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
+                  Founder &amp; Technical Head • UFDevs LLC
+                </div>
+                <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-gradient-apple mb-4">
+                  Ramesh Vishwakarma
+                </h1>
+                <p className="text-sm sm:text-base text-emerald-300 font-medium mb-6">
+                  GenAI &amp; Full-Stack Architect • IIT Patna CS &amp; Data Analytics • Medblocks × NHA HL7 FHIR® Certified • Ex-UPSC NDA
+                </p>
+
+                {/* AEO Direct Answer Box */}
+                <div className="rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/25 p-4 sm:p-5 mb-6">
+                  <div className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400 mb-1.5">
+                    Executive Summary
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <strong>Ramesh Vishwakarma</strong> leads{' '}
+                    <strong className="text-white">UFDevs LLC</strong> (a Dun &amp; Bradstreet D-U-N-S® registered agency), shipping production backends, Flutter iOS/Android apps, and GenAI platforms for startups in the <strong>United States, Australia, and India</strong>—including <strong>CLOX</strong> (Australia), <strong>Second Innings</strong> (10K+ MAU, US), <strong>Bamon&apos;s Kitchen</strong> (5K+ MAU, US), and <strong>InvipRide</strong>.
+                  </p>
+                </div>
+
+                {/* Key Metrics Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                  {[
+                    { label: 'Shipped Apps', value: '14+' },
+                    { label: 'Client Peak MAU', value: '10K+' },
+                    { label: 'IIT Patna Awards', value: '2x Winner' },
+                    { label: 'Markets Served', value: 'US • AU • IN' },
+                  ].map((m) => (
+                    <div
+                      key={m.label}
+                      className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5"
+                    >
+                      <div className="text-lg sm:text-xl font-semibold text-white">{m.value}</div>
+                      <div className="text-[11px] text-zinc-400 mt-0.5">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5F5F7] text-black text-xs sm:text-sm font-semibold hover:bg-white transition-all"
+                >
+                  Work with Ramesh <FiArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/pricing-calculator"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full apple-glass text-white text-xs sm:text-sm font-medium hover:bg-white/[0.1] transition-all"
+                >
+                  Estimate Project Cost
+                </Link>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full apple-glass text-emerald-300 text-xs sm:text-sm font-medium hover:bg-white/[0.1] transition-all"
+                >
+                  Read Case Studies
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Verified Awards & D-U-N-S Proof */}
+          <section className="mb-14">
+            <div className="flex items-center gap-2 mb-6">
+              <FiAward className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                Verified Credentials &amp; IIT Patna Honors
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CREDENTIALS_AND_AWARDS.map((item) => (
+                <div
+                  key={item.id}
+                  className="apple-bento rounded-3xl overflow-hidden flex flex-col justify-between"
+                >
+                  {item.image && (
+                    <div className="relative h-48 bg-zinc-950 border-b border-white/[0.06] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/75 text-emerald-300 border border-emerald-500/30">
+                        {item.badge}
+                      </span>
+                    </div>
+                  )}
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      {!item.image && (
+                        <span className="inline-block mb-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                          {item.badge}
+                        </span>
+                      )}
+                      <h3 className="text-base font-semibold text-white mb-1">{item.title}</h3>
+                      <div className="text-xs text-emerald-400 font-medium mb-2.5">
+                        {item.subtitle}
+                      </div>
+                      <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                        {item.description}
+                      </p>
+                    </div>
+                    {item.link ? (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-emerald-400 transition-colors"
+                      >
+                        {item.linkLabel} <FiExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <span className="text-xs font-medium text-emerald-400">{item.linkLabel}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Technical Architecture Matrix */}
+          <section className="mb-14">
+            <div className="flex items-center gap-2 mb-6">
+              <FiCode className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                Engineering &amp; Security Stack
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.title} className="apple-bento rounded-3xl p-6">
+                  <h3 className="text-sm font-semibold text-emerald-400 mb-4">{group.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 rounded-full text-xs bg-white/[0.04] border border-white/[0.08] text-zinc-200"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Experience & Education Split */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+            <div className="lg:col-span-7 apple-bento rounded-3xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 mb-6">
+                <FiBriefcase className="w-5 h-5 text-emerald-400" />
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">
+                  Engineering Leadership
+                </h2>
+              </div>
+              <div className="space-y-6">
+                {EXPERIENCES.map((exp, idx) => (
+                  <div
+                    key={idx}
+                    className="relative pl-5 border-l border-emerald-500/30"
+                  >
+                    <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                      <h3 className="text-base font-semibold text-white">{exp.position}</h3>
+                      <span className="text-[11px] font-mono text-emerald-400">{exp.period}</span>
+                    </div>
+                    <div className="text-xs font-medium text-zinc-300 mb-2">{exp.company}</div>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      {exp.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 apple-bento rounded-3xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 mb-6">
+                <FiBookOpen className="w-5 h-5 text-emerald-400" />
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">
+                  Education &amp; Track
+                </h2>
+              </div>
+              <div className="space-y-5">
+                {EDUCATION.map((edu, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h3 className="text-sm font-semibold text-white">{edu.degree}</h3>
+                      <span className="text-[11px] font-mono text-emerald-400 shrink-0">
+                        {edu.period}
+                      </span>
+                    </div>
+                    <div className="text-xs font-medium text-emerald-300 mb-1.5">
+                      {edu.institution}
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{edu.details}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Shipped Products Bento */}
+          <section className="mb-14">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                  Selected Shipped Systems
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                  Production platforms across Australia, United States, and India
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+              >
+                View All 14+ Projects <FiArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {featuredWork.map((item) => (
+                <div
+                  key={item.id}
+                  className="apple-bento rounded-3xl p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="text-[11px] font-semibold text-emerald-400">
+                        {item.region}
+                      </span>
+                      <span className="text-[11px] text-zinc-400">{item.metric}</span>
+                    </div>
+                    <h3 className="text-sm font-semibold text-white mb-2">{item.title}</h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-3">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {item.links.map((lnk) =>
+                      lnk.type === 'internal' ? (
+                        <Link
+                          key={lnk.url}
+                          href={lnk.url}
+                          className="text-xs font-semibold text-white hover:text-emerald-400 inline-flex items-center gap-1"
+                        >
+                          {lnk.label} <FiArrowUpRight className="w-3 h-3" />
+                        </Link>
+                      ) : (
+                        <a
+                          key={lnk.url}
+                          href={lnk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-white hover:text-emerald-400 inline-flex items-center gap-1"
+                        >
+                          {lnk.label} <FiExternalLink className="w-3 h-3" />
+                        </a>
+                      )
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* AEO FAQ */}
+          <section className="pt-10 border-t border-white/[0.06]">
+            <h2 className="text-xl sm:text-2xl font-semibold text-white mb-6">
+              Frequently Asked Questions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {RAMESH_FAQS.map((faq, idx) => (
+                <div key={idx} className="apple-bento rounded-2xl p-6">
+                  <h3 className="text-sm font-semibold text-white mb-2">{faq.q}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+    </Layout>
+  );
 }

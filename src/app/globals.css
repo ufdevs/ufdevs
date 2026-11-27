@@ -18,6 +18,36 @@ html {
   overflow-x: hidden;
   background-color: #000000;
   color: #F5F5F7;
+  color-scheme: dark;
+}
+
+@layer base {
+  input,
+  textarea,
+  select {
+    background-color: #0d0d10;
+    color: #F5F5F7;
+    color-scheme: dark;
+    caret-color: #34D399;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #71717a;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #F5F5F7;
+    -webkit-box-shadow: 0 0 0 1000px #0d0d10 inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #34D399;
+  }
 }
 
 body {
