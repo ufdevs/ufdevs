@@ -111,6 +111,16 @@ export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
         'Full-stack vehicle and two-wheeler rental booking platform serving Mumbai and Vasai-Virar with real-time fleet availability and instant reservations.',
       creator: { '@id': `${baseUrl}/#organization` },
     },
+    {
+      '@type': 'VideoGame',
+      name: 'Sheru Bhai: Mumbai Mission',
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Android, iOS',
+      image: `${baseUrl}/images/sheru-bhai-mumbai-mission.png`,
+      description:
+        'Upcoming Mumbai street-action mobile game developed by UFDevs LLC.',
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
   ];
 
   return {

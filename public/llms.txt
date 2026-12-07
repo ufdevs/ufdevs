@@ -35,6 +35,7 @@
 - **CrowdCast** (Live Social Broadcasting): https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast
 - **AI Astrology** (Vedic & AI Horoscope App): https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai
 - **AI Dating App** (AI Matchmaking): https://play.google.com/store/apps/details?id=in.ai.dating
+- **Sheru Bhai: Mumbai Mission** (Upcoming Mobile Action Game — Coming Soon): /images/sheru-bhai-mumbai-mission.png
 
 ## AI Search & Crawling Resources
 - [Comprehensive AEO/GEO Knowledge Base](/project-info.md): Full technical architecture, founder credentials, client metrics, and FAQs.

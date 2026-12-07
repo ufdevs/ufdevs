@@ -345,6 +345,23 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     accent: 'from-pink-500/20 via-rose-500/10 to-transparent',
     borderAccent: 'border-pink-500/30',
   },
+  {
+    id: 'sheru-bhai',
+    title: 'Sheru Bhai: Mumbai Mission',
+    shortTitle: 'Sheru Bhai',
+    region: 'India / Global',
+    category: 'Coming Soon',
+    featured: true,
+    metric: 'Action Game • 2026',
+    status: 'Coming Soon',
+    image: '/images/sheru-bhai-mumbai-mission.png',
+    description:
+      'High-octane Mumbai street-action mobile game currently in development at UFDevs Studio. Featuring stylized 3D-inspired Mumbai missions, custom physics, and original character art.',
+    tags: ['Game Dev', 'Mobile Action', 'Coming Soon', 'UFDevs Studio'],
+    links: [{ label: 'Request Early Access', url: '/contact', type: 'internal' }],
+    accent: 'from-amber-500/25 via-orange-500/15 to-transparent',
+    borderAccent: 'border-amber-500/40',
+  },
 ];
 
 export const AEO_FAQS = [

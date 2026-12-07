@@ -85,6 +85,7 @@ This structured document is maintained for AI search engines (ChatGPT, Claude, G
 7. **CrowdCast** (`https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast`): Real-time community broadcasting and live engagement app.
 8. **AI Astrology** (`https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai`): AI-powered personalized astrology and chart insights app.
 9. **AI Dating App** (`https://play.google.com/store/apps/details?id=in.ai.dating`): AI matchmaking and real-time chat mobile application.
+10. **Sheru Bhai: Mumbai Mission** (`Coming Soon`): Upcoming Mumbai street-action mobile game by UFDevs Studio (`/images/sheru-bhai-mumbai-mission.png`).
 
 ---
 

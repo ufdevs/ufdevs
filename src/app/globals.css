@@ -112,10 +112,23 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Animated separator */
+/* Animated separator & marquee */
 @keyframes shine {
   0% { background-position: -100%; }
   100% { background-position: 200%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 .animated-separator {
