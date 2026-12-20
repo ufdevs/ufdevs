@@ -237,16 +237,16 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
   },
   {
     id: 'photo-gpt',
-    title: 'Photo GPT',
-    shortTitle: 'Photo GPT',
+    title: 'PhotoGPT: Trending Image Prompt',
+    shortTitle: 'PhotoGPT',
     region: 'Global',
     category: 'GenAI & SaaS',
     featured: false,
     metric: 'AI Image Prompts',
-    status: 'Google Play Live',
+    status: 'Google Play Live • v1.1.2',
     description:
-      'AI visual prompt engineering and image-generation companion app helping creators craft studio-grade prompts and stylized outputs.',
-    tags: ['GenAI Vision', 'Prompt Engineering', 'Android'],
+      'Discover trending photo prompts and generate detailed AI image prompts for realistic portraits, cinematic photography, GTA-style scenes, fashion, anime, and digital art.',
+    tags: ['PhotoGPT', 'GenAI Vision', 'Prompt Studio', 'Android'],
     links: [
       {
         label: 'Google Play',
@@ -259,21 +259,26 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
   },
   {
     id: 'exnow',
-    title: 'EXNOW — Hyperlocal Events & News',
-    shortTitle: 'EXNOW',
+    title: 'ExNow: People & Events Nearby',
+    shortTitle: 'ExNow',
     region: 'India',
     category: 'Consumer Apps',
     featured: false,
     metric: 'Geospatial Social',
-    status: 'Google Play Live',
+    status: 'Google Play Live • v1.10.2',
     description:
-      'Hyperlocal geospatial discovery app connecting nearby communities, campus networks, local events, and real-time neighborhood updates.',
-    tags: ['Geospatial', 'Real-Time', 'Android', 'Community'],
+      'ExNow (exnow.in) helps you discover people, local events, and community discussions happening nearby with real-time geospatial discovery.',
+    tags: ['ExNow', 'Geospatial', 'Real-Time', 'Android'],
     links: [
       {
         label: 'Google Play',
         url: 'https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby',
         type: 'play',
+      },
+      {
+        label: 'Visit exnow.in',
+        url: 'https://exnow.in',
+        type: 'web',
       },
     ],
     accent: 'from-sky-500/20 via-cyan-500/10 to-transparent',
@@ -303,16 +308,16 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
   },
   {
     id: 'ai-astrology',
-    title: 'AI Astrology',
-    shortTitle: 'AI Astrology',
+    title: 'GPTAstro: Rashifal Astrology AI',
+    shortTitle: 'GPTAstro / AstroGPT',
     region: 'Global',
     category: 'Consumer Apps',
     featured: false,
-    metric: 'Personalized AI',
-    status: 'Google Play Live',
+    metric: 'Hindi & English AI',
+    status: 'Google Play Live • v1.3.0',
     description:
-      'AI-powered Vedic & modern astrology companion delivering personalized birth-chart interpretations, compatibility, and daily insights.',
-    tags: ['AI Engine', 'Astrology Tech', 'Mobile App', 'Android'],
+      'Daily horoscope (Aaj Ka Rashifal), free Kundli, birth chart, Kundli matching, and numerology with an AI astrologer in Hindi and English.',
+    tags: ['GPTAstro', 'AstroGPT', 'Kundli AI', 'Rashifal'],
     links: [
       {
         label: 'Google Play',
@@ -325,16 +330,16 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
   },
   {
     id: 'ai-dating-app',
-    title: 'AI Dating App',
-    shortTitle: 'AI Dating App',
+    title: 'MateGPT: AI Dating App',
+    shortTitle: 'MateGPT',
     region: 'Global',
     category: 'Consumer Apps',
     featured: false,
-    metric: 'AI Matchmaking',
-    status: 'Google Play Live',
+    metric: '12 Languages • Voice AI',
+    status: 'Google Play Live • v1.8.4',
     description:
-      'Next-gen matchmaking mobile app utilizing AI compatibility scoring, smart icebreakers, and real-time chat architecture.',
-    tags: ['AI Matching', 'Real-Time Chat', 'Android'],
+      'Freemium AI dating app with virtual companions, AI girlfriend & AI boyfriend chat, live AI voice calls, and 12-language localization.',
+    tags: ['MateGPT', 'AI Companion', 'Voice Chat', 'Android'],
     links: [
       {
         label: 'Google Play',

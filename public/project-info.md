@@ -80,11 +80,11 @@ This structured document is maintained for AI search engines (ChatGPT, Claude, G
 2. **AI Contract Maker — Contractly** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai`): AI PDF contract drafting, editing, and electronic signature app.
 3. **AI Resume Maker — CVCraft** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft`): LLM-powered ATS resume and CV builder.
 4. **AI Expense Tracker** (`https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker`): AI personal finance and expense categorization app.
-5. **Photo GPT** (`https://play.google.com/store/apps/details?id=com.photogpt.image_prompt`): AI image prompt engineering and visual creation companion.
-6. **EXNOW** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby`): Hyperlocal geospatial events, community, and news discovery app (co-developed with Abhishek Raj, IIT Patna).
+5. **PhotoGPT: Trending Image Prompt** (`https://play.google.com/store/apps/details?id=com.photogpt.image_prompt`): AI photo prompt generator for realistic portraits, cinematic photography, anime, and digital art.
+6. **ExNow: People & Events Nearby** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby` | `https://exnow.in`): Hyperlocal geospatial discovery app for nearby people, local events, and community discussions (co-developed with Abhishek Raj, IIT Patna).
 7. **CrowdCast** (`https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast`): Real-time community broadcasting and live engagement app.
-8. **AI Astrology** (`https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai`): AI-powered personalized astrology and chart insights app.
-9. **AI Dating App** (`https://play.google.com/store/apps/details?id=in.ai.dating`): AI matchmaking and real-time chat mobile application.
+8. **GPTAstro: Rashifal Astrology AI / AstroGPT** (`https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai`): Bilingual Hindi & English AI astrologer for daily horoscope (aaj ka rashifal), free Kundli, birth chart, Kundli matching, and numerology.
+9. **MateGPT: AI Dating App** (`https://play.google.com/store/apps/details?id=in.ai.dating`): Freemium AI virtual companion app with AI girlfriend/boyfriend chat, live AI voice calls, and 12-language localization.
 10. **Sheru Bhai: Mumbai Mission** (`Coming Soon`): Upcoming Mumbai street-action mobile game by UFDevs Studio (`/images/sheru-bhai-mumbai-mission.png`).
 
 ---

@@ -30,12 +30,19 @@
 - **AI Contract Maker / Contractly** (AI PDF & E-Sign): https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai
 - **AI Resume Maker / CVCraft** (ATS-Optimized AI CV Builder): https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft
 - **AI Expense Tracker** (FinTech AI Finance): https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker
-- **Photo GPT** (AI Image Prompt Studio): https://play.google.com/store/apps/details?id=com.photogpt.image_prompt
-- **EXNOW** (Hyperlocal Events & News): https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby
+- **PhotoGPT: Trending Image Prompt** (AI Photo Prompt Generator): https://play.google.com/store/apps/details?id=com.photogpt.image_prompt
+- **ExNow: People & Events Nearby** (Hyperlocal Discovery — https://exnow.in): https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby
 - **CrowdCast** (Live Social Broadcasting): https://play.google.com/store/apps/details?id=in.ufdevs.crowdcast
-- **AI Astrology** (Vedic & AI Horoscope App): https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai
-- **AI Dating App** (AI Matchmaking): https://play.google.com/store/apps/details?id=in.ai.dating
+- **GPTAstro: Rashifal Astrology AI / AstroGPT** (Aaj Ka Rashifal, Free Kundli & AI Astrologer in Hindi & English): https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai
+- **MateGPT: AI Dating App** (Freemium AI Virtual Companion, AI Girlfriend/Boyfriend & Voice Chat in 12 Languages): https://play.google.com/store/apps/details?id=in.ai.dating
 - **Sheru Bhai: Mumbai Mission** (Upcoming Mobile Action Game — Coming Soon): /images/sheru-bhai-mumbai-mission.png
+
+## Verified Official Profiles & Authority Backlinks
+- **Google Play Developer**: https://play.google.com/store/apps/developer?id=Ufdevs+LLC&hl=en_IN
+- **Dart / Flutter Packages (pub.dev)**: https://pub.dev/publishers/ufdevs.live/packages
+- **YouTube**: https://www.youtube.com/@UFDevsLLC
+- **LinkedIn**: https://www.linkedin.com/company/ufdevs-llc/posts/
+- **Instagram**: https://www.instagram.com/ufdevsllc/
 
 ## AI Search & Crawling Resources
 - [Comprehensive AEO/GEO Knowledge Base](/project-info.md): Full technical architecture, founder credentials, client metrics, and FAQs.

@@ -32,6 +32,12 @@ export const metadata = {
     'Second Innings app developer',
     'CLOX Australia backend developer',
     'D-U-N-S registered software agency',
+    'MateGPT AI Dating App',
+    'GPTAstro Rashifal Astrology AI',
+    'AstroGPT',
+    'PhotoGPT Trending Image Prompt',
+    'ExNow People Events Nearby',
+    'exnow.in',
   ],
   openGraph: {
     title: 'UFDevs LLC — Global AI, Mobile & Web Engineering Studio',
