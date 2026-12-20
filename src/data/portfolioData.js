@@ -66,6 +66,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: true,
     metric: 'Full-Load Freight • AU',
     status: 'Backend Live • Apps in Progress',
+    image: '/images/portfolio/clox.jpg',
+    imageAlt: "CLOX Australian freight marketplace website screenshot",
     description:
       'Modernising Australian Logistics. Australia’s digital full-load freight marketplace connecting senders with vetted heavy vehicle operators, backed by a planned Protected Payment system. UFDevs engineered the core backend architecture with Android & iOS apps in active development.',
     tags: ['Backend Architecture', 'Logistics Tech', 'Node.js / Cloud', 'Android & iOS (WIP)'],
@@ -82,18 +84,20 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: true,
     metric: '10,000+ MAU',
     status: 'Live on Android & iOS',
+    image: 'https://play-lh.googleusercontent.com/22nC33NLBUbkvO36I19gSUdxICRyid-N5UdFrebEXZyIC_dW1v3iwJVjSuCUfmbvasvkk0xdIVROcFSX6CyoNak=w5120-h2880',
+    imageAlt: 'Second Innings: Date Again feature graphic on Google Play',
     description:
       'US-based companionship and dating platform for senior communities scaling past 10K+ Monthly Active Users. Built full-stack by UFDevs with Flutter (Android & iOS), Python microservices, and an integrated AI Astrology compatibility engine.',
     tags: ['Flutter (iOS & Android)', 'Python', 'Astrology AI', 'Full Stack'],
     links: [
       {
         label: 'Google Play',
-        url: 'https://play.google.com/store/apps/details?id=com.second.innings',
+        url: 'https://play.google.com/store/search?q=second+innings&c=apps',
         type: 'play',
       },
       {
         label: 'App Store',
-        url: 'https://apps.apple.com/us/app/second-innings-date-again/id6745391445',
+        url: 'https://apps.apple.com/in/app/second-innings-date-again/id6745391445',
         type: 'apple',
       },
     ],
@@ -109,6 +113,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: true,
     metric: '5,000+ MAU • US',
     status: 'Production Web & Backend',
+    image: '/images/portfolio/bamons-kitchen.jpg',
+    imageAlt: "Bamon's Kitchen website screenshot",
     description:
       'US startup web and backend platform for authentic home-style Indian tiffin subscriptions and catering. Engineered with high-converting UX, recurring order workflows, and local SEO.',
     tags: ['Web Platform', 'Backend API', 'Ordering Engine', 'SEO'],
@@ -127,6 +133,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: true,
     metric: 'AVOD / SVOD / TVOD',
     status: 'Production OTT',
+    image: '/images/portfolio/imaxx-tv.jpg',
+    imageAlt: "iMaxx TV OTT Platform case study preview",
     description:
       'Hybrid OTT streaming ecosystem supporting AVOD, SVOD, and TVOD monetization with AWS MediaConvert transcoding pipelines, admin analytics, and multi-screen playback.',
     tags: ['React.js', 'Node.js', 'AWS MediaConvert', 'OTT Streaming'],
@@ -146,6 +154,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: true,
     metric: '1,000+ MAU • Mobility',
     status: 'Live Web & Mobility Platform',
+    image: '/images/portfolio/invipride.jpg',
+    imageAlt: "InvipRide vehicle rental platform website screenshot",
     description:
       'Full-stack vehicle and two-wheeler rental booking platform serving Mumbai & Vasai-Virar with real-time fleet availability, KYC verification, dynamic pricing, and instant reservation workflows.',
     tags: ['Next.js / React', 'Node.js', 'Fleet Booking', 'Local SEO'],
@@ -162,6 +172,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'AI Lead Gen SaaS',
     status: 'Live Web App',
+    image: '/images/portfolio/pitchers-ai.jpg',
+    imageAlt: "Pitchers AI B2B lead generation SaaS screenshot",
     description:
       'AI-powered B2B lead discovery and outreach intelligence platform connecting founders and agencies with high-intent decision makers.',
     tags: ['Next.js', 'GenAI', 'SaaS', 'Automation'],
@@ -178,6 +190,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'LegalTech AI',
     status: 'Google Play Live',
+    image: '/images/portfolio/ai-contract-maker.jpg',
+    imageAlt: "AI Contract Maker Google Play listing screenshot",
     description:
       'AI-driven PDF contract generator, clause editor, and e-signature mobile utility enabling freelancers and startups to draft and sign agreements in seconds.',
     tags: ['GenAI', 'PDF Engine', 'E-Sign', 'Android'],
@@ -200,6 +214,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'ATS-Ready AI',
     status: 'Google Play Live',
+    image: '/images/portfolio/ai-resume-maker.jpg',
+    imageAlt: "AI Resume Maker CVCraft Google Play listing screenshot",
     description:
       'Intelligent CV and resume builder using LLM optimization to tailor bullet points, keywords, and formatting for corporate ATS screening.',
     tags: ['LLM', 'Flutter', 'PDF Generation', 'CareerTech'],
@@ -221,7 +237,7 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     category: 'GenAI & SaaS',
     featured: false,
     metric: 'FinTech AI',
-    status: 'Google Play Live',
+    status: 'Pre-registering · Live Soon',
     description:
       'Smart personal finance and automated expense categorization app powered by AI insights, budgeting alerts, and spending analytics.',
     tags: ['FinTech', 'AI Analytics', 'Mobile App', 'Android'],
@@ -244,6 +260,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'AI Image Prompts',
     status: 'Google Play Live • v1.1.2',
+    image: 'https://play-lh.googleusercontent.com/Lal37Woco72XyoP7VDf9s9jzaqMgiKVZAOC-BnRWVq1rsDJ1AsQSRnMDCmpkTMYrdMMehSj-p3mbJ2GxkRPo2g=w5120-h2880-rw',
+    imageAlt: 'PhotoGPT: Trending Image Prompt feature graphic on Google Play',
     description:
       'Discover trending photo prompts and generate detailed AI image prompts for realistic portraits, cinematic photography, GTA-style scenes, fashion, anime, and digital art.',
     tags: ['PhotoGPT', 'GenAI Vision', 'Prompt Studio', 'Android'],
@@ -266,6 +284,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'Geospatial Social',
     status: 'Google Play Live • v1.10.2',
+    image: 'https://play-lh.googleusercontent.com/mtBcmreuow2NZPjKqgqOezozvspTOTnUzia4HS4pxXL5FlNGrA8ktS5O0d_vYmtju1RFExW-qtcPNuIrb2nK9Q=w5120-h2880-rw',
+    imageAlt: 'ExNow: People & Events Nearby feature graphic on Google Play',
     description:
       'ExNow (exnow.in) helps you discover people, local events, and community discussions happening nearby with real-time geospatial discovery.',
     tags: ['ExNow', 'Geospatial', 'Real-Time', 'Android'],
@@ -293,6 +313,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'Live Social',
     status: 'Google Play Live',
+    image: '/images/portfolio/crowdcast.jpg',
+    imageAlt: "CrowdCast Google Play listing screenshot",
     description:
       'Real-time community broadcasting and interactive crowd engagement mobile platform built for low-latency mobile experiences.',
     tags: ['Real-Time', 'Streaming', 'Mobile App', 'Android'],
@@ -315,6 +337,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: 'Hindi & English AI',
     status: 'Google Play Live • v1.3.0',
+    image: 'https://play-lh.googleusercontent.com/SeUuT3wZlXlFsyEnUSdSnmWgO126y7CNZFC1zxF4n3AIHlETobcKPnrqaR2S-ayugq1vQmsvsLBcJ2C0PqmnuA=w1052-h592',
+    imageAlt: 'GPTAstro: Rashifal Astrology AI feature graphic on Google Play',
     description:
       'Daily horoscope (Aaj Ka Rashifal), free Kundli, birth chart, Kundli matching, and numerology with an AI astrologer in Hindi and English.',
     tags: ['GPTAstro', 'AstroGPT', 'Kundli AI', 'Rashifal'],
@@ -337,6 +361,8 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     featured: false,
     metric: '12 Languages • Voice AI',
     status: 'Google Play Live • v1.8.4',
+    image: 'https://play-lh.googleusercontent.com/_4nHoKuwiHrk59avmqneHTDsYmNH_WmDKaHXbiPmPQRM3bJAiMLcEbiEavpGndUYtALdiWEDA1U0N2gTDLyArA=w1052-h592',
+    imageAlt: 'MateGPT: AI Dating App feature graphic on Google Play',
     description:
       'Freemium AI dating app with virtual companions, AI girlfriend & AI boyfriend chat, live AI voice calls, and 12-language localization.',
     tags: ['MateGPT', 'AI Companion', 'Voice Chat', 'Android'],
@@ -360,6 +386,7 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     metric: 'Action Game • 2026',
     status: 'Coming Soon',
     image: '/images/sheru-bhai-mumbai-mission.png',
+    imageAlt: 'Sheru Bhai: Mumbai Mission in-game screen on a Mumbai street',
     description:
       'High-octane Mumbai street-action mobile game currently in development at UFDevs Studio. Featuring stylized 3D-inspired Mumbai missions, custom physics, and original character art.',
     tags: ['Game Dev', 'Mobile Action', 'Coming Soon', 'UFDevs Studio'],
@@ -378,7 +405,7 @@ export const AEO_FAQS = [
   {
     question: 'What is UFDevs’ expertise in AI, Flutter, Next.js, and Healthcare (FHIR)?',
     answer:
-      'UFDevs specializes in full-stack Next.js web platforms, cross-platform Flutter & React Native mobile apps (10+ live apps on Google Play and Apple App Store), Python/Node.js backends, and HL7 FHIR clinical interoperability (Medblocks × NHA certified) with Curve25519 + AES-GCM end-to-end encryption.',
+      'UFDevs specializes in full-stack Next.js web platforms, cross-platform Flutter & React Native mobile apps (8 live apps on Google Play under the Ufdevs LLC developer account, plus client apps such as Second Innings on Google Play and the Apple App Store), Python/Node.js backends, and HL7 FHIR clinical interoperability (Medblocks × NHA certified) with Curve25519 + AES-GCM end-to-end encryption.',
   },
   {
     question: 'Can UFDevs build marketplace backends and dual Android/iOS apps like CLOX or Second Innings?',
@@ -388,7 +415,62 @@ export const AEO_FAQS = [
   {
     question: 'How much does it cost and how fast can UFDevs ship an MVP?',
     answer:
-      'Projects start from ₹30,000 ($500 USD) for lean MVPs and scale to ₹3–8 Lakh+ ($4,000–$15,000+ USD) for full-stack AI, OTT, logistics, or HIPAA/FHIR-grade platforms. Most MVPs ship in 3 to 6 weeks with direct founder-led engineering.',
+      'Lean MVPs start at ₹30,000 (~$360 USD). Growth-stage products with auth, payments and admin typically range from ₹75,000 to ₹5,00,000 (~$900 to ~$6,000 USD), and full-stack AI, OTT, logistics or FHIR-grade platforms start around ₹5,00,000 (~$6,000 USD). Most MVPs ship in 3 to 6 weeks with direct founder-led engineering.',
   },
+];
+
+export const USD_PER_INR_RATE = 84;
+
+export const PRICING_TIERS = [
+  {
+    id: 'mvp',
+    name: 'Lean MVP',
+    inrFrom: 30000,
+    inrTo: 75000,
+    summary: 'One platform, the core workflow, and a production deploy.',
+    includes: [
+      'Discovery call and written scope',
+      'Web app or a single mobile platform',
+      'Auth, core screens and one admin view',
+      'Deployment, analytics and basic SEO',
+    ],
+  },
+  {
+    id: 'growth',
+    name: 'Growth product',
+    inrFrom: 75000,
+    inrTo: 500000,
+    summary: 'Web plus Android and iOS, payments, admin and AI features.',
+    includes: [
+      'Flutter or React Native apps for both stores',
+      'Node.js or Python backend with payments',
+      'LLM features such as chat, documents or prompts',
+      'Play Store and App Store submission',
+    ],
+  },
+  {
+    id: 'platform',
+    name: 'Enterprise and AI platform',
+    inrFrom: 500000,
+    inrTo: null,
+    summary: 'Marketplaces, OTT, multi-tenant SaaS and FHIR-grade systems.',
+    includes: [
+      'Architecture review and load planning',
+      'Multi-role APIs, queues and audit logs',
+      'HL7 FHIR and end-to-end encryption options',
+      'Milestone billing in INR or USD',
+    ],
+  },
+];
+
+export const PLAY_STORE_DEVELOPER_URL =
+  'https://play.google.com/store/apps/developer?id=Ufdevs+LLC&hl=en_IN';
+
+export const AUTHORITY_PROFILES = [
+  { id: 'google-play', label: 'Google Play developer', url: PLAY_STORE_DEVELOPER_URL },
+  { id: 'pub-dev', label: 'pub.dev publisher', url: 'https://pub.dev/publishers/ufdevs.live/packages' },
+  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@UFDevsLLC' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/ufdevs-llc/posts/' },
+  { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/ufdevsllc/' },
 ];
 

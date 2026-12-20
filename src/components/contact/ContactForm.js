@@ -1,473 +1,303 @@
 "use client";
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import {
-  FiSend,
-  FiPhone,
-  FiMail,
-  FiMapPin,
-  FiCheckCircle,
-  FiArrowUpRight,
-  FiShield,
-  FiClock,
-  FiGlobe,
-} from 'react-icons/fi';
-import { FaWhatsapp, FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FiCheckCircle, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
+import { PRICING_TIERS } from '../../data/portfolioData';
+import { formatINR, formatUSD } from '../../lib/money';
 
-const SERVICE_OPTIONS = [
-  'Next.js Web & SEO/AEO',
-  'Flutter iOS & Android',
-  'GenAI & LLM Agents',
-  'Python / Node.js Backend',
-  'HL7 FHIR Healthcare',
-  'E-Commerce / Logistics',
+const SERVICES = [
+  'Next.js web platform',
+  'Flutter Android and iOS apps',
+  'GenAI and LLM features',
+  'Python or Node.js backend',
+  'HL7 FHIR healthcare',
+  'SEO, AEO and GEO',
 ];
 
-const BUDGET_OPTIONS = [
-  '₹30K – ₹1L ($500 – $1.5K)',
-  '₹1L – ₹4L ($1.5K – $5K)',
-  '₹4L+ ($5K+ Enterprise)',
+const REGIONS = ['United States', 'Australia', 'India', 'Other'];
+
+const BUDGETS = [
+  ...PRICING_TIERS.map((t) =>
+    t.inrTo
+      ? `${formatINR(t.inrFrom)} – ${formatINR(t.inrTo)} (~${formatUSD(t.inrFrom)} – ${formatUSD(t.inrTo)})`
+      : `${formatINR(t.inrFrom)}+ (~${formatUSD(t.inrFrom)}+)`
+  ),
+  'Not sure yet',
 ];
 
-const REGION_OPTIONS = ['United States', 'Australia', 'India', 'Global / Other'];
+const EMPTY = { name: '', email: '', phone: '', region: 'United States', budget: BUDGETS[0], message: '', services: [] };
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    region: 'United States',
-    budget: BUDGET_OPTIONS[1],
-    message: '',
-    services: [],
-  });
+const inputClass =
+  'mt-2 block w-full rounded-xl border border-white/15 bg-obsidian-900 px-4 py-3 text-[0.9375rem] text-ink placeholder:text-[#7d8698] transition-colors hover:border-white/25 focus:border-signal focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[invalid=true]:border-[#F87171]';
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submitMode, setSubmitMode] = useState('whatsapp');
-  const [error, setError] = useState('');
+const buildWhatsappHref = (f) => {
+  const msg = `Hello UFDevs, I'd like to discuss a project.
 
-  const handleChange = (e) => {
+*Name*: ${f.name}
+*Email*: ${f.email || 'Not provided'}
+*Phone*: ${f.phone || 'Not provided'}
+*Region*: ${f.region}
+*Budget*: ${f.budget}
+*Needs*: ${f.services.join(', ') || 'Not specified'}
+
+${f.message}`;
+  return `https://wa.me/917510060787?text=${encodeURIComponent(msg)}`;
+};
+
+const ContactForm = ({ headingLevel = 'h2' }) => {
+  const Heading = headingLevel;
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle');
+
+  const set = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setForm((f) => ({ ...f, [name]: value }));
+    if (errors[name]) setErrors((x) => ({ ...x, [name]: undefined }));
   };
 
-  const handleServiceToggle = (service) => {
-    setFormData((prev) => {
-      const exists = prev.services.includes(service);
-      return {
-        ...prev,
-        services: exists
-          ? prev.services.filter((s) => s !== service)
-          : [...prev.services, service],
-      };
-    });
-  };
+  const toggleService = (s) =>
+    setForm((f) => ({ ...f, services: f.services.includes(s) ? f.services.filter((x) => x !== s) : [...f.services, s] }));
 
-  const handleDirectSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setError('Please fill in your name, email, and project details.');
-      return;
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = 'Enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
+    if (form.message.trim().length < 10) next.message = 'Tell us a little about the project (at least 10 characters).';
+    setErrors(next);
+    if (Object.keys(next).length) {
+      document.getElementById(`contact-${Object.keys(next)[0]}`)?.focus();
+      return false;
     }
+    return true;
+  };
 
-    setError('');
-    setIsSubmitting(true);
-
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setStatus('sending');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          subject: formData.subject || `Project Inquiry (${formData.region})`,
-          message: `Region: ${formData.region}\nBudget: ${formData.budget}\nServices: ${formData.services.join(', ') || 'General'}\n\n${formData.message}`,
-          services: formData.services,
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          subject: `Project inquiry (${form.region})`,
+          message: `Region: ${form.region}\nBudget: ${form.budget}\nNeeds: ${form.services.join(', ') || 'Not specified'}\n\n${form.message}`,
+          services: form.services,
         }),
       });
-
-      if (!res.ok) {
-        throw new Error('Email service unavailable, opening WhatsApp fallback.');
-      }
-
-      setSubmitMode('email');
-      setIsSubmitted(true);
+      if (!res.ok) throw new Error('send failed');
+      setStatus('sent');
     } catch {
-      handleWhatsAppLaunch();
-    } finally {
-      setIsSubmitting(false);
+      setStatus('failed');
     }
   };
 
-  const handleWhatsAppLaunch = () => {
-    if (!formData.name || !formData.message) {
-      setError('Please enter your name and a brief project summary first.');
-      return;
-    }
-    setError('');
-
-    const message = `Hello UFDevs! I'd like to discuss a project:
-
-*Name*: ${formData.name}
-*Email*: ${formData.email || 'Not provided'}
-*Phone*: ${formData.phone || 'Not provided'}
-*Region*: ${formData.region}
-*Budget*: ${formData.budget}
-*Services*: ${formData.services.join(', ') || 'Full-Stack / Custom'}
-*Subject*: ${formData.subject || 'New Project'}
-
-*Details*: ${formData.message}`;
-
-    window.open(`https://wa.me/917510060787?text=${encodeURIComponent(message)}`, '_blank');
-    setSubmitMode('whatsapp');
-    setIsSubmitted(true);
-  };
+  const fieldError = (name) =>
+    errors[name] ? (
+      <p id={`contact-${name}-error`} className="mt-1.5 text-sm text-[#FCA5A5]">
+        {errors[name]}
+      </p>
+    ) : null;
 
   return (
-    <section className="py-20 sm:py-28 bg-black border-t border-white/[0.06]" id="contact">
-      <div className="container mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
-            Start a Build
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-gradient-apple mb-4">
-            Ship with IIT Patna precision.
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Direct engineering consultation with{' '}
-            <strong className="text-zinc-200">Ramesh Vishwakarma</strong> and the UFDevs LLC
-            team. Typical response time is under 4 hours across US, Australian, and Indian time zones.
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-white/[0.07] py-20 sm:py-28 scroll-mt-16">
+      <div className="container mx-auto px-4 sm:px-6 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Heading id="contact-title" className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
+            Tell us what you&apos;re building.
+          </Heading>
+          <p className="mt-4 text-base leading-relaxed text-ink-muted">
+            Your brief goes straight to Ramesh Vishwakarma. Prefer a number first?{' '}
+            <Link href="/pricing-calculator" className="link-quiet">
+              Estimate your project
+            </Link>
+            .
           </p>
+
+          <ul className="mt-10 space-y-5 text-[0.9375rem]">
+            <li className="flex gap-3">
+              <FiMail className="mt-1 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <a href="mailto:ufdevsllc@gmail.com" className="link-quiet break-all">
+                ufdevsllc@gmail.com
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <FiPhone className="mt-1 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <span>
+                <a href="tel:+917510060787" className="link-quiet">
+                  +91 75100 60787
+                </a>
+                <span className="block text-sm text-ink-muted">Phone and WhatsApp</span>
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <FiMapPin className="mt-1 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <address className="not-italic text-ink-muted">Vasai West, Mumbai, Maharashtra 401202, India</address>
+            </li>
+          </ul>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left 4 Columns: Authority & Direct Channels Bento */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="apple-bento rounded-3xl p-6 sm:p-8 space-y-6">
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-4">
-                  <FiShield className="w-3 h-3" /> D-U-N-S® Registered LLC
-                </span>
-                <h3 className="text-xl font-semibold text-white">Direct Channels</h3>
-                <p className="text-xs text-zinc-400 mt-1">
-                  Enterprise contracting ready for US, AU &amp; IN startups.
-                </p>
-              </div>
-
-              <div className="space-y-4 text-sm">
-                <a
-                  href="tel:+917510060787"
-                  className="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-emerald-500/40 transition-all group"
-                >
-                  <FiPhone className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <div>
-                    <div className="text-xs text-zinc-400">Phone &amp; WhatsApp</div>
-                    <div className="text-white font-medium group-hover:text-emerald-300 transition-colors">
-                      +91 751 006 0787
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:ufdevsllc@gmail.com"
-                  className="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-emerald-500/40 transition-all group"
-                >
-                  <FiMail className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <div>
-                    <div className="text-xs text-zinc-400">Business Email</div>
-                    <div className="text-white font-medium group-hover:text-emerald-300 transition-colors break-all">
-                      ufdevsllc@gmail.com
-                    </div>
-                  </div>
-                </a>
-
-                <div className="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
-                  <FiMapPin className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <div>
-                    <div className="text-xs text-zinc-400">Engineering HQ</div>
-                    <address className="text-zinc-200 not-italic text-xs leading-relaxed mt-0.5">
-                      Vasai West, Mumbai, Maharashtra 401202, India
-                    </address>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-white/[0.06]">
-                <div className="text-xs text-zinc-400 mb-3">Verified Profiles</div>
-                <div className="flex items-center gap-2.5">
-                  <a
-                    href="https://www.linkedin.com/in/ramesh-vishwakarma-957355234/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="p-2.5 rounded-full apple-glass text-zinc-300 hover:text-emerald-400 transition-colors"
-                  >
-                    <FaLinkedinIn className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="https://github.com/ufdevsllc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="p-2.5 rounded-full apple-glass text-zinc-300 hover:text-emerald-400 transition-colors"
-                  >
-                    <FaGithub className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/ufdevsllc/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    className="p-2.5 rounded-full apple-glass text-zinc-300 hover:text-emerald-400 transition-colors"
-                  >
-                    <FaInstagram className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href="/pricing-calculator"
-              className="apple-bento rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-emerald-500/40 transition-all group"
-            >
-              <div>
-                <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
-                  Need a ballpark first?
-                </div>
-                <div className="text-sm font-medium text-white mt-0.5">
-                  Open Interactive Cost Calculator
-                </div>
-              </div>
-              <FiArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 shrink-0" />
-            </Link>
-          </div>
-
-          {/* Right 8 Columns: Maximalist Form */}
-          <div className="lg:col-span-8">
-            {isSubmitted ? (
-              <motion.div
-                className="apple-bento rounded-3xl p-10 sm:p-14 text-center flex flex-col justify-center items-center min-h-[460px]"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4 }}
+        <div className="lg:col-span-8">
+          {status === 'sent' ? (
+            <div role="status" className="rounded-2xl border border-white/10 bg-obsidian-850 p-8 sm:p-12">
+              <FiCheckCircle className="h-8 w-8 text-signal" aria-hidden="true" />
+              <h3 className="mt-5 font-display text-2xl sm:text-3xl font-semibold text-ink">Brief received.</h3>
+              <p className="mt-3 max-w-md text-base leading-relaxed text-ink-muted">
+                It was delivered to ufdevsllc@gmail.com. We&apos;ll reply to {form.email}.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setForm(EMPTY);
+                  setStatus('idle');
+                }}
+                className="btn btn-quiet mt-8"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
-                  <FiCheckCircle className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-3">
-                  Inquiry Received
-                </h3>
-                <p className="text-sm sm:text-base text-zinc-400 max-w-md mb-8 leading-relaxed">
-                  {submitMode === 'whatsapp'
-                    ? 'Your project brief has been formatted for WhatsApp. Our engineering lead will reply shortly.'
-                    : 'Your project brief has been delivered to ufdevsllc@gmail.com. We will respond within 4–24 hours.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSubmitted(false);
-                    setFormData({
-                      name: '',
-                      email: '',
-                      phone: '',
-                      subject: '',
-                      region: 'United States',
-                      budget: BUDGET_OPTIONS[1],
-                      message: '',
-                      services: [],
-                    });
-                  }}
-                  className="px-6 py-3 rounded-full bg-[#F5F5F7] text-black text-sm font-semibold hover:bg-white transition-all"
-                >
-                  Send Another Inquiry
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleDirectSubmit} className="apple-bento rounded-3xl p-6 sm:p-8 space-y-6">
-                {error && (
-                  <div className="bg-red-500/10 border border-red-500/30 text-red-300 rounded-2xl px-4 py-3 text-xs sm:text-sm">
-                    {error}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-300 mb-2">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Alex Mercer"
-                      className="w-full px-4 py-3 rounded-xl bg-[#0d0d10] border border-white/[0.1] text-[#F5F5F7] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-300 mb-2">
-                      Work Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="contact-email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="alex@startup.io"
-                      className="w-full px-4 py-3 rounded-xl bg-[#0d0d10] border border-white/[0.1] text-[#F5F5F7] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="contact-phone" className="block text-xs font-medium text-zinc-300 mb-2">
-                      Phone / WhatsApp
-                    </label>
-                    <input
-                      type="tel"
-                      id="contact-phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+1 415 555 0199"
-                      className="w-full px-4 py-3 rounded-xl bg-[#0d0d10] border border-white/[0.1] text-[#F5F5F7] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-zinc-300 mb-2">
-                      Project Headline
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="Flutter MVP + Python AI Backend"
-                      className="w-full px-4 py-3 rounded-xl bg-[#0d0d10] border border-white/[0.1] text-[#F5F5F7] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Capabilities */}
+                Send another brief
+              </button>
+            </div>
+          ) : (
+            <form noValidate onSubmit={onSubmit} className="rounded-2xl border border-white/10 bg-obsidian-850 p-5 sm:p-8">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <span className="block text-xs font-medium text-zinc-300 mb-2.5">
-                    Capabilities Needed
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {SERVICE_OPTIONS.map((service) => {
-                      const active = formData.services.includes(service);
-                      return (
-                        <button
-                          key={service}
-                          type="button"
-                          onClick={() => handleServiceToggle(service)}
-                          className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all ${
-                            active
-                              ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
-                              : 'bg-white/[0.02] border-white/[0.08] text-zinc-400 hover:text-white'
-                          }`}
-                        >
-                          {service}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Region & Budget */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-300 mb-2.5">
-                      <FiGlobe className="w-3.5 h-3.5 text-emerald-400" /> Target Market
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      {REGION_OPTIONS.map((reg) => (
-                        <button
-                          key={reg}
-                          type="button"
-                          onClick={() => setFormData((p) => ({ ...p, region: reg }))}
-                          className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
-                            formData.region === reg
-                              ? 'bg-white/10 border-white/30 text-white'
-                              : 'bg-white/[0.02] border-white/[0.07] text-zinc-400 hover:text-white'
-                          }`}
-                        >
-                          {reg}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-300 mb-2.5">
-                      <FiClock className="w-3.5 h-3.5 text-emerald-400" /> Estimated Budget
-                    </span>
-                    <div className="space-y-2">
-                      {BUDGET_OPTIONS.map((b) => (
-                        <button
-                          key={b}
-                          type="button"
-                          onClick={() => setFormData((p) => ({ ...p, budget: b }))}
-                          className={`w-full px-3 py-2 rounded-xl text-xs font-medium border text-left transition-all ${
-                            formData.budget === b
-                              ? 'bg-white/10 border-white/30 text-white'
-                              : 'bg-white/[0.02] border-white/[0.07] text-zinc-400 hover:text-white'
-                          }`}
-                        >
-                          {b}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-300 mb-2">
-                    Project Scope &amp; Timeline *
+                  <label htmlFor="contact-name" className="text-sm font-medium text-ink">
+                    Name <span className="text-ink-muted">(required)</span>
                   </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    placeholder="Share your product goals, target launch date, or existing links..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#0d0d10] border border-white/[0.1] text-[#F5F5F7] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
+                  <input
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={set}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    className={inputClass}
+                  />
+                  {fieldError('name')}
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="text-sm font-medium text-ink">
+                    Work email <span className="text-ink-muted">(required)</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    value={form.email}
+                    onChange={set}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    className={inputClass}
+                  />
+                  {fieldError('email')}
+                </div>
+                <div>
+                  <label htmlFor="contact-phone" className="text-sm font-medium text-ink">
+                    Phone or WhatsApp
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={form.phone}
+                    onChange={set}
+                    className={inputClass}
                   />
                 </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={handleWhatsAppLaunch}
-                    className="flex-1 py-3.5 px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
-                  >
-                    <FaWhatsapp className="w-4 h-4" /> Send via WhatsApp
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="flex-1 py-3.5 px-6 rounded-full bg-[#F5F5F7] hover:bg-white text-black font-semibold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-                  >
-                    <FiSend className="w-4 h-4" />
-                    {isSubmitting ? 'Sending...' : 'Submit Brief via Email'}
-                  </button>
+                <div>
+                  <label htmlFor="contact-region" className="text-sm font-medium text-ink">
+                    Market
+                  </label>
+                  <select id="contact-region" name="region" value={form.region} onChange={set} className={inputClass}>
+                    {REGIONS.map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
+                  </select>
                 </div>
-              </form>
-            )}
-          </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="contact-budget" className="text-sm font-medium text-ink">
+                    Budget
+                  </label>
+                  <select id="contact-budget" name="budget" value={form.budget} onChange={set} className={inputClass}>
+                    {BUDGETS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <fieldset className="mt-6">
+                <legend className="text-sm font-medium text-ink">What do you need?</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {SERVICES.map((s) => {
+                    const on = form.services.includes(s);
+                    return (
+                      <label
+                        key={s}
+                        className={`cursor-pointer rounded-lg border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal ${
+                          on ? 'border-signal bg-signal/10 text-ink' : 'border-white/15 text-ink-muted hover:text-ink'
+                        }`}
+                      >
+                        <input type="checkbox" className="sr-only" checked={on} onChange={() => toggleService(s)} />
+                        {s}
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="mt-6">
+                <label htmlFor="contact-message" className="text-sm font-medium text-ink">
+                  Project details <span className="text-ink-muted">(required)</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  value={form.message}
+                  onChange={set}
+                  placeholder="Goals, target launch date, links to anything that exists today"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  className={inputClass}
+                />
+                {fieldError('message')}
+              </div>
+
+              {status === 'failed' && (
+                <div role="alert" className="mt-5 rounded-xl border border-[#F87171]/40 bg-[#F87171]/[0.08] px-4 py-3 text-sm text-ink">
+                  Email delivery failed. Your brief is still here; send it on WhatsApp instead, or email
+                  ufdevsllc@gmail.com.
+                </div>
+              )}
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button type="submit" disabled={status === 'sending'} className="btn btn-primary disabled:opacity-60">
+                  {status === 'sending' ? 'Sending…' : 'Send brief'}
+                </button>
+                <a
+                  href={buildWhatsappHref(form)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-quiet"
+                >
+                  <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                  Send on WhatsApp instead
+                </a>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

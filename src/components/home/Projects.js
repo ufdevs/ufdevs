@@ -1,250 +1,234 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  FiExternalLink,
-  FiArrowUpRight,
-  FiSmartphone,
-  FiGlobe,
-  FiPlay,
-  FiCpu,
-} from 'react-icons/fi';
+import Image from 'next/image';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { FiArrowUpRight, FiBookOpen } from 'react-icons/fi';
 import { FaGooglePlay, FaApple } from 'react-icons/fa';
 import { CLIENT_AND_PRODUCT_PORTFOLIO } from '../../data/portfolioData';
+import { PROJECT_BLOG_POSTS } from '../../data/blogData';
 
-gsap.registerPlugin(ScrollTrigger);
+const hasPlay = (p) => p.links.some((l) => l.type === 'play');
 
-const CATEGORIES = [
-  'All',
-  'Live Play Store Apps',
-  'Global Clients',
-  'GenAI & SaaS',
-  'Coming Soon',
+const FILTERS = [
+  { id: 'all', label: 'All', test: () => true },
+  { id: 'clients', label: 'Client platforms', test: (p) => p.category === 'Global Clients' },
+  { id: 'ai', label: 'AI and SaaS', test: (p) => p.category === 'GenAI & SaaS' },
+  { id: 'consumer', label: 'Consumer apps', test: (p) => p.category === 'Consumer Apps' },
+  { id: 'play', label: 'Ufdevs LLC on Google Play', test: (p) => hasPlay(p) && p.category !== 'Global Clients' },
+  { id: 'soon', label: 'Coming soon', test: (p) => p.category === 'Coming Soon' },
 ];
 
-const FALLBACK_COVERS = {
-  clox: '/sofico.png',
-  'second-innings': '/empowerhr.png',
-  'bamons-kitchen': '/peekbicom.png',
-  'imaxx-tv': '/trishain.png',
-  invipride: '/school.png',
-  'pitchers-ai': '/bitsin.png',
-  'ai-contract-maker': '/bitsin.png',
-  'ai-resume-maker': '/empowerhr.png',
-  'ai-expense-tracker': '/sofico.png',
-  'photo-gpt': '/peekbicom.png',
-  exnow: '/school.png',
-  crowdcast: '/trishain.png',
-  'ai-astrology': '/images/og/duns.png',
-  'ai-dating-app': '/ramesh2.jpeg',
+const CATEGORY_LABEL = {
+  'Global Clients': 'Client platform',
+  'GenAI & SaaS': 'AI and SaaS',
+  'Consumer Apps': 'Consumer app',
+  'Coming Soon': 'In development',
 };
 
-const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const gridRef = useRef(null);
+const caseStudyFor = (id) => PROJECT_BLOG_POSTS.find((post) => post.slug.startsWith(id))?.slug;
 
-  const filtered = CLIENT_AND_PRODUCT_PORTFOLIO.filter((p) => {
-    if (activeCategory === 'All') return true;
-    if (activeCategory === 'Live Play Store Apps') {
-      return p.links.some((l) => l.type === 'play');
-    }
-    return p.category === activeCategory;
-  });
+const LinkIcon = ({ type }) => {
+  if (type === 'play') return <FaGooglePlay className="h-3 w-3" aria-hidden="true" />;
+  if (type === 'apple') return <FaApple className="h-3.5 w-3.5" aria-hidden="true" />;
+  return <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />;
+};
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (!gridRef.current) return;
-      const cards = Array.from(gridRef.current.children);
-
-      // Reveal each card individually as it scrolls into the viewport
-      cards.forEach((card, idx) => {
-        gsap.fromTo(
-          card,
-          { y: 34, scale: 0.97, opacity: 0.25 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.55,
-            delay: (idx % 3) * 0.05,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 92%',
-              once: true,
-            },
-          }
-        );
-
-        const img = card.querySelector('.project-parallax-img');
-        if (img) {
-          gsap.fromTo(
-            img,
-            { yPercent: -6, scale: 1.08 },
-            {
-              yPercent: 6,
-              scale: 1.08,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1,
-              },
-            }
-          );
-        }
-      });
-
-      ScrollTrigger.refresh();
-    }, gridRef);
-
-    return () => ctx.revert();
-  }, [activeCategory]);
-
+const ProjectLinks = ({ project }) => {
+  const caseSlug = caseStudyFor(project.id);
   return (
-    <section id="portfolio" className="py-20 sm:py-28 bg-[#050708] border-t border-white/[0.06]">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
-              Live Apps, Global Clients &amp; Studio Releases
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-              Real products. <span className="text-gradient-emerald">Live on Stores.</span>
-            </h2>
-          </div>
+    <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {project.links.map((link) => (
+        <li key={link.url}>
+          {link.type === 'internal' ? (
+            <Link href={link.url} className="inline-flex items-center gap-1.5 text-ink link-quiet">
+              {link.label}
+              <LinkIcon type={link.type} />
+            </Link>
+          ) : (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-ink link-quiet"
+            >
+              <LinkIcon type={link.type} />
+              {link.label}
+              <span className="sr-only"> for {project.shortTitle}</span>
+            </a>
+          )}
+        </li>
+      ))}
+      {caseSlug && (
+        <li>
+          <Link href={`/blog/${caseSlug}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-ink">
+            <FiBookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            Case study
+            <span className="sr-only"> for {project.shortTitle}</span>
+          </Link>
+        </li>
+      )}
+    </ul>
+  );
+};
 
-          <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl apple-glass self-start xl:self-auto shrink-0">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-                  activeCategory === cat
-                    ? 'bg-emerald-500 text-black shadow-sm'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+const ProjectCard = ({ project }) => {
+  const mau = /MAU/.test(project.metric) ? project.metric.split(' ')[0] : null;
+
+  if (project.image) {
+    return (
+      <article
+        id={`portfolio-${project.id}`}
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-obsidian-850 hover:border-white/20 transition-colors scroll-mt-24"
+      >
+        <div className="relative aspect-[16/9] w-full bg-obsidian-800">
+          <Image
+            src={project.image}
+            alt={project.imageAlt || `${project.title} preview`}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            className={project.id === 'sheru-bhai' ? 'object-cover object-[50%_30%]' : 'object-cover object-center'}
+          />
+        </div>
+        <div className="flex flex-1 flex-col p-6">
+          <p className="text-xs text-ink-muted">
+            {project.region} · {CATEGORY_LABEL[project.category]}
+          </p>
+          <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink">{project.title}</h3>
+          {mau ? (
+            <p className="mt-3">
+              <span className="font-display text-3xl font-semibold text-ink">{mau}</span>
+              <span className="ml-2 text-sm text-ink-muted">monthly active users</span>
+            </p>
+          ) : (
+            <p className="mt-1 text-sm text-ink-muted">{project.status}</p>
+          )}
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted line-clamp-4">{project.description}</p>
+          {project.tags?.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+              {project.tags.slice(0, 3).map((tag) => (
+                <li key={tag} className="rounded-md border border-white/[0.08] px-2 py-0.5 text-xs text-ink-muted">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-auto pt-5">
+            <ProjectLinks project={project} />
           </div>
         </div>
+      </article>
+    );
+  }
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((project) => {
-            const coverSrc = project.image || FALLBACK_COVERS[project.id] || '/images/og/duns.png';
+  return (
+    <article
+      id={`portfolio-${project.id}`}
+      className="flex h-full flex-col rounded-2xl border border-white/10 bg-obsidian-850 p-6 hover:border-white/20 transition-colors scroll-mt-24"
+    >
+      <p className="text-xs text-ink-muted">
+        {project.region} · {CATEGORY_LABEL[project.category]}
+      </p>
+      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink">{project.title}</h3>
+      {mau ? (
+        <p className="mt-4">
+          <span className="font-display text-3xl font-semibold text-ink">{mau}</span>
+          <span className="ml-2 text-sm text-ink-muted">monthly active users</span>
+        </p>
+      ) : (
+        <p className="mt-2 text-sm text-ink-muted">{project.status}</p>
+      )}
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted line-clamp-4">{project.description}</p>
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+        {project.tags.slice(0, 3).map((tag) => (
+          <li key={tag} className="rounded-md border border-white/[0.08] px-2 py-0.5 text-xs text-ink-muted">
+            {tag}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto pt-5">
+        <div className="border-t border-white/[0.06] pt-4">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </article>
+  );
+};
+
+const Projects = ({ headingLevel = 'h2' }) => {
+  const [filter, setFilter] = useState('all');
+  const reduceMotion = useReducedMotion();
+  const Heading = headingLevel;
+
+  const counts = useMemo(
+    () => Object.fromEntries(FILTERS.map((f) => [f.id, CLIENT_AND_PRODUCT_PORTFOLIO.filter(f.test).length])),
+    []
+  );
+  const active = FILTERS.find((f) => f.id === filter);
+  const items = CLIENT_AND_PRODUCT_PORTFOLIO.filter(active.test);
+
+  return (
+    <section id="portfolio" aria-labelledby="portfolio-title" className="py-20 sm:py-28 scroll-mt-16">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Heading id="portfolio-title" className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
+              Shipped work, with links you can open.
+            </Heading>
+            <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-ink-muted">
+              Client platforms in the US, Australia and India, plus the AI and consumer apps we publish ourselves.
+            </p>
+          </div>
+          <p className="lg:col-span-5 text-sm text-ink-muted lg:text-right" aria-live="polite">
+            Showing {items.length} of {CLIENT_AND_PRODUCT_PORTFOLIO.length} projects
+          </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter projects"
+          className="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        >
+          {FILTERS.map((f) => {
+            const selected = f.id === filter;
             return (
-              <article
-                key={project.id}
-                className="rounded-3xl bg-[#0c1012] border border-white/[0.09] hover:border-emerald-500/40 overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/40"
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setFilter(f.id)}
+                className={`shrink-0 rounded-lg border px-3.5 py-2 text-sm transition-colors ${
+                  selected
+                    ? 'border-signal bg-signal text-signal-ink font-semibold'
+                    : 'border-white/10 text-ink-muted hover:border-white/25 hover:text-ink'
+                }`}
               >
-                {/* Full-size Visual Cover Image */}
-                <div className="relative h-52 overflow-hidden bg-zinc-900 border-b border-white/[0.07]">
-                  <img
-                    src={coverSrc}
-                    alt={project.title}
-                    className="project-parallax-img w-full h-full object-cover object-center will-change-transform"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30" />
-
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/65 backdrop-blur-md text-white border border-white/15">
-                      {project.category === 'Global Clients' ? (
-                        <FiGlobe className="w-3 h-3 text-emerald-400" />
-                      ) : project.category === 'GenAI & SaaS' ? (
-                        <FiCpu className="w-3 h-3 text-cyan-400" />
-                      ) : project.category === 'Coming Soon' ? (
-                        <FiPlay className="w-3 h-3 text-amber-400" />
-                      ) : (
-                        <FiSmartphone className="w-3 h-3 text-emerald-400" />
-                      )}
-                      {project.region}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-md ${
-                        project.category === 'Coming Soon'
-                          ? 'bg-amber-500 text-black'
-                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35'
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          project.category === 'Coming Soon'
-                            ? 'bg-black'
-                            : 'bg-emerald-400 animate-pulse'
-                        }`}
-                      />
-                      {project.status}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="mb-2.5">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.07] text-emerald-300 border border-white/[0.08]">
-                        {project.metric}
-                      </span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-white mb-2 group-hover:text-emerald-300 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.04] text-zinc-300 border border-white/[0.06]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/[0.07]">
-                      {project.links.map((link) =>
-                        link.type === 'internal' ? (
-                          <Link
-                            key={link.url}
-                            href={link.url}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-emerald-100 transition-colors"
-                          >
-                            {link.label} <FiArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
-                        ) : (
-                          <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] hover:bg-emerald-500 hover:text-black text-white text-xs font-semibold border border-white/10 transition-all"
-                          >
-                            {link.type === 'play' && <FaGooglePlay className="w-3 h-3" />}
-                            {link.type === 'apple' && <FaApple className="w-3.5 h-3.5" />}
-                            {link.type === 'web' && <FiExternalLink className="w-3 h-3" />}
-                            <span>{link.label}</span>
-                          </a>
-                        )
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </article>
+                {f.label}
+                <span className={`ml-2 font-mono text-xs ${selected ? 'text-signal-ink/80' : 'text-ink-subtle'}`}>
+                  {counts[f.id]}
+                </span>
+              </button>
             );
           })}
         </div>
+
+        <motion.ul layout={!reduceMotion} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {items.map((project) => (
+              <motion.li
+                key={project.id}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.22 }}
+              >
+                <ProjectCard project={project} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
       </div>
     </section>
   );

@@ -1,9 +1,25 @@
 import './globals.css';
-import { Inter } from 'next/font/google';
-import Script from 'next/script';
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
 import { generateJsonLd } from './jsonld';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const mono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+export const viewport = {
+  themeColor: '#090B0E',
+  colorScheme: 'dark',
+};
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
@@ -16,7 +32,7 @@ export const metadata = {
     template: '%s | UFDevs LLC',
   },
   description:
-    'D-U-N-S® registered software engineering agency led by IIT Patna scholar Ramesh Vishwakarma. Builders of CLOX (Australia), Second Innings (10K+ MAU, US), Bamon’s Kitchen, and 9+ AI & mobile apps.',
+    'D-U-N-S® registered software engineering agency led by IIT Patna scholar Ramesh Vishwakarma. Builders of CLOX (Australia), Second Innings (10K+ MAU, US), Bamon’s Kitchen (US), and 8 live Google Play apps.',
   keywords: [
     'UFDevs',
     'UFDevs LLC',
@@ -60,7 +76,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'UFDevs LLC — AI, Mobile & Full-Stack Engineering',
     description:
-      'D-U-N-S® verified agency led by IIT Patna scholar Ramesh Vishwakarma. Builders of CLOX (AU), Second Innings (10K+ MAU, US) & 9+ AI apps.',
+      'D-U-N-S® verified agency led by IIT Patna scholar Ramesh Vishwakarma. Builders of CLOX (AU), Second Innings (10K+ MAU, US) & 8 live Google Play apps.',
     images: ['/images/og/duns.png'],
   },
   robots: {
@@ -104,15 +120,18 @@ export default function RootLayout({ children }) {
   );
 
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth dark`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} dark`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#000000" />
-        <Script id="json-ld" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify(jsonLd)}
-        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className="antialiased bg-black text-[#F5F5F7] selection:bg-emerald-500/30 selection:text-emerald-200">
+      <body className="antialiased bg-obsidian-950 text-ink">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

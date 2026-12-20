@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiClock, FiExternalLink, FiShield } from 'react-icons/fi';
 import Layout from '../../../components/layout/Layout';
@@ -105,9 +104,10 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <Layout>
-      <Script id={`blog-jsonld-${post.slug}`} type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(articleJsonLd)}
-      </Script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
 
       <article className="min-h-screen pt-24 pb-20 bg-black text-[#F5F5F7]">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">

@@ -1,19 +1,22 @@
 import Layout from '../components/layout/Layout';
 import Hero from '../components/home/Hero';
-import Services from '../components/home/Services';
-import About from '../components/home/About';
+import AuthorityStrip from '../components/home/AuthorityStrip';
+import Process from '../components/home/Process';
 import Projects from '../components/home/Projects';
-import AeoFaq from '../components/home/AeoFaq';
+import PricingTiers from '../components/pricing/PricingTiers';
 import PriceCalculator from '../components/pricing/PriceCalculator';
+import BlogHub from '../components/home/BlogHub';
+import AeoFaq from '../components/home/AeoFaq';
 import ContactForm from '../components/contact/ContactForm';
 import { AEO_FAQS } from '../data/portfolioData';
 
 export const metadata = {
-  title: 'UFDevs LLC — AI, Flutter Mobile & Next.js Engineering | US, Australia & India',
+  title: 'UFDevs LLC — Web, Mobile & AI Software for US, Australia & India Startups',
   description:
-    'D-U-N-S® registered software agency led by IIT Patna scholar Ramesh Vishwakarma. Builders of CLOX (Australia), Second Innings (10K+ MAU, US), Bamon’s Kitchen (US), and 9+ Play Store AI apps.',
+    'D-U-N-S® registered studio led by IIT Patna’s Ramesh Vishwakarma. Builders of CLOX (Australia), Second Innings (10,000+ MAU, US), Bamon’s Kitchen (5,000+ MAU, US), InvipRide and 8 live Google Play apps including MateGPT, GPTAstro, PhotoGPT and ExNow. MVPs from ₹30,000 (~$360).',
   keywords:
-    'UFDevs, UFDevs LLC, Ramesh Vishwakarma IIT Patna, Flutter app development, Next.js web development, Australian logistics software CLOX, Second Innings 10K MAU, HL7 FHIR Medblocks developer, D-U-N-S registered agency',
+    'UFDevs, UFDevs LLC, Ramesh Vishwakarma IIT Patna, Flutter app development, Next.js web development, CLOX Australia, Second Innings, MateGPT, GPTAstro, AstroGPT, PhotoGPT, ExNow, HL7 FHIR developer, D-U-N-S registered agency, app development cost calculator',
+  alternates: { canonical: '/' },
 };
 
 export default function Home() {
@@ -23,25 +26,23 @@ export default function Home() {
     mainEntity: AEO_FAQS.map((item) => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   };
 
   return (
     <Layout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Hero />
+      <AuthorityStrip />
       <Projects />
-      <Services />
-      <About />
+      <Process />
+      <div className="border-t border-white/[0.07] bg-obsidian-900">
+        <PricingTiers />
+        <PriceCalculator />
+      </div>
+      <BlogHub />
       <AeoFaq />
-      <PriceCalculator />
       <ContactForm />
     </Layout>
   );

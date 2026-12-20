@@ -49,7 +49,31 @@ module.exports = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+                mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            },
             colors: {
+                black: '#090B0E',
+                obsidian: {
+                    950: '#090B0E',
+                    900: '#0E1116',
+                    850: '#13171D',
+                    800: '#191E26',
+                    700: '#232A35',
+                    600: '#313A48',
+                },
+                ink: {
+                    DEFAULT: '#E9ECF1',
+                    muted: '#A4ACBA',
+                    subtle: '#8A93A3',
+                },
+                signal: {
+                    DEFAULT: '#34D399',
+                    strong: '#5EE6AE',
+                    ink: '#03140C',
+                },
                 primary: {
                     DEFAULT: 'var(--primary-color)',
                     hover: '#059669', // Emerald 600

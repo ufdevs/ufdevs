@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import Layout from '../../components/layout/Layout';
 import ContactForm from '../../components/contact/ContactForm';
 
@@ -44,11 +43,12 @@ const contactJsonLd = {
 export default function ContactPage() {
   return (
     <Layout>
-      <Script id="contact-jsonld" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(contactJsonLd)}
-      </Script>
-      <div className="pt-16 bg-black min-h-screen">
-        <ContactForm />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <div className="pt-16 min-h-screen">
+        <ContactForm headingLevel="h1" />
       </div>
     </Layout>
   );

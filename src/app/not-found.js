@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import { FaHome, FaSearch, FaArrowRight } from 'react-icons/fa';
-import { Metadata } from 'next';
-
 export const metadata = {
     title: 'Page Not Found | UFDevs - Web & OTT Development by Ramesh Vishwakarma',
     description: 'Sorry, the page you are looking for cannot be found. Explore our web development, mobile app, and OTT platform services by Ramesh Vishwakarma from IIT Patna instead.',

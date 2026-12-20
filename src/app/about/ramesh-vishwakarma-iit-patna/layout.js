@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { metadata as pageMetadata } from './metadata';
 
 export const metadata = pageMetadata;
@@ -42,9 +41,10 @@ const rameshJsonLd = {
 export default function RameshVishwakarmaLayout({ children }) {
   return (
     <>
-      <Script id="ramesh-profile-jsonld" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(rameshJsonLd)}
-      </Script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rameshJsonLd) }}
+      />
       {children}
     </>
   );

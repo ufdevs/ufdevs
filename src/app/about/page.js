@@ -37,7 +37,7 @@ export default function AboutPage() {
                                 Led by <Link href="/about/ramesh-vishwakarma-iit-patna" className="text-emerald-400 hover:underline">Ramesh Vishwakarma</Link>, a core developer and tech head from IIT Patna, our team manages all aspects of development with meticulous attention to detail. While our founder and primary investor remains undisclosed, our technical expertise speaks through our portfolio of successful projects.
                             </p>
                             <p className="text-gray-300">
-                                With a current market valuation of ₹5 Crore (approximately $600,000 USD), UFDevs has established itself as a rising force in the premium development space. Our growth trajectory continues to accelerate as we expand our services to include cutting-edge technologies like GenAI integration, enterprise-level applications, and custom development solutions.
+                                UFDevs is D-U-N-S® registered and has shipped production platforms for clients in the US, Australia and India, including Second Innings (10,000+ MAU), Bamon&apos;s Kitchen (5,000+ MAU) and InvipRide (1,000+ MAU), alongside 8 live apps on Google Play. We continue to expand into GenAI integration, enterprise applications and custom software.
                             </p>
                         </div>
                     </SectionReveal>
@@ -48,22 +48,22 @@ export default function AboutPage() {
                         delay={0.2}
                         className="mb-16"
                     >
-                        <h2 className="text-3xl font-semibold mb-6 text-white">Company Metrics</h2>
+                        <h2 className="text-3xl font-semibold mb-6 text-white">Verified Numbers</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="bg-dark-800 p-6 rounded-xl shadow-md text-center hover:shadow-lg hover:bg-dark-700 transition-all">
-                                <h3 className="text-xl font-semibold mb-2 text-white">Valuation</h3>
-                                <p className="text-3xl font-bold text-emerald-400">₹5 Crore</p>
-                                <p className="text-gray-400 mt-2">($600,000 USD)</p>
+                                <h3 className="text-xl font-semibold mb-2 text-white">Second Innings (US)</h3>
+                                <p className="text-3xl font-bold text-emerald-400">10,000+</p>
+                                <p className="text-gray-400 mt-2">Monthly active users</p>
                             </div>
                             <div className="bg-dark-800 p-6 rounded-xl shadow-md text-center hover:shadow-lg hover:bg-dark-700 transition-all">
-                                <h3 className="text-xl font-semibold mb-2 text-white">Projects Completed</h3>
-                                <p className="text-3xl font-bold text-emerald-400">25+</p>
-                                <p className="text-gray-400 mt-2">Across various industries</p>
+                                <h3 className="text-xl font-semibold mb-2 text-white">Bamon&apos;s Kitchen (US)</h3>
+                                <p className="text-3xl font-bold text-emerald-400">5,000+</p>
+                                <p className="text-gray-400 mt-2">Monthly active users</p>
                             </div>
                             <div className="bg-dark-800 p-6 rounded-xl shadow-md text-center hover:shadow-lg hover:bg-dark-700 transition-all">
-                                <h3 className="text-xl font-semibold mb-2 text-white">Client Satisfaction</h3>
-                                <p className="text-3xl font-bold text-emerald-400">98%</p>
-                                <p className="text-gray-400 mt-2">Based on client feedback</p>
+                                <h3 className="text-xl font-semibold mb-2 text-white">Google Play</h3>
+                                <p className="text-3xl font-bold text-emerald-400">8</p>
+                                <p className="text-gray-400 mt-2">Live apps under Ufdevs LLC</p>
                             </div>
                         </div>
                     </SectionReveal>

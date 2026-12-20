@@ -43,7 +43,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Ramesh Vishwakarma — IIT Patna | UFDevs LLC Founder',
     description:
-      'GenAI, Flutter & Full-Stack Architect behind CLOX (AU), Second Innings (10K+ MAU, US), InvipRide & 9+ AI apps.',
+      'GenAI, Flutter & Full-Stack Architect behind CLOX (AU), Second Innings (10K+ MAU, US), InvipRide & 8 live Google Play apps.',
     images: ['/rameshvishwakarma.jpeg'],
   },
   alternates: {

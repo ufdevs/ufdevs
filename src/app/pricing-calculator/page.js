@@ -1,6 +1,6 @@
-import Script from 'next/script';
 import Layout from '../../components/layout/Layout';
 import PriceCalculator from '../../components/pricing/PriceCalculator';
+import PricingTiers from '../../components/pricing/PricingTiers';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ufdevs.live';
 
@@ -53,7 +53,7 @@ const calculatorJsonLd = {
           name: 'How much does it cost to build an MVP web or mobile app with UFDevs?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Lean MVPs start at ₹30,000 (~$360 USD) for focused web builds, while full-stack Flutter Android/iOS apps and GenAI SaaS platforms typically range from ₹75,000 to ₹5,00,000+ ($900 to $6,000+ USD) depending on backend complexity.',
+            text: 'Lean MVPs start at ₹30,000 (~$360 USD). Growth-stage products with auth, payments and admin typically range from ₹75,000 to ₹5,00,000 (~$900 to ~$6,000 USD), and enterprise, AI or FHIR-grade platforms start around ₹5,00,000 (~$6,000 USD). The final fixed quote is agreed after a scoping call.',
           },
         },
         {
@@ -72,10 +72,12 @@ const calculatorJsonLd = {
 export default function PricingCalculatorPage() {
   return (
     <Layout>
-      <Script id="pricing-calculator-jsonld" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(calculatorJsonLd)}
-      </Script>
-      <div className="pt-16 bg-black min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorJsonLd) }}
+      />
+      <div className="pt-16 min-h-screen">
+        <PricingTiers headingLevel="h1" />
         <PriceCalculator />
       </div>
     </Layout>

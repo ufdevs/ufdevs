@@ -3,12 +3,19 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
-  turbopack: {},
+  turbopack: {
+    root: __dirname,
+  },
+  outputFileTracingRoot: __dirname,
   images: {
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'play-lh.googleusercontent.com',
       },
     ],
     formats: ['image/webp'],

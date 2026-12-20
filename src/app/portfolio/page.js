@@ -6,14 +6,14 @@ import ContactForm from '../../components/contact/ContactForm';
 export const metadata = {
   title: 'Portfolio — 13+ Shipped Client & AI Products',
   description:
-    'Explore UFDevs LLC’s production portfolio: CLOX (Australia Freight Marketplace), Second Innings (10K+ MAU US), Bamon’s Kitchen (US), iMaxx TV OTT, Pitchers AI, and 8+ Google Play AI & consumer apps.',
+    'Explore UFDevs LLC’s production portfolio: CLOX (Australia Freight Marketplace), Second Innings (10K+ MAU US), Bamon’s Kitchen (US), iMaxx TV OTT, Pitchers AI, and 8 live Google Play AI & consumer apps.',
 };
 
 export default function PortfolioPage() {
   return (
     <Layout>
-      <div className="pt-20 bg-black">
-        <Projects showAllByDefault={true} />
+      <div className="pt-16">
+        <Projects headingLevel="h1" />
         <About />
         <ContactForm />
       </div>
