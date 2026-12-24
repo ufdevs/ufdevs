@@ -185,7 +185,51 @@ export default async function BlogPostPage({ params }) {
               <FiShield className="w-3.5 h-3.5" /> Direct Answer Summary (AEO / GEO)
             </div>
             <p className="text-sm sm:text-base text-zinc-100 leading-relaxed">{post.directAnswer}</p>
+            {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+              <ul className="mt-4 pt-4 border-t border-emerald-500/20 space-y-2">
+                {post.keyTakeaways.map((kt, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
+                    <span>{kt}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
+
+          {/* Optional Comparison / Compliance Table */}
+          {post.comparisonTable && (
+            <section className="apple-bento rounded-3xl p-6 sm:p-8 mb-10 overflow-x-auto">
+              <h2 className="text-lg font-semibold text-white mb-4">
+                {post.comparisonTable.title}
+              </h2>
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-white/[0.1] text-emerald-400">
+                    {post.comparisonTable.headers.map((h) => (
+                      <th key={h} className="py-3 pr-4 font-semibold">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {post.comparisonTable.rows.map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`py-3 pr-4 ${cIdx === 0 ? 'font-medium text-white' : 'text-zinc-300'}`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
 
           {/* Structured Spec Table */}
           <section className="apple-bento rounded-3xl p-6 sm:p-8 mb-10">
