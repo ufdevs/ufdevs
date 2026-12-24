@@ -148,10 +148,10 @@ export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
+        '@type': ['Organization', 'ProfessionalService'],
         '@id': `${baseUrl}/#organization`,
         name: 'UFDevs LLC',
-        alternateName: ['UFDevs', 'UFDev Agency', 'Unfiltered Developers', 'ufdevs.live'],
+        alternateName: ['Ufdevs LLC', 'UFDevs', 'UFDev Agency', 'Unfiltered Developers', 'ufdevs.live'],
         description:
           'D-U-N-S® Registered software engineering agency for US, Australian, and Indian startups. Founded by IIT Patna scholar Ramesh Vishwakarma, specializing in Next.js, Flutter (Android & iOS), Python/Node.js backends, HL7 FHIR healthcare systems, and GenAI SaaS.',
         url: baseUrl,

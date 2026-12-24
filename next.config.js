@@ -18,7 +18,7 @@ const nextConfig = {
         hostname: 'play-lh.googleusercontent.com',
       },
     ],
-    formats: ['image/webp'],
+    formats: ['image/avif', 'image/webp'],
   },
   async headers() {
     return [
