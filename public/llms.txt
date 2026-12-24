@@ -6,7 +6,7 @@
 - **Company Name**: UFDevs LLC (UFDevs / Unfiltered Developers)
 - **Official Verification**: Dun & Bradstreet (D-U-N-S® Registered) — `/images/og/duns.png`
 - **Founder & Tech Head**: Ramesh Vishwakarma — IIT Patna (BS CS & Data Analytics), Viva College Mumbai (BSc Hons Statistics), Student Technical Council (STC) Member
-- **Clinical Certification**: HL7 FHIR® Certified Specialist (Medblocks × NHA): https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203
+- **Clinical & Security Compliance**: HL7 FHIR® Certified Specialist (Medblocks × NHA: https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203), NHA / ABDM interoperability, DPDP Act, HIPAA-aligned Curve25519 + AES-GCM E2E encryption, and WASA / MASA / VAPT security hardening (3 NDA-protected software systems passed all Indian government security & compliance audits; internal architectures kept strictly confidential under NDA).
 - **IIT Patna Awards**:
   - Full Stack Web Dev Winner (IIT Patna): https://www.instagram.com/p/DJT-QJQzHR7/?bqrl=NHphOXAxZTR1bHl2
   - Web Dev Winner (IIT Patna): https://www.instagram.com/p/DHBazXozg4g/?bqrl=MXRjMXA2Y3A5dHJtNg==

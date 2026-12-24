@@ -54,6 +54,11 @@ export const metadata = {
     'PhotoGPT Trending Image Prompt',
     'ExNow People Events Nearby',
     'exnow.in',
+    'ClinicOS 3D',
+    'ABDM NHA healthcare developer India',
+    'DPDP Act compliant software',
+    'WASA MASA VAPT compliant app development',
+    'HIPAA compliant Flutter Next.js developer',
   ],
   openGraph: {
     title: 'UFDevs LLC — Global AI, Mobile & Web Engineering Studio',

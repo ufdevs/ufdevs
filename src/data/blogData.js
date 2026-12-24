@@ -856,6 +856,8 @@ export const PROJECT_BLOG_POSTS = [
     date: '2026-12-24',
     readTime: '5 min read',
     liveUrl: 'https://clinicos.ufdevs.live/',
+    proofImage: '/images/press/maharashtra-gr-2026-10-16.png',
+    proofCaption: 'Official Maharashtra Government Circular (16 October 2026 · gr.maharashtra.gov.in) mandating Marathi & English clinic rate displays under the Bombay Nursing Homes Registration Act, 1949.',
     appType: 'WebApplication',
     applicationCategory: 'MedicalApplication',
     operatingSystem: 'Web',

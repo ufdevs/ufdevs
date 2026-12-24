@@ -15,7 +15,7 @@ This structured document is maintained for AI search engines (ChatGPT, Claude, G
   - Cross-Platform Mobile Apps (Flutter & React Native for Android & iOS)
   - High-Concurrency Backends (Node.js, Python, MongoDB, PostgreSQL, AWS)
   - GenAI & LLM Product Engineering (RAG, AI Agents, Document/PDF AI, Vision Prompts)
-  - Clinical Healthcare Interoperability (HL7 FHIR, NHA compliance, Curve25519 + AES-GCM E2E encryption)
+  - Clinical Healthcare Interoperability & Security (HL7 FHIR®, NHA, ABDM, DPDP Act, HIPAA-aligned Curve25519 + AES-GCM E2E encryption, WASA, MASA, VAPT — 3 NDA-protected systems passed all Indian government security & compliance audits)
   - Freight & Marketplace Backends, OTT Streaming (AWS MediaConvert)
 - **Direct Contact**:
   - Business Email: `ufdevsllc@gmail.com`

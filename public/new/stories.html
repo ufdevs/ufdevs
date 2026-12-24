@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ClinicOS · WhatsApp stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1080px 1920px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #111; }
+  .slide {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    page-break-after: always; font-family: Geist, 'Noto Sans Devanagari', sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .brand { position: absolute; top: 56px; left: 64px; display: flex; align-items: center; gap: 14px; z-index: 3; }
+  .brand img { width: 52px; height: 52px; }
+  .brand span { font: 500 28px/1 Instrument Serif, serif; }
+  h1 { font: 700 92px/0.92 Geist, sans-serif; letter-spacing: -0.04em; }
+  h1 em { font: italic 400 96px/0.92 Instrument Serif, serif; letter-spacing: -0.03em; }
+  .sub { margin-top: 22px; font: 500 32px/1.25 Geist, sans-serif; }
+  .phone {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 620px; border-radius: 54px; overflow: hidden;
+    border: 10px solid #1a1612; box-shadow: 0 40px 80px rgba(0,0,0,.35);
+    background: #14110d;
+  }
+  .phone img { display: block; width: 100%; height: 1180px; object-fit: cover; object-position: top; }
+  .cardshot {
+    position: absolute; left: 64px; right: 64px; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,.28);
+  }
+  .cardshot img { display: block; width: 100%; }
+  .fit img { height: auto !important; object-fit: contain !important; }
+  .dark { background: #14110d; color: #f4eee4; }
+  .cream { background: #f3eadb; color: #1b1813; }
+  .brass { background: #d6ae74; color: #1d160c; }
+  .teal { background: #1d4f49; color: #f4eee4; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 52px; font: 500 24px Geist, sans-serif; opacity: .7; }
+  .bubble {
+    position: absolute; left: 90px; right: 90px;
+    background: #e7f8ef; color: #12352c; border-radius: 28px 28px 28px 8px;
+    padding: 28px 32px; font: 500 30px/1.35 Geist, sans-serif;
+    box-shadow: 0 18px 40px rgba(0,0,0,.2);
+  }
+  .cta {
+    display: inline-block; margin-top: 28px; padding: 22px 36px; border-radius: 999px;
+    background: #1d160c; color: #f0d6a8; font: 600 30px Geist, sans-serif; text-decoration: none;
+  }
+  .tiles { position: absolute; left: 64px; right: 64px; display: grid; gap: 24px; }
+  .tile { border-radius: 28px; padding: 42px 40px; }
+  .tile b { display: block; font: 700 56px/1 Geist, sans-serif; letter-spacing: -0.03em; }
+  .tile span { display: block; margin-top: 12px; font: 500 28px/1.25 Geist, sans-serif; opacity: .78; }
+  .dark .tile { background: #221d17; border: 1px solid rgba(255,236,210,.12); }
+  .brass .tile { background: #1d160c; color: #f4eee4; }
+  .news { background: #fff; padding: 18px 18px 8px; }
+  .stand {
+    position: absolute; left: 90px; top: 560px; width: 420px;
+    background: #fff; border-radius: 28px; padding: 28px 28px 36px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.22); text-align: center; color: #1b1813;
+  }
+  .stand img { width: 100%; display: block; }
+  .stand p { margin-top: 16px; font: 600 28px Geist, sans-serif; }
+  .bill {
+    position: absolute; left: 80px; right: 80px; top: 540px;
+    background: #f7f0e4; color: #1b1813; border-radius: 32px;
+    padding: 64px 56px 56px; box-shadow: 0 30px 70px rgba(0,0,0,.35);
+  }
+  .bill .k { font: 600 26px Geist, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a6a3c; }
+  .bill h2 { margin-top: 10px; font: 400 72px/1 Instrument Serif, serif; }
+  .bill .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 36px; font: 500 36px Geist, sans-serif; }
+  .bill .line { height: 1px; background: rgba(27,24,19,.12); margin: 40px 0 8px; }
+  .bill .total { font: 700 88px/1 Geist, sans-serif; letter-spacing: -0.04em; }
+</style>
+</head>
+<body>
+
+<section class="slide cream">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>New state rule.<br /><em>Rates on display.</em></h1>
+    <p class="sub">Maharashtra, 16 Oct 2026.</p>
+  </div>
+  <div class="cardshot news" style="top: 500px">
+    <img src="assets/news-headline.jpg" alt="" />
+  </div>
+  <div class="cardshot" style="top: 740px; background:#fff; padding: 12px">
+    <img src="assets/gr-page1.png" alt="" style="height:1100px;object-fit:contain;background:#fff" />
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Board missing.<br /><em>Questions start.</em></h1>
+    <p class="sub">Patient asks. Officer asks.</p>
+  </div>
+  <div class="tiles" style="top: 520px">
+    <div class="tile" style="padding:58px 44px"><b>No rate list</b><span>Nothing on the wall.</span></div>
+    <div class="tile" style="padding:58px 44px"><b>English only</b><span>Marathi list is missing.</span></div>
+    <div class="tile" style="padding:58px 44px"><b>Old printed fees</b><span>Charges changed. Board did not.</span></div>
+    <div class="tile" style="padding:58px 44px"><b>Bill fight</b><span>Counter fee does not match.</span></div>
+  </div>
+</section>
+
+<section class="slide brass">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>ClinicOS.<br /><em>Four answers.</em></h1>
+    <p class="sub">Pricing. QR. Bill. Consent.</p>
+  </div>
+  <div class="tiles" style="top: 520px; grid-template-columns: 1fr 1fr; gap: 24px">
+    <div class="tile" style="min-height: 520px; display:flex; flex-direction:column; justify-content:space-between"><i style="font:500 28px Instrument Serif,serif; color:#d6ae74; font-style:normal">01</i><div><b>Pricing</b><span>Rates in मराठी and English.</span></div></div>
+    <div class="tile" style="min-height: 520px; display:flex; flex-direction:column; justify-content:space-between"><i style="font:500 28px Instrument Serif,serif; color:#d6ae74; font-style:normal">02</i><div><b>QR booking</b><span>Scan. Then book. No app.</span></div></div>
+    <div class="tile" style="min-height: 520px; display:flex; flex-direction:column; justify-content:space-between"><i style="font:500 28px Instrument Serif,serif; color:#d6ae74; font-style:normal">03</i><div><b>Digital bill</b><span>Fee shown. Same amount.</span></div></div>
+    <div class="tile" style="min-height: 520px; display:flex; flex-direction:column; justify-content:space-between"><i style="font:500 28px Instrument Serif,serif; color:#d6ae74; font-style:normal">04</i><div><b>DPDP</b><span>Consent before confirm.</span></div></div>
+  </div>
+</section>
+
+<section class="slide teal">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Show your rates.<br /><em>मराठी + English.</em></h1>
+    <p class="sub">Same list on the wall and the link.</p>
+  </div>
+  <div class="cardshot fit" style="top: 520px">
+    <img src="assets/rates-crop.jpg" alt="" />
+  </div>
+</section>
+
+<section class="slide cream">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Scan the QR.<br /><em>Then book.</em></h1>
+    <p class="sub">Reception. WhatsApp. No app.</p>
+  </div>
+  <div class="stand">
+    <img src="assets/qr-demo.png" alt="" />
+    <p>Sahyadri Care</p>
+  </div>
+  <div class="phone" style="top: 560px; left: auto; right: 70px; transform: none; width: 460px">
+    <img src="assets/mobile-welcome-mr.jpg" alt="" style="height:980px" />
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Fee shown.<br /><em>Bill matches.</em></h1>
+    <p class="sub">Itemised. Same amount.</p>
+  </div>
+  <div class="bill">
+    <p class="k">Appointment confirmed</p>
+    <h2>Sahyadri Care</h2>
+    <div class="row"><span>Token</span><b>14</b></div>
+    <div class="row"><span>Dr. Meera Joshi</span><b>Fri 11:00 AM</b></div>
+    <div class="row"><span>Cabin 3</span><b>OPD</b></div>
+    <div class="line"></div>
+    <div class="row"><span>Consultation</span><b>₹800</b></div>
+    <div class="row"><span>Payable</span><b class="total">₹800</b></div>
+  </div>
+</section>
+
+<section class="slide cream">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Consent first.<br /><em>Then book.</em></h1>
+    <p class="sub">DPDP. Notice on the path.</p>
+  </div>
+  <div class="cardshot fit" style="top: 520px">
+    <img src="assets/consent-crop.png" alt="" />
+  </div>
+</section>
+
+<section class="slide brass">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 160px 64px 0">
+    <h1>Reminders.<br /><em>On WhatsApp.</em></h1>
+    <p class="sub">Only if the patient says yes.</p>
+  </div>
+  <div class="bubble" style="top: 540px; left: 80px; right: 80px; font-size: 40px; padding: 48px 44px">
+    Appointment confirmed.<br />Token 14 · Fri 11:00 AM<br />Fee shown before you booked.<br /><br />Reply to reschedule.
+  </div>
+  <div class="bubble" style="top: 1040px; left: 140px; right: 80px; background:#dcf8c6; font-size:36px; padding: 40px 40px">
+    Reminder: your visit is in 30 minutes.<br />Sahyadri Care · Cabin 3
+  </div>
+  <div class="bubble" style="top: 1360px; left: 80px; right: 160px; font-size:36px; padding: 40px 40px">
+    See you at reception.<br />Bring the token number.
+  </div>
+</section>
+
+<section class="slide cream">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /><span>ClinicOS</span></div>
+  <div style="padding: 220px 64px 0">
+    <h1>Try it live.<br /><em>Then WhatsApp us.</em></h1>
+    <p class="sub">clinicos.ufdevs.live</p>
+    <a class="cta" href="https://wa.me/917510060787">WhatsApp +91 75100 60787</a>
+  </div>
+  <div class="phone" style="top: 760px; width: 520px"><img src="assets/mobile-welcome-mr.jpg" alt="" style="height:980px" /></div>
+  <p class="foot">Details: clinicos.ufdevs.live/for-clinics</p>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('s');
+  if (n) document.querySelectorAll('.slide').forEach((el, i) => { if (String(i + 1) !== n) el.remove(); });
+</script>
+</body>
+</html>

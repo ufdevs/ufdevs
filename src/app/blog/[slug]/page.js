@@ -217,6 +217,21 @@ export default async function BlogPostPage({ params }) {
           </section>
 
           {/* Engineering Deep Dive */}
+          {post.proofImage && (
+            <figure className="apple-bento rounded-3xl p-4 sm:p-6 mb-10">
+              <img
+                src={post.proofImage}
+                alt={post.proofCaption || post.title}
+                className="w-full max-h-[540px] object-contain rounded-2xl bg-white"
+              />
+              {post.proofCaption && (
+                <figcaption className="mt-3 text-xs text-zinc-400 text-center">
+                  {post.proofCaption}
+                </figcaption>
+              )}
+            </figure>
+          )}
+
           <div className="space-y-10 mb-14">
             {post.sections.map((sec, idx) => (
               <section key={idx} className="space-y-4">

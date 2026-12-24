@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ClinicOS · Clinic website, booking, WhatsApp reminders and management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #14110d; --card: #221d17; --ink: #f4eee4; --muted: #b5aa99;
+    --line: rgba(255, 236, 210, 0.12); --brass: #d6ae74; --brass2: #f0d6a8;
+    --teal2: #8fd8cb; --paper: #f6f1e7; --paperInk: #1b1813;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Geist', 'Noto Sans Devanagari', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+  html, body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: relative; width: 13.333in; height: 7.5in; padding: 0.52in 0.68in 0.52in; overflow: hidden; page-break-after: always; background: radial-gradient(90% 70% at 100% 0%, #241d15, var(--bg) 60%); }
+  .slide.light { background: var(--paper); color: var(--paperInk); }
+  .kicker { font: 500 11px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 10px; }
+  .light .kicker { color: #8a6a3c; }
+  h1 { font: 400 50px/1.04 var(--serif); letter-spacing: -0.015em; }
+  h2 { font: 400 34px/1.08 var(--serif); letter-spacing: -0.012em; margin-bottom: 14px; }
+  h1 em, h2 em { font-style: italic; color: var(--brass2); }
+  .light h2 em { color: #8a6a3c; }
+  h3 { font: 600 15px var(--sans); margin-bottom: 4px; }
+  p.lead { font-size: 16.5px; color: var(--muted); max-width: 58ch; }
+  .foot { position: absolute; left: 0.68in; right: 0.68in; bottom: 0.24in; display: flex; justify-content: space-between; font: 500 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #7d7365; }
+  .light .foot { color: #8a7f6e; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 400 20px var(--serif); }
+  .brand img { width: 28px; height: 28px; }
+  .grid { display: grid; gap: 12px; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: linear-gradient(180deg, #28221b, var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .bar { margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; }
+  .bar strong { color: var(--ink); }
+  .light .card { background: #fff; border-color: rgba(27,24,19,.1); }
+  .light .card p { color: #5d5447; }
+  .tag { display: inline-block; font: 500 9.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+  .tag.live { color: #0d2a26; background: var(--teal2); }
+  .tag.roll { color: #1d160c; background: var(--brass); }
+  .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.4); display: block; width: 100%; object-fit: cover; }
+  .phone { border-radius: 22px; border: 5px solid #2a241d; box-shadow: 0 18px 40px rgba(0,0,0,.45); display: block; }
+  ul.clean { list-style: none; } ul.clean li { padding: 7px 0 7px 20px; position: relative; font-size: 14px; border-bottom: 1px solid var(--line); }
+  ul.clean li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
+  .light ul.clean li { border-color: rgba(27,24,19,.12); }
+  .src { font: 400 10.5px/1.4 var(--mono); color: #8d8272; margin-top: 8px; }
+  .light .src { color: #7c7263; }
+  .quote { font: italic 400 20px/1.32 var(--serif); color: var(--ink); }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; background: linear-gradient(180deg, var(--brass2), var(--brass)); color: #1d160c; font-weight: 600; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 500 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .yes { color: var(--teal2); font-weight: 600; } .rollc { color: var(--brass2); font-weight: 600; }
+  .mr { font-family: 'Noto Sans Devanagari', var(--sans); }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /> ClinicOS <span style="color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;margin-left:8px">BY UFDEVS · MUMBAI</span></div>
+  <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:28px">
+    <div>
+      <p class="kicker">For clinics, polyclinics and small hospitals in Maharashtra</p>
+      <h1>Your clinic online, bookable, and organised around the <em>new rate rule.</em></h1>
+      <p class="lead" style="margin-top:16px">A clinic website patients can walk through, online booking with token numbers, WhatsApp reminders, and a clinic management system for appointments, queue, patients and bills. Built for Maharashtra’s 16 October 2026 rate-display circular and India’s DPDP Act.</p>
+      <div style="margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <a class="btn" href="https://clinicos.ufdevs.live/">Open the live demo</a>
+        <span style="font:500 12px var(--mono);color:var(--muted)">clinicos.ufdevs.live</span>
+      </div>
+      <p class="src" style="margin-top:16px">WhatsApp +91 75100 60787 · ufdevsllc@gmail.com · Vasai West, Mumbai</p>
+    </div>
+    <div style="position:relative">
+      <img class="shot" src="assets/desktop-entrance.jpg" alt="Live 3D clinic demo" style="height:4.55in" />
+      <img class="phone" src="assets/mobile-doctor.jpg" alt="Booking on a phone" style="position:absolute;right:-10px;bottom:-28px;width:132px" />
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS · Product overview · December 2026</span><span>Demo clinic is fictional</span></div>
+</section>
+
+<!-- 2 THE RULE -->
+<section class="slide light">
+  <p class="kicker">Why now · 16 October 2026</p>
+  <h2>Maharashtra told registered private hospitals and clinics to <em>display their rates</em> in Marathi and English.</h2>
+  <div style="display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;margin-top:2px;align-items:start">
+    <div>
+      <img src="assets/gr-page1.png" alt="Official Maharashtra circular, 16 October 2026" style="width:100%;height:5.15in;object-fit:contain;object-position:top;background:#fff;border-radius:8px;border:1px solid rgba(27,24,19,.15);box-shadow:0 12px 28px rgba(0,0,0,.14)" />
+      <p class="src" style="text-align:center">Official circular · gr.maharashtra.gov.in</p>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><strong>Who it names.</strong> Private hospitals and other medical establishments registered under the Bombay Nursing Homes Registration Act, 1949.</li>
+        <li><strong>What to show.</strong> Rates for services and facilities listed in Schedule III of the Maharashtra Nursing Homes Registration Rules, 2021, visible to everyone visiting.</li>
+        <li><strong>Language and place.</strong> The list must be in Marathi and English, at a conspicuous, easily accessible place patients and relatives can read.</li>
+        <li><strong>Keep it current.</strong> Update the list immediately when charges change. Registration, enquiry and billing staff must explain charges and package rates.</li>
+        <li><strong>Who checks.</strong> District civil surgeons and district and municipal health officers must circulate the circular and ensure implementation. Authorities may take administrative and legal action for violations.</li>
+      </ul>
+      <p class="src">Source: Maharashtra Public Health Department circular संकीर्ण-२०२६/प्र.क्र. २४७/रुआ-२, 16 Oct 2026, following Union Health Ministry letter D.O. No. 2.2803/38/2026-MS, 12 Oct 2026. Confirm with your lawyer or local health authority whether your establishment is covered.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>02</span></div>
+</section>
+
+<!-- 3 NEWS -->
+<section class="slide">
+  <p class="kicker">In the news · 16–17 October 2026</p>
+  <h2>The circular is public. District officers are asked to <em>make sure it is followed.</em></h2>
+  <img class="shot" src="assets/news-headline.jpg" alt="Times Now Marathi headline on the GR" style="height:2.05in;object-fit:cover;object-position:center;margin:4px 0 16px;background:#fff" />
+  <div class="grid c3">
+    <div class="card">
+      <p class="kicker" style="margin-bottom:6px">Press Trust of India · 16 Oct 2026</p>
+      <p class="quote">“Mandatory for private hospitals, clinics and other medical establishments in the state to prominently display rates of medical services and facilities in Marathi and English.”</p>
+    </div>
+    <div class="card">
+      <p class="kicker" style="margin-bottom:6px">The Times of India · 16 Oct 2026</p>
+      <p class="quote">“The display chart must be updated after every revision in rates.”</p>
+    </div>
+    <div class="card">
+      <p class="kicker" style="margin-bottom:6px">What this means at the counter</p>
+      <p>A printed board goes out of date the moment a fee changes. A digital rate list on the clinic website and booking page is updated once and stays the same everywhere the patient looks.</p>
+    </div>
+  </div>
+  <div class="bar"><strong>Keep both:</strong> a board on the wall for walk-in patients, and the same list on the clinic website so the WhatsApp link never shows an old fee.</div>
+  <p class="src">Times Now Marathi, 17 Oct 2026: “खासगी रुग्णालयांची लूट संपणार! उपचारांचे दर आता मराठी आणि इंग्रजीत प्रदर्शित करणे बंधनकारक”. Headlines quoted for information. ClinicOS is not affiliated with or endorsed by the Government of Maharashtra or any news outlet.</p>
+  <div class="foot"><span>ClinicOS</span><span>03</span></div>
+</section>
+
+<!-- 4 PAIN -->
+<section class="slide">
+  <p class="kicker">The daily work</p>
+  <h2>Clinics still lose time and patients to <em>calls, personal WhatsApp and no-shows.</em></h2>
+  <div class="grid c3" style="margin-top:6px">
+    <div class="card"><h3>Missed calls during OPD</h3><p>Patients call while the desk is busy. Nobody picks up, and they book somewhere else. A booking link stays open after hours.</p></div>
+    <div class="card"><h3>The doctor’s personal number</h3><p>Appointment requests arrive late at night. Double bookings and forgotten patients follow. The clinic link keeps the doctor’s phone private.</p></div>
+    <div class="card"><h3>No-shows</h3><p>Without a confirmation and a reminder, booked slots stay empty and the day runs late. WhatsApp reminders go out only after the patient opts in.</p></div>
+    <div class="card"><h3>“What is the fee?”</h3><p>Front desk repeats the same fee, timing and directions questions all day. The website and booking sheet show the fee before confirm.</p></div>
+    <div class="card"><h3>Rate board out of date</h3><p>Fees change, the printed list does not, and billing arguments start at the counter. One digital rate list updates the website and the booking path together.</p></div>
+    <div class="card"><h3>Patients will not install an app</h3><p>They want a link on WhatsApp or Google, in Marathi or English, that opens in the browser. ClinicOS is a web app, not a store download.</p></div>
+  </div>
+  <div class="bar"><strong>What to do this week:</strong> put a current Marathi and English rate list where patients can see it, and give them one booking link that shows the same fees.</div>
+  <p class="src">These are operating problems described in public discussions by Indian clinic owners and patients, including r/DentistryIndia, r/smallbusinessindia and r/StartUpIndia. They are not ClinicOS customer quotes.</p>
+  <div class="foot"><span>ClinicOS</span><span>04</span></div>
+</section>
+
+<!-- 5 COMPLETE OFFER -->
+<section class="slide">
+  <p class="kicker">The offer</p>
+  <h2>ClinicOS is the clinic website, booking, reminders and <em>management system together.</em></h2>
+  <div class="grid c4" style="margin-top:4px">
+    <div class="card"><span class="tag live">Live demo</span><h3 style="margin-top:8px">Clinic website</h3><p>White-label site with doctors, fees, hours, directions and a 3D walk-through. Share the link on WhatsApp, Google and print.</p></div>
+    <div class="card"><span class="tag live">Live demo</span><h3 style="margin-top:8px">Online booking</h3><p>Doctor, lab, scan or day-care request. Date, slot, fee, OTP and token. No patient app.</p></div>
+    <div class="card"><span class="tag live">Live demo</span><h3 style="margin-top:8px">Rates and rights</h3><p>Public rate card, patients’ rights summary, registration details and grievance contact on the booking path.</p></div>
+    <div class="card"><span class="tag live">Live demo</span><h3 style="margin-top:8px">Consent and notice</h3><p>Purpose-limited consent checkbox, privacy notice, and a separate opt-in for reminders.</p></div>
+    <div class="card"><span class="tag roll">Clinic setup</span><h3 style="margin-top:8px">Appointments and queue</h3><p>Staff create, confirm, reschedule and cancel. Check-in, token, waiting and doctor-wise queues.</p></div>
+    <div class="card"><span class="tag roll">Clinic setup</span><h3 style="margin-top:8px">Patients and bills</h3><p>Patient directory, visit history, consultation charges, digital receipts and downloadable bills.</p></div>
+    <div class="card"><span class="tag roll">Clinic setup</span><h3 style="margin-top:8px">WhatsApp reminders</h3><p>Confirmation, reschedule and cancellation messages, plus reminders before the visit, only after opt-in.</p></div>
+    <div class="card"><span class="tag roll">Clinic setup</span><h3 style="margin-top:8px">Staff and records</h3><p>Doctor schedules, staff roles, prescriptions and reports the clinic chooses to share, with an audit trail.</p></div>
+  </div>
+  <p class="src">Live demo: https://clinicos.ufdevs.live/ — bookings stay in the visitor’s browser; OTP is shown on screen. Clinic setup is the full ClinicOS system we configure for your practice. It is not claimed as DPDP-compliant, ABDM-certified or government-approved.</p>
+  <div class="foot"><span>ClinicOS</span><span>05</span></div>
+</section>
+
+<!-- 6 LIVE DEMO -->
+<section class="slide">
+  <p class="kicker">Proof you can open today</p>
+  <h2>Patients can already walk a live clinic and <em>book without an app.</em></h2>
+  <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:start">
+    <img class="shot" src="assets/marathi-opd.jpg" alt="Marathi OPD corridor in the live demo" style="height:4.35in" />
+    <div>
+      <img class="phone" src="assets/mobile-welcome-mr.jpg" alt="Marathi welcome on mobile" style="width:168px;margin:0 auto 12px" />
+      <div class="card">
+        <h3>Open it on your phone</h3>
+        <p>clinicos.ufdevs.live · English / मराठी · Find care, floor plan, rates, booking. The clinic in the demo, Sahyadri Care, is fictional.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>06</span></div>
+</section>
+
+<!-- 7 BOOKING + RATES -->
+<section class="slide">
+  <p class="kicker">What the patient sees</p>
+  <h2>Fees, slots and consent sit on the booking path, <em>in English and Marathi.</em></h2>
+  <div class="grid c2">
+    <div>
+      <img class="shot" src="assets/booking-sheet.jpg" alt="Booking sheet with fee and slots" style="height:4.35in" />
+      <p class="src">Demo booking: visit type, free slots, consultation fee shown before confirm.</p>
+    </div>
+    <div>
+      <img class="shot" src="assets/rates-rights.jpg" alt="Rates and rights panel" style="height:4.35in" />
+      <p class="src">Demo rates and rights panel. Fees and registration numbers in the demo are sample data.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>07</span></div>
+</section>
+
+<!-- 8 MANAGEMENT -->
+<section class="slide">
+  <p class="kicker">Clinic setup · management system</p>
+  <h2>Staff get appointments, queue, patients and bills <em>in one clinic workspace.</em></h2>
+  <div class="grid c3" style="margin-top:4px">
+    <div class="card"><h3>Appointments</h3><p>Create, confirm, reschedule, cancel. Mark arrived, completed or no-show. Doctor availability, duration and slots. Double-booking is blocked.</p></div>
+    <div class="card"><h3>Queue</h3><p>Check-in, token number, waiting, in consultation, completed. Doctor-wise queues for authorised staff. The waiting-room display can follow the same tokens.</p></div>
+    <div class="card"><h3>Patients</h3><p>Clinic-only directory: contact, visits, bills, prescriptions and reports. Records are not merged across clinics by phone number.</p></div>
+    <div class="card"><h3>Billing</h3><p>Consultation and service charges, payment status, digital receipts and downloadable PDF bills. The fee the patient saw online is the fee on the bill.</p></div>
+    <div class="card"><h3>Documents</h3><p>Prescriptions, lab and diagnostic reports, certificates. Patients see only what that clinic shares. Access is permission-controlled.</p></div>
+    <div class="card"><h3>QR at reception</h3><p>Each clinic gets a QR. The patient scans, the website opens, they book. No app install. The same QR can sit on the rate board and the prescription pad.</p></div>
+  </div>
+  <div class="bar"><strong>Day flow:</strong> patient books → token issued → WhatsApp confirmation → check-in and queue → consult → bill and receipt → reminder for the next visit.</div>
+  <p class="src">These modules are the ClinicOS clinic setup. The public 3D demo does not yet include the staff dashboard. ABDM integration is a later phase, not part of the first setup.</p>
+  <div class="foot"><span>ClinicOS</span><span>08</span></div>
+</section>
+
+<!-- 9 WHATSAPP -->
+<section class="slide">
+  <p class="kicker">WhatsApp · confirmations and reminders</p>
+  <h2>The patient keeps WhatsApp. The clinic stops running bookings <em>from a personal phone.</em></h2>
+  <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:18px">
+    <div class="grid">
+      <div class="card"><h3>1. Patient books on the clinic link</h3><p>Shared on WhatsApp, Google Business Profile, a QR at reception, or the clinic website. No app.</p></div>
+      <div class="card"><h3>2. Consent before any message</h3><p>Booking consent is required. Reminder messages are a separate opt-in. Promotional messages are not mixed into visit reminders.</p></div>
+      <div class="card"><h3>3. Confirmation, then reminders</h3><p>Date, time, doctor, fee and what to bring. Reminders before the visit. Reschedule and cancel notices when the slot changes.</p></div>
+      <div class="card"><h3>4. Staff still own the conversation</h3><p>Automation handles the repeat messages. A reply from the patient comes back to the clinic, not to the doctor’s personal chat.</p></div>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <p class="kicker">Sample confirmation · clinic setup</p>
+      <div style="background:#0e1a16;border-radius:16px;padding:16px;margin-top:8px">
+        <p style="font:500 11px var(--mono);color:var(--teal2);margin-bottom:8px">WhatsApp · ClinicOS</p>
+        <p style="font-size:15px;line-height:1.5">Namaskar. Your appointment at <strong>your clinic</strong> is confirmed.<br /><br />Doctor: as booked<br />When: date and time<br />Token: issued on confirm<br />Fee: shown before you booked<br /><br />Reply here to reschedule.<br />Reminders go out only if you opted in.</p>
+      </div>
+      <p class="src">Illustrative message. The live demo currently confirms on screen and offers a calendar file with reminders. WhatsApp delivery is part of clinic setup, using the clinic’s WhatsApp Business number.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>09</span></div>
+</section>
+
+<!-- 10 DPDP -->
+<section class="slide">
+  <p class="kicker">Privacy · DPDP Act 2023 and DPDP Rules 2025</p>
+  <h2>Patient details are collected for a stated purpose, with consent <em>the patient can withdraw.</em></h2>
+  <div class="grid c2" style="margin-top:4px">
+    <div class="card">
+      <h3>What the booking path already shows</h3>
+      <ul class="clean">
+        <li>A privacy notice: what is collected, and why.</li>
+        <li>An explicit consent checkbox before confirm.</li>
+        <li>Reminders as a separate opt-in.</li>
+        <li>A grievance contact on the rates and rights panel.</li>
+        <li>No sale of patient data, and no sharing with other clinics.</li>
+        <li>The patient can ask for access, correction or deletion, subject to legal record-keeping.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What the dates actually are</h3>
+      <ul class="clean">
+        <li>DPDP Rules notified 13 November 2025, with a phased start.</li>
+        <li>Consent-manager registration provisions from 13 November 2026. A clinic does not register as a consent manager for ordinary booking.</li>
+        <li>Core duties — notice, consent, security, breach, patient rights — from 13 May 2027.</li>
+        <li>Until then, health data is still governed by the SPDI Rules, 2011.</li>
+        <li>A notice must be understandable on its own, list the data and the purpose, and say how to withdraw consent.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar"><strong>Clinic setup adds:</strong> staff roles, audit logs, and a record of the consent the patient gave. That is preparation for the 2027 duties. It is not a compliance certificate.</div>
+  <p class="src">Sources: PIB, 14 Nov 2025; MeitY DPDP Rules 2025 and enforcement timeline. ClinicOS is designed so a clinic can show notice, capture consent and keep a record. That is preparation, not a claim that the clinic or ClinicOS is DPDP-compliant. Legal review is still required.</p>
+  <div class="foot"><span>ClinicOS</span><span>10</span></div>
+</section>
+
+<!-- 11 DEVICES -->
+<section class="slide">
+  <p class="kicker">Works where the patient already is</p>
+  <h2>The same web app runs on <em>phone, tablet and desktop.</em></h2>
+  <div style="display:grid;grid-template-columns:.42fr .58fr;gap:20px;align-items:center">
+    <img class="phone" src="assets/mobile-doctor.jpg" alt="Mobile booking" style="width:210px;margin:0 auto" />
+    <div>
+      <div class="grid c2">
+        <div class="card"><h3>No app store</h3><p>Opens from a WhatsApp link, QR, Google listing or the clinic website. Android, iPhone and computer browsers.</p></div>
+        <div class="card"><h3>Touch, not a mouse</h3><p>On a phone the patient uses on-screen walk controls, tap to select a doctor, and pinch to look around.</p></div>
+        <div class="card"><h3>English and Marathi</h3><p>The live demo switches language, including Find care search. Clinic copy is reviewed before a real launch.</p></div>
+        <div class="card"><h3>Book without walking</h3><p>Find care searches doctors, symptoms and tests, then opens the right booking. The 3D walk is optional.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>11</span></div>
+</section>
+
+<!-- 12 LIVE VS SETUP -->
+<section class="slide">
+  <p class="kicker">Honest split</p>
+  <h2>Try the live demo today. We set up the clinic system <em>for your practice.</em></h2>
+  <table style="margin-top:8px;font-size:15px">
+    <thead><tr><th>Capability</th><th>Live demo now</th><th>Clinic setup</th></tr></thead>
+    <tbody>
+      <tr><td>3D clinic website, English / Marathi, mobile and desktop</td><td class="yes">Yes</td><td class="yes">Yes, with your branding</td></tr>
+      <tr><td>Online booking, slots, fee, token, consent</td><td class="yes">Yes, demo OTP on screen</td><td class="yes">Yes, real OTP and clinic calendar</td></tr>
+      <tr><td>Public rates, rights, registration, grievance contact</td><td class="yes">Yes, sample data</td><td class="yes">Yes, your official rates</td></tr>
+      <tr><td>Staff dashboard: appointments, queue, patients, bills</td><td class="rollc">Not in the demo</td><td class="yes">Yes</td></tr>
+      <tr><td>WhatsApp confirmation and reminders</td><td class="rollc">Calendar file in the demo</td><td class="yes">Yes, after patient opt-in</td></tr>
+      <tr><td>QR booking at reception</td><td class="rollc">Share the demo link</td><td class="yes">Yes, clinic QR</td></tr>
+    </tbody>
+  </table>
+  <div class="bar"><strong>Setup in three steps:</strong> 1. Share doctors, fees, hours and registration details. 2. We brand the website and load your official rates. 3. Staff get the dashboard, QR and WhatsApp Business reminders. Do not collect real patient data on the public demo.</div>
+  <div class="foot"><span>ClinicOS</span><span>12</span></div>
+</section>
+
+<!-- 13 WHO -->
+<section class="slide">
+  <p class="kicker">Who it is for</p>
+  <h2>Built for practices that need a working front desk, <em>not a hospital ERP.</em></h2>
+  <div class="grid c3" style="margin-top:6px">
+    <div class="card"><h3>Independent doctors</h3><p>Stop giving out a personal number. Patients pick a slot. You see the day list. After-hours requests wait on the clinic link, not in your personal chat.</p></div>
+    <div class="card"><h3>Dental and physio clinics</h3><p>Longer visits, follow-ups and no-shows. Reminders and a clear fee before the patient arrives. Follow-up slots stay separate from new-patient fees.</p></div>
+    <div class="card"><h3>Multi-doctor clinics</h3><p>Several cabins, one reception. Doctor-wise slots and queues, one public rate list. Reception sees every doctor’s day without a paper register.</p></div>
+    <div class="card"><h3>Diagnostic centres</h3><p>Test menu with prices, fasting notes, and sample-collection slots. Patients arrive knowing which tests need fasting and what they will pay.</p></div>
+    <div class="card"><h3>Small hospitals</h3><p>OPD booking plus day-care bed requests that staff confirm. Rate display for visiting patients. Beds stay request-only; the hospital confirms admission.</p></div>
+    <div class="card"><h3>First cities</h3><p>Mumbai, Thane, Pune and the rest of Maharashtra. Setup is quoted after a short call. There is no published price list yet.</p></div>
+  </div>
+  <div class="foot"><span>ClinicOS</span><span>13</span></div>
+</section>
+
+<!-- 14 CTA -->
+<section class="slide">
+  <div class="brand"><img src="assets/favicon.svg" alt="" /> ClinicOS</div>
+  <p class="kicker" style="margin-top:28px">Next step</p>
+  <h1 style="max-width:16ch">Send a WhatsApp. We will walk your clinic through it.</h1>
+  <p class="lead" style="margin-top:16px">Open the live demo first. Then message us with your clinic name, city, number of doctors, and whether you already have a website. We reply with a setup plan. No invented case studies, no government badge, no pressure to collect patient data on the demo.</p>
+  <div class="grid c3" style="margin-top:28px">
+    <div class="card"><p class="kicker">Live demo</p><h3>clinicos.ufdevs.live</h3><p>Walk the clinic, check rates, book a sample slot.</p></div>
+    <div class="card"><p class="kicker">WhatsApp and phone</p><h3>+91 75100 60787</h3><p>UFDevs · Vasai West, Mumbai</p></div>
+    <div class="card"><p class="kicker">Email</p><h3>ufdevsllc@gmail.com</h3><p>D-U-N-S 772076771 · ufdevs.live</p></div>
+  </div>
+  <div class="bar" style="margin-top:16px"><strong>Suggested WhatsApp:</strong> “ClinicOS demo: https://clinicos.ufdevs.live/ — please send clinic name, city and number of doctors.”</div>
+  <p class="src">UFDevs builds the product. ClinicOS is not affiliated with the Government of Maharashtra, the Union Health Ministry, or any news outlet. Regulation summaries are for awareness; confirm duties for your establishment with a qualified adviser.</p>
+  <div class="foot"><span>ClinicOS · December 2026</span><span>14</span></div>
+</section>
+
+</body>
+</html>
