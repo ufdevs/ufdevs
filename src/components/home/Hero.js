@@ -17,42 +17,42 @@ const PROOF = [
   },
 ];
 
-const COMPLIANCE_TAGS = ['HL7 FHIR®', 'NHA / ABDM', 'DPDP Act', 'HIPAA', 'WASA / MASA', 'VAPT', 'Strict NDA'];
+const COMPLIANCE_TAGS = ['HL7 FHIR®', 'NHA / ABDM', 'DPDP Act', 'HIPAA', 'WASA · MASA · VAPT', 'Strict NDA'];
 
 const Hero = () => (
-  <section id="hero" aria-labelledby="hero-title" className="relative pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+  <section id="hero" aria-labelledby="hero-title" className="relative pt-24 pb-14 sm:pt-28 lg:pt-30 lg:pb-20">
     <div className="container mx-auto px-4 sm:px-6">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <p className="inline-flex items-center gap-2 text-sm text-ink-muted">
+          <p className="inline-flex items-center gap-2 text-xs sm:text-sm text-ink-muted">
             <FiShield className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
-            <span>UFDevs LLC · HealthTech &amp; Compliance Engineering · D-U-N-S® Registered</span>
+            <span>UFDevs LLC · HealthTech &amp; Compliance · D-U-N-S® Registered</span>
           </p>
           <h1
             id="hero-title"
-            className="mt-5 font-display text-[2.45rem] leading-[1.04] sm:text-6xl lg:text-[3.9rem] font-semibold tracking-[-0.03em] text-ink"
+            className="mt-4 font-display text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] text-ink"
           >
-            HealthTech software engineered for FHIR®, ABDM, DPDP &amp; HIPAA compliance.
+            HealthTech software built for FHIR®, ABDM, DPDP &amp; HIPAA.
           </h1>
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink-muted">
-            We build NHA-aligned clinical platforms, ClinicOS 3D bilingual booking &amp; OPD billing systems, and
-            WASA/MASA/VAPT-hardened web and mobile apps. Proven across{' '}
-            <strong className="text-ink font-medium">3 NDA-protected software systems</strong> that passed all Indian
-            government security and compliance audits—because your business and patient privacy come first.
+          <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ink-muted">
+            We engineer NHA-aligned clinical platforms, ClinicOS 3D bilingual booking &amp; OPD billing, and
+            WASA/MASA/VAPT-hardened apps. Proven across{' '}
+            <strong className="text-ink font-medium">3 NDA-protected systems</strong> that passed all Indian
+            government audits—because your IP and patient privacy come first.
           </p>
 
-          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="HealthTech compliance standards">
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="HealthTech compliance standards">
             {COMPLIANCE_TAGS.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-ink-muted"
+                className="rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-ink-muted"
               >
                 {tag}
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <Link href="/pricing-calculator" className="btn btn-primary px-6">
               Estimate your project
             </Link>

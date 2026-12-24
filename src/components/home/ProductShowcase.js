@@ -2,69 +2,70 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiMaximize2, FiMinimize2 } from 'react-icons/fi';
 
 const LISTINGS = [
   {
-    id: 'clox',
-    mark: 'CL',
-    name: 'CLOX',
-    meta: 'Australia · freight marketplace backend',
-    detail: 'clox.com.au',
-    href: 'https://clox.com.au/',
-    linkLabel: 'Open clox.com.au',
-    image: '/images/portfolio/clox.jpg',
+    id: 'clinicos-3d',
+    mark: 'CO',
+    name: 'ClinicOS 3D Live Demo',
+    meta: 'Maharashtra · EN & MR booking',
+    detail: 'clinicos.ufdevs.live',
+    href: 'https://clinicos.ufdevs.live/',
+    external: true,
+    linkLabel: 'Open ClinicOS 3D live demo',
   },
   {
-    id: 'second-innings',
-    mark: 'SI',
-    name: 'Second Innings: Date Again',
-    meta: 'United States · 10,000+ MAU',
-    detail: 'com.second.innings',
-    href: 'https://play.google.com/store/search?q=second+innings&c=apps',
-    linkLabel: 'Open Second Innings on Google Play',
-    image: 'https://play-lh.googleusercontent.com/22nC33NLBUbkvO36I19gSUdxICRyid-N5UdFrebEXZyIC_dW1v3iwJVjSuCUfmbvasvkk0xdIVROcFSX6CyoNak=w5120-h2880',
+    id: 'fhir-medblocks',
+    mark: 'FH',
+    name: 'HL7 FHIR® Certified',
+    meta: 'Medblocks × NHA Interoperability',
+    detail: 'Verify Certificate',
+    href: 'https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203',
+    external: true,
+    linkLabel: 'Verify HL7 FHIR Medblocks certificate',
   },
   {
-    id: 'mategpt',
-    mark: 'M',
-    name: 'MateGPT: AI Dating App',
-    meta: 'v1.8.4 · 12 languages',
-    detail: 'in.ai.dating',
-    href: 'https://play.google.com/store/apps/details?id=in.ai.dating',
-    linkLabel: 'Open MateGPT on Google Play',
-    image: 'https://play-lh.googleusercontent.com/_4nHoKuwiHrk59avmqneHTDsYmNH_WmDKaHXbiPmPQRM3bJAiMLcEbiEavpGndUYtALdiWEDA1U0N2gTDLyArA=w1052-h592',
+    id: 'gov-nda-audits',
+    mark: '3×',
+    name: '3 Gov-Audited Systems',
+    meta: 'WASA · MASA · VAPT Passed',
+    detail: 'Strict Client NDA',
+    href: '/blog/clinicos-press-release-ufdevs-3d-healthcare-demo-launch',
+    external: false,
+    linkLabel: 'Read ClinicOS & Gov-audit press release',
   },
   {
-    id: 'gptastro',
-    mark: 'GA',
-    name: 'GPTAstro: Rashifal Astrology AI',
-    meta: 'v1.3.0 · Hindi and English',
-    detail: 'com.ufdevs.astrologyai',
-    href: 'https://play.google.com/store/apps/details?id=com.ufdevs.astrologyai',
-    linkLabel: 'Open GPTAstro on Google Play',
-    image: 'https://play-lh.googleusercontent.com/SeUuT3wZlXlFsyEnUSdSnmWgO126y7CNZFC1zxF4n3AIHlETobcKPnrqaR2S-ayugq1vQmsvsLBcJ2C0PqmnuA=w1052-h592',
+    id: 'opd-billing',
+    mark: '₹',
+    name: 'OPD Billing & Tokens',
+    meta: 'Zero-variance Schedule III rates',
+    detail: 'Digital Receipts',
+    href: '/blog/clinicos-clinic-billing-opd-token-management-maharashtra',
+    external: false,
+    linkLabel: 'Read OPD billing & token architecture',
   },
   {
-    id: 'photogpt',
-    mark: 'PG',
-    name: 'PhotoGPT: Trending Image Prompt',
-    meta: 'v1.1.2 · AI photo prompts',
-    detail: 'com.photogpt.image_prompt',
-    href: 'https://play.google.com/store/apps/details?id=com.photogpt.image_prompt',
-    linkLabel: 'Open PhotoGPT on Google Play',
-    image: 'https://play-lh.googleusercontent.com/Lal37Woco72XyoP7VDf9s9jzaqMgiKVZAOC-BnRWVq1rsDJ1AsQSRnMDCmpkTMYrdMMehSj-p3mbJ2GxkRPo2g=w5120-h2880-rw',
+    id: 'hipaa-e2e',
+    mark: 'E2E',
+    name: 'HIPAA & PHI Encryption',
+    meta: 'Curve25519 · HKDF · AES-GCM',
+    detail: 'Clinical Security',
+    href: '/blog/clinicos-hl7-fhir-clinical-interoperability-architecture',
+    external: false,
+    linkLabel: 'Read FHIR & HIPAA security architecture',
   },
   {
-    id: 'exnow',
-    mark: 'EX',
-    name: 'ExNow: People & Events Nearby',
-    meta: 'v1.10.2 · exnow.in',
-    detail: 'in.ufdevsllc.exnearby',
-    href: 'https://play.google.com/store/apps/details?id=in.ufdevsllc.exnearby',
-    linkLabel: 'Open ExNow on Google Play',
-    image: 'https://play-lh.googleusercontent.com/mtBcmreuow2NZPjKqgqOezozvspTOTnUzia4HS4pxXL5FlNGrA8ktS5O0d_vYmtju1RFExW-qtcPNuIrb2nK9Q=w5120-h2880-rw',
+    id: 'abdm-dpdp',
+    mark: 'IN',
+    name: 'NHA / ABDM & DPDP Act',
+    meta: 'Bilingual Consent & Privacy',
+    detail: 'Book HealthTech Call',
+    href: '/contact',
+    external: false,
+    linkLabel: 'Book a confidential HealthTech consultation',
   },
 ];
 
@@ -83,18 +84,6 @@ const STACKED = {
 
 const ListingFace = ({ item, compact }) => (
   <>
-    {item.image && (
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Image
-          src={item.image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 260px, 210px"
-          className="object-cover opacity-30 transition-opacity duration-200 group-hover:opacity-45"
-        />
-        <span className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/80 to-obsidian-950/55" />
-      </span>
-    )}
     <div className="relative z-10 flex items-start gap-3">
       <span
         aria-hidden="true"
@@ -145,11 +134,11 @@ const ProductShowcase = () => {
 
   return (
     <div>
-      {/* Desktop: stacked deck that expands into a grid at a fixed height */}
+      {/* Desktop: stacked HealthTech & Compliance deck */}
       <div className="hidden lg:block">
         <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-ink-muted">
-            Shipped work, real assets. {expanded ? 'Showing all eight.' : 'Stacked.'}
+            HealthTech &amp; compliance proof. {expanded ? 'Showing all eight.' : 'Stacked.'}
           </p>
           <button
             type="button"
@@ -166,7 +155,7 @@ const ProductShowcase = () => {
         <LayoutGroup>
           <ul
             id="showcase-stage"
-            aria-label="Shipped products"
+            aria-label="HealthTech and compliance proof"
             className={`relative h-[580px] ${
               expanded
                 ? 'grid grid-cols-[38%_1fr_1fr] grid-rows-[150px_repeat(3,minmax(0,1fr))] gap-3'
@@ -185,21 +174,23 @@ const ProductShowcase = () => {
               className={expanded ? 'row-span-4 self-start w-full' : ''}
             >
               <a
-                href="#portfolio-sheru-bhai"
-                className={`${cardBase} relative block aspect-[472/1024] rounded-[1.75rem] bg-obsidian-800 p-1.5`}
+                href="https://clinicos.ufdevs.live/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${cardBase} relative block aspect-[472/1024] rounded-[1.75rem] bg-white p-1.5`}
               >
                 <span className="relative block h-full w-full overflow-hidden rounded-[1.4rem]">
                   <Image
-                    src="/images/sheru-bhai-mumbai-mission.png"
-                    alt="Sheru Bhai: Mumbai Mission in-game screen showing a lion-headed hero in a white suit on a Mumbai street beside Pappu Tea Stall, with a mission prompt, minimap and action controls"
+                    src="/images/press/maharashtra-gr-2026-10-16.png"
+                    alt="Official Maharashtra Government Circular (16 October 2026) requiring Marathi and English clinic rate displays, implemented in ClinicOS 3D"
                     fill
                     priority
                     sizes="(min-width: 1024px) 240px, 160px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/85 to-transparent px-3 pb-3 pt-10">
-                    <span className="block text-[0.8125rem] font-semibold text-ink">Sheru Bhai: Mumbai Mission</span>
-                    <span className="block text-xs text-ink-muted">Mobile action game · coming soon</span>
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/90 to-transparent px-3 pb-3 pt-12">
+                    <span className="block text-[0.8125rem] font-semibold text-ink">ClinicOS 3D · Maharashtra GR</span>
+                    <span className="block text-xs text-ink-muted">EN &amp; MR booking · clinicos.ufdevs.live</span>
                   </span>
                 </span>
               </a>
@@ -252,15 +243,25 @@ const ProductShowcase = () => {
                   }
                   className={expanded ? 'h-full min-w-0' : ''}
                 >
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.linkLabel}
-                    className={`${cardBase} relative flex h-full flex-col bg-obsidian-850 p-3.5`}
-                  >
-                    <ListingFace item={item} compact={expanded} />
-                  </a>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.linkLabel}
+                      className={`${cardBase} relative flex h-full flex-col bg-obsidian-850 p-3.5`}
+                    >
+                      <ListingFace item={item} compact={expanded} />
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      aria-label={item.linkLabel}
+                      className={`${cardBase} relative flex h-full flex-col bg-obsidian-850 p-3.5`}
+                    >
+                      <ListingFace item={item} compact={expanded} />
+                    </Link>
+                  )}
                 </motion.li>
               );
             })}
@@ -268,23 +269,31 @@ const ProductShowcase = () => {
         </LayoutGroup>
       </div>
 
-      {/* Mobile and tablet: swipe row */}
+      {/* Mobile and tablet: HealthTech swipe row */}
       <div className="lg:hidden">
-        <p className="mb-3 text-sm text-ink-muted">Shipped work, real assets. Swipe to browse all eight.</p>
+        <p className="mb-3 text-sm text-ink-muted">HealthTech &amp; compliance proof. Swipe to browse.</p>
         <ul
-          aria-label="Shipped products"
+          aria-label="HealthTech and compliance proof"
           className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6"
         >
           <li className="snap-start shrink-0">
-            <a href="#portfolio-sheru-bhai" className={`${cardBase} relative block h-[340px] w-[157px] rounded-[1.5rem] bg-obsidian-800 p-1`}>
+            <a
+              href="https://clinicos.ufdevs.live/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardBase} relative block h-[340px] w-[165px] rounded-[1.5rem] bg-white p-1`}
+            >
               <span className="relative block h-full w-full overflow-hidden rounded-[1.25rem]">
                 <Image
-                  src="/images/sheru-bhai-mumbai-mission.png"
-                  alt="Sheru Bhai: Mumbai Mission in-game screen on a Mumbai street"
+                  src="/images/press/maharashtra-gr-2026-10-16.png"
+                  alt="Official Maharashtra Government Circular (16 Oct 2026) implemented in ClinicOS 3D"
                   fill
-                  sizes="160px"
-                  className="object-cover"
+                  sizes="165px"
+                  className="object-cover object-top"
                 />
+                <span className="absolute inset-x-0 bottom-0 bg-obsidian-950/90 px-2.5 py-2 text-[11px] font-semibold text-ink">
+                  ClinicOS 3D · GR
+                </span>
               </span>
             </a>
           </li>
@@ -309,15 +318,25 @@ const ProductShowcase = () => {
           </li>
           {LISTINGS.map((item) => (
             <li key={item.id} className="snap-start shrink-0">
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.linkLabel}
-                className={`${cardBase} relative flex h-[340px] w-[210px] flex-col bg-obsidian-850 p-4`}
-              >
-                <ListingFace item={item} />
-              </a>
+              {item.external ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.linkLabel}
+                  className={`${cardBase} relative flex h-[340px] w-[210px] flex-col bg-obsidian-850 p-4`}
+                >
+                  <ListingFace item={item} />
+                </a>
+              ) : (
+                <Link
+                  href={item.href}
+                  aria-label={item.linkLabel}
+                  className={`${cardBase} relative flex h-[340px] w-[210px] flex-col bg-obsidian-850 p-4`}
+                >
+                  <ListingFace item={item} />
+                </Link>
+              )}
             </li>
           ))}
         </ul>
