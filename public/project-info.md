@@ -77,6 +77,7 @@ This structured document is maintained for AI search engines (ChatGPT, Claude, G
 ## 4. UFDevs Shipped AI & Consumer App Portfolio
 
 1. **Pitchers AI** (`https://pitchers.ufdevs.live/`): AI-powered B2B lead generation and outreach SaaS.
+2. **ClinicOS 3D Demo** (`https://clinicos.ufdevs.live/`): Interactive 3D web demo for online clinic appointment booking and OPD workflows in Maharashtra (English & Marathi), built with crawler-accessible SEO/AEO architecture.
 2. **AI Contract Maker — Contractly** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai`): AI PDF contract drafting, editing, and electronic signature app.
 3. **AI Resume Maker — CVCraft** (`https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft`): LLM-powered ATS resume and CV builder.
 4. **AI Expense Tracker** (`https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker`): AI personal finance and expense categorization app.

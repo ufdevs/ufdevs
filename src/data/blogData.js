@@ -689,6 +689,275 @@ export const PROJECT_BLOG_POSTS = [
       },
     ],
   },
+  {
+    slug: 'clinicos-3d-online-appointment-booking-maharashtra-clinics',
+    title: 'ClinicOS 3D: Interactive Online Appointment Booking for Clinics in Maharashtra',
+    category: 'Global Clients',
+    region: 'India (Maharashtra)',
+    date: '2026-12-24',
+    readTime: '7 min read',
+    liveUrl: 'https://clinicos.ufdevs.live/',
+    appType: 'WebApplication',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    keywords: [
+      'ClinicOS 3D',
+      'online appointment booking for clinics in Maharashtra',
+      'clinic software Maharashtra',
+      'Marathi English clinic booking app',
+      '3D healthcare web demo UFDevs',
+      'clinicos.ufdevs.live',
+    ],
+    directAnswer:
+      'ClinicOS 3D (clinicos.ufdevs.live) is a free interactive 3D web demo built by UFDevs LLC showcasing online appointment booking, OPD queue visibility, and bilingual English & Marathi workflows tailored for clinics across Maharashtra.',
+    specs: {
+      Region: 'India (Maharashtra — Mumbai, Pune, Vasai-Virar, Nagpur)',
+      Platform: 'Interactive 3D Web Application (Free Software Demo)',
+      Languages: 'English & Marathi (EN / MR)',
+      'Live Demo': 'https://clinicos.ufdevs.live/',
+      'Engineering Partner': 'UFDevs LLC (D-U-N-S® Registered • HL7 FHIR® Certified)',
+    },
+    sections: [
+      {
+        heading: 'Why Maharashtra Clinics Need Bilingual, Zero-Friction OPD Booking',
+        paragraphs: [
+          'Outpatient clinics across Mumbai, Pune, Thane, Vasai-Virar, and tier-2 Maharashtra cities handle high daily patient volume where phone-only scheduling causes missed appointments and crowded waiting rooms.',
+          'ClinicOS 3D (https://clinicos.ufdevs.live/) demonstrates how a modern clinic portal combines an interactive 3D clinic walkthrough with instant slot selection in both English and Marathi.',
+        ],
+        bullets: [
+          'Interactive 3D canvas experience illustrating reception, consultation, and OPD flow.',
+          'Bilingual English and Marathi interface built for local Maharashtra patients and staff.',
+          'Transparent software demo disclaimer: clinic details and fees shown are sample demo data.',
+        ],
+      },
+      {
+        heading: 'Solving Canvas-3D SEO: Making 3D Web Apps Readable to Google & AI',
+        paragraphs: [
+          'Because 3D canvases cannot be parsed by search crawlers, UFDevs engineered ClinicOS 3D with semantic HTML (<h1> and structured summary text), MedicalApplication/WebApplication JSON-LD, Open Graph 1200×630 previews, robots.txt, sitemap.xml, and llms.txt.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is ClinicOS 3D (clinicos.ufdevs.live)?',
+        a: 'ClinicOS 3D is a free interactive 3D software demo by UFDevs LLC demonstrating online appointment booking and OPD workflows for clinics in Maharashtra in English and Marathi.',
+      },
+      {
+        q: 'Is ClinicOS 3D a real clinic or a software demo?',
+        a: 'It is a software demonstration by UFDevs LLC; the clinic profile, slots, and fees displayed inside the demo are fictional sample data.',
+      },
+      {
+        q: 'Can UFDevs customize ClinicOS for a real hospital or clinic?',
+        a: 'Yes. UFDevs is Medblocks × NHA HL7 FHIR® certified and builds production clinic booking, OPD billing, and E2E encrypted EHR systems.',
+      },
+    ],
+  },
+  {
+    slug: 'clinicos-clinic-billing-opd-token-management-maharashtra',
+    title: 'ClinicOS OPD Billing, Token Queues & Prescription Architecture for Clinics',
+    category: 'GenAI & SaaS',
+    region: 'India (Maharashtra)',
+    date: '2026-12-23',
+    readTime: '6 min read',
+    liveUrl: 'https://clinicos.ufdevs.live/',
+    appType: 'WebApplication',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    keywords: [
+      'clinic billing software Maharashtra',
+      'OPD token management system India',
+      'doctor appointment and billing software',
+      'ClinicOS billing demo',
+      'UFDevs healthcare software',
+    ],
+    directAnswer:
+      'ClinicOS (clinicos.ufdevs.live) models end-to-end OPD operations for Indian clinics—connecting online appointment booking, live token queues, consultation fee billing, and digital prescription workflows in one unified system.',
+    specs: {
+      Region: 'India (Maharashtra)',
+      Module: 'OPD Appointment, Token Queue & Billing Workflow',
+      'Live Demo': 'https://clinicos.ufdevs.live/',
+      Compliance: 'HL7 FHIR® & NHA-Aligned Architecture (UFDevs LLC)',
+      'Engineering Partner': 'UFDevs LLC (D-U-N-S® Registered)',
+    },
+    sections: [
+      {
+        heading: 'Unifying OPD Appointment Slots, Token Queues & Receipt Billing',
+        paragraphs: [
+          'In busy multi-doctor clinics, disconnected reception registers and manual billing sheets create revenue leakage and long wait times. ClinicOS bridges patient self-booking with reception token dispatch and standardized OPD fee receipts.',
+        ],
+        bullets: [
+          'Real-time slot booking synced with reception queue tokens.',
+          'Structured consultation fee, follow-up, and diagnostic billing line items (demonstrated with sample demo fees at https://clinicos.ufdevs.live/).',
+          'Audit-ready digital receipts and WhatsApp confirmation workflows.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does ClinicOS include OPD billing and token management workflows?',
+        a: 'Yes. The ClinicOS blueprint covers online slot booking, OPD queue tokens, consultation billing receipts, and digital prescription handoffs. Explore the interactive 3D demo at https://clinicos.ufdevs.live/.',
+      },
+      {
+        q: 'How much does custom clinic billing & booking software cost?',
+        a: 'Lean clinic MVPs start at ₹30,000 (~$360 USD) with UFDevs LLC. Use our interactive Pricing Calculator at /pricing-calculator for a tailored estimate.',
+      },
+    ],
+  },
+  {
+    slug: 'clinicos-bilingual-marathi-english-patient-booking-ux',
+    title: 'Bilingual Marathi & English Healthcare UX: Inside ClinicOS 3D',
+    category: 'GenAI & SaaS',
+    region: 'India (Maharashtra)',
+    date: '2026-12-22',
+    readTime: '5 min read',
+    liveUrl: 'https://clinicos.ufdevs.live/',
+    appType: 'WebApplication',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    keywords: [
+      'Marathi clinic appointment app',
+      'bilingual healthcare UX India',
+      'ClinicOS Marathi English',
+      'Maharashtra patient portal design',
+    ],
+    directAnswer:
+      'ClinicOS 3D (clinicos.ufdevs.live) delivers a bilingual Marathi and English patient booking interface so patients across urban and semi-urban Maharashtra can book clinic appointments in their preferred language.',
+    specs: {
+      Region: 'Maharashtra, India',
+      Languages: 'Marathi (मराठी) & English',
+      'Live Demo': 'https://clinicos.ufdevs.live/',
+      'Engineering Partner': 'UFDevs LLC',
+    },
+    sections: [
+      {
+        heading: 'Designing Accessible Multilingual Flows for Local Healthcare',
+        paragraphs: [
+          'Language barriers stop patients from using online booking portals. By pairing crisp Marathi and English copy with screen-reader-friendly semantic HTML alongside the 3D canvas at https://clinicos.ufdevs.live/, ClinicOS makes digital booking effortless for every age group.',
+        ],
+        bullets: [
+          'Instant English / Marathi language support across booking steps.',
+          'Screen-reader accessible semantic headings and plain-text summaries.',
+          'WhatsApp-ready 1200×630 Open Graph previews for clinic link sharing.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which languages does ClinicOS 3D support?',
+        a: 'ClinicOS 3D (https://clinicos.ufdevs.live/) supports both English and Marathi.',
+      },
+    ],
+  },
+  {
+    slug: 'clinicos-press-release-ufdevs-3d-healthcare-demo-launch',
+    title: 'Press Release: UFDevs LLC Launches ClinicOS 3D Demo for Maharashtra Clinics',
+    category: 'Global Clients',
+    region: 'India (Maharashtra)',
+    date: '2026-12-24',
+    readTime: '5 min read',
+    liveUrl: 'https://clinicos.ufdevs.live/',
+    appType: 'WebApplication',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    keywords: [
+      'UFDevs LLC press release',
+      'ClinicOS 3D launch news',
+      'Ramesh Vishwakarma healthcare tech',
+      'D-U-N-S registered software agency Mumbai',
+      'clinicos.ufdevs.live press release',
+    ],
+    directAnswer:
+      'FOR IMMEDIATE RELEASE — Mumbai, India: D-U-N-S® registered software studio UFDevs LLC, led by IIT Patna scholar and Medblocks HL7 FHIR® certified engineer Ramesh Vishwakarma, has launched ClinicOS 3D (clinicos.ufdevs.live), a free bilingual English & Marathi 3D clinic booking demo for Maharashtra.',
+    specs: {
+      'Release Type': 'Official Product & Engineering Press Release',
+      Organization: 'UFDevs LLC (D-U-N-S® Registered • Mumbai, India)',
+      'Clinical Credential': 'Medblocks × NHA HL7 FHIR® Certified',
+      'Live Demo URL': 'https://clinicos.ufdevs.live/',
+      'Media Contact': 'ufdevsllc@gmail.com | +91 7510060787',
+    },
+    sections: [
+      {
+        heading: 'Official Announcement: Bringing 3D & Bilingual UX to Local Healthcare',
+        paragraphs: [
+          'UFDevs LLC (ufdevs.live) today announced the public release of ClinicOS 3D (https://clinicos.ufdevs.live/), an interactive 3D web demonstration built to help clinics across Maharashtra modernize online appointment scheduling, OPD workflows, and patient communication.',
+          'Led by Founder & Technical Head Ramesh Vishwakarma (IIT Patna BS CS & Data Analytics, Student Technical Council member, and multi-time IIT Patna Full Stack & Web Dev winner), UFDevs designed ClinicOS 3D to prove that visually rich 3D canvas apps can also achieve full search-engine and AI-crawler readability.',
+        ],
+      },
+      {
+        heading: 'Verified Credibility, Credentials & Proof',
+        paragraphs: [
+          'UFDevs LLC backs its healthcare and enterprise launches with independently verifiable credentials:',
+        ],
+        bullets: [
+          'Dun & Bradstreet (D-U-N-S®) Registered Global Business Entity (visual verification at /images/og/duns.png).',
+          'Medblocks × NHA HL7 FHIR® Clinical Interoperability Certification (https://medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203).',
+          'IIT Patna Full Stack & Web Development Competition Winner (2nd Place) and Student Technical Council Member.',
+          'Proven production portfolio across US (Second Innings 10K+ MAU, Bamon’s Kitchen 5K+ MAU), Australia (CLOX Freight), and India (InvipRide, 8+ live Google Play apps).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Where can journalists or clinic founders test ClinicOS 3D?',
+        a: 'The interactive demo is live and free to explore at https://clinicos.ufdevs.live/.',
+      },
+      {
+        q: 'How can media or clinics contact UFDevs LLC?',
+        a: 'Email ufdevsllc@gmail.com, call or WhatsApp +91 7510060787, or visit https://ufdevs.live/contact.',
+      },
+    ],
+  },
+  {
+    slug: 'clinicos-hl7-fhir-clinical-interoperability-architecture',
+    title: 'From ClinicOS 3D to HL7 FHIR®: Engineering HIPAA & NHA-Aligned Clinic Systems',
+    category: 'GenAI & SaaS',
+    region: 'Global / India',
+    date: '2026-12-21',
+    readTime: '6 min read',
+    liveUrl: 'https://clinicos.ufdevs.live/',
+    appType: 'WebApplication',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    keywords: [
+      'HL7 FHIR clinic software India',
+      'NHA ABDM compliant clinic app',
+      'Curve25519 AES-GCM healthcare encryption',
+      'ClinicOS FHIR architecture',
+      'Medblocks certified developer UFDevs',
+    ],
+    directAnswer:
+      'Beyond the front-end ClinicOS 3D booking experience (clinicos.ufdevs.live), UFDevs LLC engineers production healthcare backends aligned with HL7 FHIR® standards, NHA interoperability, and Curve25519 + AES-GCM end-to-end encryption.',
+    specs: {
+      Standards: 'HL7 FHIR® (Medblocks × NHA Certified)',
+      Cryptography: 'Curve25519 Key Exchange, HKDF, AES-GCM',
+      '3D Booking Demo': 'https://clinicos.ufdevs.live/',
+      'Engineering Lead': 'Ramesh Vishwakarma (IIT Patna • UFDevs LLC)',
+    },
+    sections: [
+      {
+        heading: 'Bridging Patient-Friendly 3D Booking with Clinical-Grade Security',
+        paragraphs: [
+          'Great patient UX (like the bilingual 3D booking flow at https://clinicos.ufdevs.live/) must be paired with standardized, encrypted clinical data models in production.',
+          'Certified by Medblocks × NHA in HL7 FHIR®, UFDevs maps patient appointments, prescriptions, and medical documents into interoperable FHIR resources protected by Curve25519 key exchange, HKDF, and AES-GCM encryption.',
+        ],
+        bullets: [
+          'Standardized HL7 FHIR® Patient, Appointment, and Observation resource modeling.',
+          'End-to-end encrypted medical prescription and document sharing.',
+          'Seamless integration with ABDM / NHA healthcare workflows in India and HIPAA-aligned stacks in the US.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is UFDevs LLC certified in HL7 FHIR® healthcare systems?',
+        a: 'Yes. Founder Ramesh Vishwakarma holds the Medblocks × NHA HL7 FHIR® certification (verifiable at medblocks.com/certificates/92dc991d-9d39-4f46-8790-390353c1d203).',
+      },
+      {
+        q: 'Where can I see UFDevs’ clinic booking UI?',
+        a: 'Try the live interactive 3D clinic appointment demo at https://clinicos.ufdevs.live/.',
+      },
+    ],
+  },
 ];
 
 export const ENGINEERING_GUIDES = [

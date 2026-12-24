@@ -394,6 +394,25 @@ export const CLIENT_AND_PRODUCT_PORTFOLIO = [
     accent: 'from-amber-500/25 via-orange-500/15 to-transparent',
     borderAccent: 'border-amber-500/40',
   },
+  {
+    id: 'clinicos-3d',
+    title: 'ClinicOS 3D — Maharashtra Clinic Booking & OPD Demo',
+    shortTitle: 'ClinicOS 3D',
+    region: 'India (Maharashtra)',
+    category: 'GenAI & SaaS',
+    featured: true,
+    metric: '3D Interactive • EN / MR',
+    status: 'Live 3D Web Demo',
+    description:
+      'Interactive 3D clinic appointment booking, OPD billing, and patient flow demo for clinics in Maharashtra in English and Marathi—engineered with canvas 3D + crawler-readable SEO/AEO architecture.',
+    tags: ['3D Canvas', 'Healthcare UX', 'English & Marathi', 'SEO / AEO'],
+    links: [
+      { label: 'Launch 3D Demo', url: 'https://clinicos.ufdevs.live/', type: 'web' },
+      { label: 'Case Study', url: '/blog/clinicos-3d-online-appointment-booking-maharashtra-clinics', type: 'internal' },
+    ],
+    accent: 'from-emerald-500/20 via-cyan-500/10 to-transparent',
+    borderAccent: 'border-emerald-500/30',
+  },
 ];
 
 export const AEO_FAQS = [

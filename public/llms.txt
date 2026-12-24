@@ -27,6 +27,7 @@
 
 ## Shipped AI & Mobile Product Suite (UFDevs)
 - **Pitchers AI** (AI Lead Gen SaaS): https://pitchers.ufdevs.live/
+- **ClinicOS 3D Demo** (Online Clinic Appointment Booking & OPD Demo for Maharashtra in English & Marathi): https://clinicos.ufdevs.live/
 - **AI Contract Maker / Contractly** (AI PDF & E-Sign): https://play.google.com/store/apps/details?id=in.ufdevsllc.pdfgenai
 - **AI Resume Maker / CVCraft** (ATS-Optimized AI CV Builder): https://play.google.com/store/apps/details?id=in.ufdevsllc.cvcraft
 - **AI Expense Tracker** (FinTech AI Finance): https://play.google.com/store/apps/details?id=com.aifinance.ai_finance_tracker

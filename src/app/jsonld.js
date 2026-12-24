@@ -38,6 +38,19 @@ export const generateJsonLd = (baseUrl, path, title, description, ogImage) => {
       creator: { '@id': `${baseUrl}/#organization` },
     },
     {
+      '@type': 'WebApplication',
+      name: 'ClinicOS 3D Demo — Online Appointment Booking for Clinics in Maharashtra',
+      alternateName: ['ClinicOS', 'ClinicOS 3D', 'ClinicOS Maharashtra'],
+      applicationCategory: 'MedicalApplication',
+      operatingSystem: 'Web',
+      inLanguage: ['en', 'mr'],
+      url: 'https://clinicos.ufdevs.live/',
+      description:
+        'Free interactive 3D web demo for online clinic appointment booking, OPD scheduling, and patient workflows in Maharashtra, available in English and Marathi by UFDevs LLC.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+    {
       '@type': 'SoftwareApplication',
       name: 'AI Contract Maker (Contractly)',
       applicationCategory: 'ProductivityApplication',
